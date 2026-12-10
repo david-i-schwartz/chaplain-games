@@ -9,7 +9,7 @@ Small single-file games about chaplaincy, made by Sandra Katz and Dave Schwartz 
 | Game | Version | Date | Status |
 |---|---|---|---|
 | [Listener's Challenge](listeners-challenge/) | 0.2 | 9 Dec 2026 | Private draft |
-| [Sitting Still](sitting-still/) | 0.3 | 10 Dec 2026 | Private draft (Dave wants it public) |
+| [Sitting Still](sitting-still/) | 0.4.1 | 10 Dec 2026 | Public at github.com/david-i-schwartz/sitting-still |
 | [Need to Know](need-to-know/) | 0.1 | 9 Dec 2026 | Private draft |
 | [Naming the Weight](naming-the-weight/) | 0.1 | 9 Dec 2026 | Private draft |
 | [The Four Chaplains](four-chaplains/) | 0.1 | 9 Dec 2026 | Private draft |
@@ -36,6 +36,6 @@ Small single-file games about chaplaincy, made by Sandra Katz and Dave Schwartz 
 
 ## Going public
 
-This repository is private. A game goes public only once Sandra approves it, and then it is copied to a public site. The one exception, Dave's decision on 10 Dec 2026, is Sitting Still.
+This repository is private. A game goes public only once Sandra approves it, and then it is copied to a public site. The one exception, Dave's decision on 10 Dec 2026, is Sitting Still. Its public copy is its own repository, david-i-schwartz/sitting-still, so none of the other games are in a public history.
 
 The house rules for these apps (one HTML file, no network calls, phone first, plain words, everything stays in the browser) are the same as for Dave's other single-file apps.

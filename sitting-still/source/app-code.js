@@ -106,7 +106,8 @@ const TEACH = {
   acted: 'Acting on an urge is never wrong. Inside, watch what she does next.',
   passed: 'You let it pass. An urge you leave alone fades by itself.',
   door: 'Their words come in a bubble that points to them. Reply, or wait: silence is a reply too.',
-  done: 'That’s all: breathe, notice urges, and reply. Leave, at the top, ends the visit.'
+  done: 'That’s all: breathe, notice urges, and reply. Leave, at the top, ends the visit.',
+  doneAlone: 'That’s all: breathe, notice urges, and reply. Now choose where to sit.'
 };
 
 const g = cv.getContext('2d');
@@ -293,7 +294,7 @@ breatheB.addEventListener('contextmenu', e => e.preventDefault());
 breatheB.addEventListener('keydown', e => { if ((e.key === 'Enter') && !e.repeat) { e.preventDefault(); breatheDown(); } });
 breatheB.addEventListener('keyup', e => { if (e.key === 'Enter') breatheUp(); });
 breatheB.addEventListener('click', e => e.preventDefault());
-leaveB.addEventListener('click', () => { if (G.state === 'sit') finish('leave'); else if (G.state === 'door') sitDown(); });
+leaveB.addEventListener('click', () => { if (G.state === 'sit') finish('leave'); else if (G.state === 'door') { if (R.door.alone) toPick(); else sitDown(); } });
 tutB.addEventListener('click', () => { const f = R.door && R.door.next; if (f) { R.door.next = null; tutEl.hidden = true; f(); } });
 
 /* ---------- 0.3: the practice at the door, one step at a time ---------- */
@@ -302,8 +303,8 @@ function teach(k, label, then) {
   if (label) { tutB.textContent = label; R.door.next = then; tutEl.hidden = false; place(); } else tutEl.hidden = true;
 }
 const later = (t, f) => { R.door.later = { t, f }; };
-function goDoor() {
-  R = newRun(G.scene); G.state = 'door'; R.door = { step: 'breathe', next: null, later: null };
+function goDoor(alone) {
+  R = newRun(G.scene); G.state = 'door'; R.door = { step: 'breathe', next: null, later: null, alone: !!alone };
   clearStage(); showPanel(null); st.hidden = false; leaveB.textContent = 'Skip'; leaveB.classList.remove('hide');
   teach('breathe'); wakeOn(); place();
 }
@@ -331,7 +332,7 @@ function practiceReply(kind) {
   if (kind === 'nod') { R.nodYou = NOD; youSay('You nod.', 2.5); herSays(D.nod, 7, 0.9, who); say('You nod. ' + D.nod); }
   else if (kind === 'reflect') { youSay('“' + D.back + '”', 3); herSays(D.after, 7, 1, who); say('You say, “' + D.back + '” ' + D.after); }
   else { youSay('You stay quiet.', 2.5); herSays(D.quiet, 7, 1, who); say('You stay quiet. ' + D.quiet); }
-  later(3.4, () => { store.set('taught', '1'); teach('done', 'Go In and Sit Down', sitDown); });
+  later(3.4, () => { store.set('taught', '1'); if (R.door.alone) teach('doneAlone', 'Choose Where to Sit', toPick); else teach('done', 'Go In and Sit Down', sitDown); });
 }
 function doorTick(dt) {
   if (R.doorOpening) R.doorOpen = Math.min(1, R.doorOpen + dt / 1.2);
@@ -364,6 +365,7 @@ function finish(why) {
   log('end', why === 'done' ? R.S.doneText : why === 'cap' ? R.S.capText : R.S.leaveText);
   showPanel('end');
 }
+function toPick() { hideStage(); G.state = 'pick'; showPanel('pick'); }
 function hideStage() { st.hidden = true; leaveB.classList.add('hide'); leaveB.textContent = 'Leave'; clearStage(); wakeOff(); }
 
 /* ---------- each frame ---------- */
@@ -655,15 +657,17 @@ GAME.layout = v => { V = { ...v }; if (V.w > 720) { V.x += (V.w - 720) / 2; V.w 
 /* ---------- the menus and screens ---------- */
 const pct = t => Math.round(t);
 const mmss = t => { t = Math.round(t); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
-GAME.how = () => '<ul><li><b>Sit:</b> pick a scene, read who you’re with, and sit down. There’s nothing you have to do.</li>'
-  + '<li><b>Practice at the door:</b> before you go in, you can stop at the door and try each part once: a slow breath, an urge, and a reply to someone who opens the door. Skip, at the top, goes straight in.</li>'
+GAME.how = () => '<p><b>New to this, or want a refresher?</b> Stop at a door for a minute and try each button once before you visit someone.</p>'
+  + '<div class="row"><button class="b go" data-a="practice">Practice Before You Visit Someone</button></div>'
+  + '<ul><li><b>Sit:</b> pick a scene, read who you’re with, and sit down. There’s nothing you have to do.</li>'
+  + '<li><b>Practice at the door:</b> before every visit you’re offered a minute at the door to try each part once: a slow breath, an urge, and a reply to someone who opens the door. It’s also on this menu and in the list of scenes. Skip, at the top, goes straight on.</li>'
   + '<li><b>Whose is what:</b> everything that’s yours is in your colour and comes from you. Your quiet thoughts are small clouds above your head, your urges and replies are buttons with dots that lead back to you, and your words are in a bubble that points to you. The other person’s words are in a bubble that points to them, with their name.</li>'
   + '<li><b>Urges:</b> things you might say or do rise up as buttons and fade. Tap one to act on it, or let it pass. Acting is never wrong; watch what the other person does next.</li>'
   + '<li><b>Hold to Breathe:</b> press and hold the button under you, or anywhere in the room, for one slow breath in, then let go. While you breathe, quiet thoughts may rise: things you notice, not things to do. For a while after, the urges come slower and smaller.</li>'
   + '<li><b>When they speak:</b> after enough quiet, the other person may say something. You get one reply: a nod, a few of their words said back, or silence. If you wait, silence is your reply.</li>'
   + '<li><b>The end:</b> the visit ends when they get up, when someone comes in, or when you choose Leave. There’s no score. You see a timeline of the visit, which you can save as a text file.</li></ul>'
   + '<p>With a keyboard: hold Space to breathe, Tab to an urge and press Enter to act on it, 1, 2 or 3 to reply, and P to pause.</p>';
-GAME.menuNotes = () => '<p class="muted"><b>Draft for Sandra Katz to try. Please don’t pass it on yet.</b></p>';
+GAME.menuNotes = () => '';
 GAME.sections = [
   { id: 'ideas', title: 'The Ideas Behind It', html: '<ul><li><b>Three kinds of silence.</b> Anthony Back and colleagues (2009) describe awkward silence, when the listener is uneasy; invitational silence, which leaves room for the other person to speak; and compassionate silence, which comes from the listener being present and calm. The game never names them, but they shape what happens: checking the time makes the next silence awkward, and a slow breath makes it a compassionate one.</li>'
     + '<li><b>Connectional silence.</b> Researchers who listened to recorded conversations in serious illness found that pauses that let feeling land were linked to the other person saying more (Bartels and colleagues, 2016; a follow-up study in 2022).</li>'
@@ -682,13 +686,13 @@ GAME.sections = [
 GAME.panel = name => {
   if (name === 'pick') return '<h2 id="pt">Choose Where to Sit</h2><p class="lead">Both scenes are about grief and death.</p><div class="scenes">'
     + SCENES.map((S, i) => '<button class="b" data-a="scene" data-i="' + i + '">' + esc(S.title) + '<small>' + esc(S.blurb) + '</small></button>').join('')
+    + '<button class="b" data-a="practice">Practice at the Door<small>A minute outside the room to try each button once. Then you choose where to sit.</small></button>'
     + '</div><div class="row"><button class="b" data-a="menu">Back to Menu</button></div>';
   if (name === 'intro') { const S = R.S;
     return '<h2 id="pt">' + esc(S.title) + '</h2><p class="lead">' + esc(S.setup) + '</p><p class="muted">' + esc(S.custom) + '</p>'
       + '<p>Stay as long as you like. Leave is in the top corner whenever you want it.</p>'
-      + '<p><b>Would you like to learn the buttons first?</b> You can stop at the door for a minute and try each one before you go in.</p>'
-      + (store.get('taught') ? '<div class="row"><button class="b go" data-a="sit">Sit Down</button><button class="b" data-a="door">Practice at the Door</button></div>'
-        : '<div class="row"><button class="b go" data-a="door">Yes, Practice at the Door</button><button class="b" data-a="sit">No, Go In</button></div>')
+      + '<p><b>Would you like to practice before you go in?</b> You can stop at the door for a minute and try each button once.</p>'
+      + '<div class="row"><button class="b go" data-a="door">Yes, Practice at the Door</button><button class="b" data-a="sit">No, Go In</button></div>'
       + '<div class="row"><button class="b" data-a="play">Another Scene</button></div>'; }
   if (name === 'end') return endHtml();
   return '';
@@ -733,6 +737,7 @@ GAME.action = (a, b) => {
   if (a === 'scene') begin(+b.dataset.i);
   else if (a === 'sit') sitDown();
   else if (a === 'door') goDoor();
+  else if (a === 'practice') { A.init(); goDoor(true); }
   else if (a === 'again') begin(G.scene);
   else if (a === 'save') saveFile('sitting-still-' + R.S.id + '.txt', new Blob([endText()], { type: 'text/plain' }), $('saveMsg'));
 };
