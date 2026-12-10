@@ -1,6 +1,6 @@
 # Chaplain Games
 
-**Everything here is an experiment.** These are early, rough drafts of small games about chaplaincy: sitting with someone who is grieving, listening, keeping a confidence, carrying moral weight. They were built quickly, with Claude (an AI from Anthropic), to try ideas out and talk about them. Most have not yet been played by anyone outside the two of us, reviewed by chaplains or educators, or checked on every phone and browser. Expect rough edges, wrong notes and big changes from one version to the next. They are not training, clinical guidance or a substitute for supervision, and they don't speak for any chaplaincy body, school or service.
+**Everything here is an experiment.** These are early, rough drafts of small games about chaplaincy: sitting with someone who is grieving, listening, keeping a confidence, carrying moral weight. They were built quickly, with Claude (an AI from Anthropic), to try ideas out and talk about them. Most have not yet been played by anyone beyond their makers, reviewed by chaplains or educators, or checked on every phone and browser. Expect rough edges, wrong notes and big changes from one version to the next. They are not training, clinical guidance or a substitute for supervision, and they don't speak for any chaplaincy body, school or service.
 
 Small single-file games about chaplaincy, made by Sandra Katz and Dave Schwartz with Claude. Each game is one HTML file that runs offline in any modern browser, on a phone or a computer, with no account. Nothing you do in them is sent anywhere.
 
