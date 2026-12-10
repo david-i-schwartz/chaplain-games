@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3F6E8C">
+<meta name="generator" content="Manifest 1.10.4">
+<title>LC: Listener&#39;s Challenge</title>
+<script>document.documentElement.classList.remove('nojs')/* scripts run, so the app shows instead of the preview note */</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%233F6E8C%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%3ELC%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script type="application/json" id="app-spec">
+{
+ "code": "LC",
+ "name": "Listener's Challenge",
+ "tagline": "You are the chaplain, and the person you are with starts to cry. What do you do, and what do you do with your own tears?",
+ "version": "0.2",
+ "date": "9 Dec 2026",
+ "unit": {
+  "one": "cell",
+  "many": "cells"
+ },
+ "shape": "circle",
+ "pitch": 0,
+ "accent": "#3F6E8C",
+ "accentDark": "",
+ "features": {
+  "board": false,
+  "picture": false,
+  "edit": false,
+  "progress": false,
+  "project": false,
+  "export": false
+ },
+ "grid": {
+  "minW": 4,
+  "maxW": 160,
+  "defW": 48,
+  "defH": 48,
+  "maxCells": 40000
+ },
+ "boards": [],
+ "palette": [
+  {
+   "name": "White",
+   "hex": "#FFFFFF"
+  },
+  {
+   "name": "Light grey",
+   "hex": "#C8CCD2"
+  },
+  {
+   "name": "Dark grey",
+   "hex": "#5E636B"
+  },
+  {
+   "name": "Black",
+   "hex": "#15171B"
+  },
+  {
+   "name": "Red",
+   "hex": "#D7262E"
+  },
+  {
+   "name": "Orange",
+   "hex": "#F07D1A"
+  },
+  {
+   "name": "Yellow",
+   "hex": "#F6CF2A"
+  },
+  {
+   "name": "Lime",
+   "hex": "#9BCB3C"
+  },
+  {
+   "name": "Green",
+   "hex": "#2E9A4B"
+  },
+  {
+   "name": "Teal",
+   "hex": "#138C8C"
+  },
+  {
+   "name": "Light blue",
+   "hex": "#6CB8E6"
+  },
+  {
+   "name": "Blue",
+   "hex": "#2457B8"
+  },
+  {
+   "name": "Purple",
+   "hex": "#6E3FA3"
+  },
+  {
+   "name": "Pink",
+   "hex": "#EE8CB4"
+  },
+  {
+   "name": "Tan",
+   "hex": "#D9B98C"
+  },
+  {
+   "name": "Brown",
+   "hex": "#7A4A2A"
+  }
+ ],
+ "sets": [],
+ "learn": [
+  {
+   "topic": "Chaplain competencies",
+   "links": [
+    {
+     "title": "Common Qualifications and Competencies for Professional Chaplains",
+     "url": "https://www.apchaplains.org/wp-content/uploads/2022/05/2017-Common-Qualifications-and-Competencies-for-Professional-Chaplains.pdf",
+     "source": "APC, ACPE, CASC, NACC and NAJC, 2017"
+    },
+    {
+     "title": "Changes to Competency Verbiage (PIC2 wording)",
+     "url": "https://www.apchaplains.org/bcci-site/wp-content/uploads/sites/2/2024/02/Changes-to-Competency-Verbiage-Aug-2023.pdf",
+     "source": "BCCI, 2023"
+    },
+    {
+     "title": "Objectives and Outcomes for Level I/Level II CPE",
+     "url": "https://www.manula.com/manuals/acpe/acpe-manuals/2016/en/topic/objectives-and-outcomes-for-level-i-level-ii-cpe",
+     "source": "ACPE"
+    }
+   ]
+  },
+  {
+   "topic": "Tissues and tears",
+   "links": [
+    {
+     "title": "The Tissue Controversy, Tears in Hospitals",
+     "url": "https://www.psychologytoday.com/us/blog/paging-god/201211/the-tissue-controversy-tears-in-hospitals",
+     "source": "Wendy Cadge, Psychology Today, 2012"
+    },
+    {
+     "title": "Time enough for tears?",
+     "url": "https://cmaj.ca/content/188/14/1039",
+     "source": "Stephen Workman, CMAJ, 2016"
+    }
+   ]
+  },
+  {
+   "topic": "When carers cry",
+   "links": [
+    {
+     "title": "Crying: experiences and attitudes of third-year medical students and interns",
+     "url": "https://doi.org/10.1080/10401330903014111",
+     "source": "Sung et al., Teaching and Learning in Medicine, 2009"
+    },
+    {
+     "title": "The Physician's Tears",
+     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6851038/",
+     "source": "Janssens, Sweerts and Vingerhoets, 2019"
+    },
+    {
+     "title": "Counselors' crying in session",
+     "url": "https://tpcjournal.nbcc.org/tag/crying/",
+     "source": "Miles Matise, The Professional Counselor, 2015"
+    }
+   ]
+  },
+  {
+   "topic": "The verbatim",
+   "links": [
+    {
+     "title": "The verbatim exercise in a palliative medicine fellowship",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10171960/",
+     "source": "Powers et al., Palliative Medicine Reports, 2023"
+    }
+   ]
+  }
+ ],
+ "changes": [
+  "Draft 0.2, from S. Katz's first two rounds of feedback: moves inside yourself are marked private, in play and in the record; compassion and openness to their pain added to the feelings you can name; no more \"Another road\" suggestions; a note on how the game decides; non-theistic wording (the chaplai",
+  "Moved onto Manifest 1.10.4 (core 1.7.1), the kit that was called HTML App Generator. Play, words and pictures are unchanged.",
+  "First draft, for S. Katz to try: three visits (a hospital room, long-term care, and an ICU waiting room that is a placeholder for now), silence in real time, your own feelings shown as rising water, and a visit record you can save as text."
+ ],
+ "credits": [
+  "Idea by S. Katz.",
+  "Built by Dave Schwartz with Claude. The scenes were drafted with Claude for S. Katz to correct.",
+  "The people and places are made up. The pictures are drawn in this file; there is no outside code, font or image.",
+  "The ideas behind the game are listed, with links, under Learn the Ideas."
+ ],
+ "homeUrl": "",
+ "oldCodes": [],
+ "key": "lc:",
+ "oldKeys": [],
+ "ext": ".lc.json",
+ "core": "1.7.1",
+ "generator": "1.10.4"
+}
+</script>
+<style>
+/* ==== CORE CSS: made by Manifest 1.10.4 (core 1.7.1). Upgrade it with the generator rather than editing it here. ==== */
+/* Core stylesheet of apps made with Manifest (formerly HTML App Generator). It grew from the stylesheet FIG and BIG share.
+   The app's accent colours come after it, then the app's own styles (APP CSS). */
+
+:root{
+  --bg:#EEF1F5;--panel:#FFFFFF;--ink:#1D2230;--muted:#5B6375;--line:#D5DAE3;--accent:#0E7C7B;--accent-ink:#FFFFFF;--chip:#E3E8EF;--edge:#6F7888;
+  --board:#DCE1E8;--peg:#B4BBC6;--vp:#F5F7FA;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#14171E;--panel:#1C2029;--ink:#E7EAF0;--muted:#9AA3B5;--line:#2E3442;--accent:#3FB8B6;--accent-ink:#0B1F1F;--chip:#262B36;--edge:#8B95A7;--board:#2B303B;--peg:#4C5361;--vp:#12151B;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#14171E;--panel:#1C2029;--ink:#E7EAF0;--muted:#9AA3B5;--line:#2E3442;--accent:#3FB8B6;--accent-ink:#0B1F1F;--chip:#262B36;--edge:#8B95A7;--board:#2B303B;--peg:#4C5361;--vp:#12151B;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5}
+header{max-width:1180px;margin:0 auto;padding:18px 16px 2px}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.1;margin:0 0 4px;letter-spacing:-0.01em;font-weight:800}
+header p{margin:0;color:var(--muted);max-width:62ch}
+.hub-top{margin:0 0 8px}   /* core 1.7: opened from the launcher, ‹ DIS starts the header (house rule 10) */
+.wrap{max-width:1180px;margin:0 auto;padding:12px 16px 40px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.wrap{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}.stage{position:sticky;top:calc(12px + env(safe-area-inset-top,0px))}}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px}
+.controls{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.group{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+h2{font-size:19px;margin:0 0 8px;line-height:1.25;font-weight:750}
+.pick{position:relative;overflow:hidden;display:inline-flex;align-items:center}
+.pick input[type=file]{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);opacity:0;cursor:pointer;font-size:100px}
+h3{font-size:16px;margin:14px 0 4px;font-weight:700}
+.sub{font-size:14px;color:var(--muted);margin:2px 0 0}
+.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.seg{display:flex;background:var(--chip);border-radius:999px;padding:3px;gap:3px;margin:6px 0}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;padding:7px 12px;border-radius:999px;cursor:pointer;min-height:44px;line-height:1.2}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.toolbar .seg{margin:0}
+.tapwrap{display:flex;align-items:center}
+.zoom{display:flex;align-items:center;gap:6px}
+#cmpRow{margin:10px 2px 0}
+#board .cmp{pointer-events:none}
+.btn,.ib{border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:15px;padding:7px 14px;border-radius:999px;cursor:pointer;min-height:44px}
+.ib{width:44px;padding:0;font-size:20px;line-height:1}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+#vp{position:relative;overflow:auto;max-height:70vh;border-radius:12px;background:var(--vp);outline:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#vp:focus-visible{box-shadow:0 0 0 3px var(--accent)}
+#board{display:block;margin:0 auto;touch-action:manipulation}
+#board .cell{pointer-events:all;cursor:pointer;transition:opacity .15s}
+#board .peg{fill:var(--peg);stroke:transparent;stroke-width:.6;pointer-events:all;cursor:pointer}
+#board .bd{fill:var(--board)}
+#board .cl{stroke:var(--muted);stroke-width:.07;opacity:.75}
+#board .ring{fill:none;stroke:var(--accent);stroke-width:.14;pointer-events:none}
+#board .lbl{fill:var(--ink);stroke:var(--board);stroke-width:.28;paint-order:stroke;font-weight:700;font-size:.9px;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#board .cell{transition:none}}
+#empty{padding:48px 20px;text-align:center;color:var(--muted)}
+#empty p{margin:0 auto 14px;max-width:34ch}
+#hud{display:flex;gap:10px;align-items:flex-start;margin:12px 2px 0;min-height:44px}
+#hudDot{width:26px;height:26px;border-radius:50%;flex:none;margin-top:2px;border:1px solid var(--line)}
+#hudDot.empty{background:transparent!important;border-style:dashed}
+#hudName{font-weight:700;font-size:17px;line-height:1.3}
+#hudWhere{font-size:14px;color:var(--muted)}
+.bar{height:10px;background:var(--chip);border-radius:99px;overflow:hidden;margin:4px 0 6px}
+.bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+#pct{font-size:15px;color:var(--ink);margin:0 0 10px;font-variant-numeric:tabular-nums}
+#legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:8px}
+.crow{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:8px 10px;font:inherit;font-size:15px;cursor:pointer;min-height:44px;text-align:left}
+.crow[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.crow .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crow .ct{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700;font-size:14px}
+.crow.done .ct{color:var(--accent)}
+.dot{width:18px;height:18px;border-radius:50%;border:1px solid var(--line);flex:none}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:15px}
+.checks label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--accent)}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.4em;align-items:center;gap:10px;margin:6px 0}
+.row label{color:var(--muted);font-size:15px}
+.row output{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;min-height:44px;margin:0;accent-color:var(--accent)}   /* 44 px tall to tap (house rule 6; 28 px before 1.10.4) */
+#cropWrap{display:flex;justify-content:center;margin:8px 0 4px;background:var(--vp);border-radius:12px;padding:8px}
+#cropCv{display:block;touch-action:none;cursor:crosshair;border-radius:4px;max-width:100%}
+/* the ? help button: a 24 px circle inside a 44 px touch target (house rule 6); the transparent border is the extra target */
+.q{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-10px -10px -10px -4px;vertical-align:middle;border-radius:50%;border:10px solid transparent;background:var(--chip);background-clip:padding-box;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);font:700 13px/1 system-ui,-apple-system,sans-serif;cursor:pointer;padding:0}
+.q[aria-expanded="true"]{background:var(--accent);color:var(--accent-ink);box-shadow:inset 0 0 0 1px var(--accent)}
+.q:focus-visible{outline-offset:-8px}
+.tip{background:var(--chip);border-radius:10px;padding:8px 12px;margin:4px 0 8px}
+.tip p{margin:0 0 6px}.tip p:last-child{margin:0}
+input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;padding:0;background:none;cursor:pointer;overflow:hidden}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
+input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
+input[type=text],select{width:100%;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;padding:7px 10px;min-height:44px}
+details summary{cursor:pointer;font-size:19px;font-weight:750}
+details.mini{margin-top:12px}
+details.mini summary{font-size:16px;font-weight:700;min-height:44px;display:list-item;padding:10px 0;line-height:24px}
+details.mini summary span{font-weight:400;font-size:14px;color:var(--muted)}
+details.mini>summary h3{display:inline;font:inherit;margin:0}
+.group>details.mini{border-top:1px solid var(--line);margin-top:10px}
+textarea{width:100%;height:170px;margin-top:10px;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;padding:8px;resize:vertical}
+#imgMsg,#copyMsg{font-size:14px;color:var(--muted)}
+button:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible,select:focus-visible,label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.warn{margin:8px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:14px;max-width:62ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sub.gap{margin:6px 0 0}
+@media (prefers-reduced-motion:reduce){.bar span{transition:none}}
+.group ul{margin:6px 0 0;padding-left:20px}
+.group li{margin:4px 0}
+.seg.four{flex-wrap:wrap;border-radius:26px}
+.seg.four button{flex:1 1 40%}
+.row.wide{grid-template-columns:7.5em minmax(0,1fr) 3.4em}
+input.zero{--zero:linear-gradient(90deg,var(--line) calc(50% - 1px),var(--muted) calc(50% - 1px),var(--muted) calc(50% + 1px),var(--line) calc(50% + 1px))}
+input.zero::-webkit-slider-runnable-track{background:var(--zero)}
+input.zero::-moz-range-track{background:var(--zero)}
+#bgDot{width:26px;height:26px}
+#cropCv.picking{cursor:copy;outline:3px solid var(--accent);outline-offset:2px}
+#adjReset:disabled{opacity:.5;cursor:default}
+.tip{text-align:left}
+.tip ul{margin:0;padding-left:1.15em}
+.tip li{margin:0 0 6px}
+.tip li:last-child{margin-bottom:0}
+.tip h4{font-size:14px;font-weight:700;color:var(--ink);margin:10px 0 4px}
+.tip h4:first-child{margin-top:0}
+.tip p + ul,.tip ul + p{margin-top:6px}
+.tip a,#learn a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+h2 .q,h3 .q,details.mini .q{margin:-10px -10px -10px -6px}
+/* ---- editing ---- */
+.btn:disabled,.ib:disabled{opacity:.45;cursor:default}
+#editBar{margin:0 0 10px}
+.ebar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.ebar .seg{margin:0;flex:1 1 250px}
+.ebar .zoom{margin-left:auto}
+.pc{display:flex;align-items:center;gap:8px;margin:10px 2px 2px;font-size:15px;min-width:0}
+.pc .dot{width:22px;height:22px}
+.pc b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sws{display:flex;flex-wrap:wrap;gap:10px;padding:6px 6px 8px}
+.swb{position:relative;flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--edge);padding:0;cursor:pointer}
+.swb::after{content:"";position:absolute;inset:-6px;border-radius:50%}
+.swb[aria-pressed="true"]{box-shadow:0 0 0 2px var(--panel),0 0 0 5px var(--accent)}
+#editMsg{min-height:1.5em;margin:2px 2px 0}
+#board.editing .cell{cursor:crosshair}
+#board.lock{touch-action:none}
+.btn.sm{min-height:44px;padding:4px 12px;font-size:14px}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:8px 0}
+/* ---- from BIG, made general ---- */
+#board .ov{pointer-events:none}
+#board .stud{fill:rgba(255,255,255,.16);stroke:rgba(0,0,0,.3);stroke-width:.06}
+#board .hole{fill:var(--board)}
+#board .cell{cursor:pointer}
+#board .bnum{fill:var(--muted);font-size:.8px;font-weight:700;pointer-events:none}
+.seg.six{flex-wrap:wrap;border-radius:26px}
+.seg.six button{flex:1 1 30%}
+.lsw[aria-pressed="false"]{opacity:.22;border-style:dashed}
+.lsw[aria-pressed="true"]{box-shadow:none}
+#palSw,#paintSw{max-height:228px;overflow-y:auto}
+#editBar .sws{padding:6px 2px 8px}
+.pasteBox{margin:12px auto 0;max-width:36ch;min-height:48px;padding:10px 14px;border:2px dashed var(--edge);border-radius:12px;color:var(--muted);font-size:14px;text-align:center;caret-color:transparent;outline:none;overflow:hidden;cursor:text;-webkit-user-select:text;user-select:text}
+.pasteBox:empty::before{content:attr(data-ph)}
+.pasteBox:focus{border-color:var(--accent);color:var(--ink)}
+.pasteBox:focus:empty::before{content:"Now paste: long-press here and choose Paste, or press Ctrl+V / \2318 V."}
+.pasteBox img{max-width:100%;max-height:80px}
+#empty .sub{max-width:40ch;margin:8px auto 0}
+.stepper{display:grid;grid-template-columns:7.5em 44px minmax(3em,auto) 44px;gap:8px;align-items:center;margin:6px 0}
+.stepper label{color:var(--muted);font-size:15px}
+.stepper output{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.controls.solo{max-width:760px;margin:0 auto;width:100%}
+.wrap.solo{grid-template-columns:minmax(0,1fr)!important}
+.foot{max-width:1180px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+/* ---- when scripts can't run (a phone's file preview): only the header and a note show ---- */
+.nojs-note{display:none}
+.nojs .nojs-note{display:block;max-width:640px;margin:8px auto 24px;padding:16px 18px;border:2px solid var(--accent);border-radius:14px;background:var(--panel);font-size:17px;line-height:1.5}
+.nojs .nojs-note a{color:var(--accent);font-weight:700;word-break:break-all}
+.nojs main,.nojs .foot{display:none}
+#homeHow .hh-lead{margin-top:0}
+/* ---- fold-up sections (core 1.4, house rule 10). Every section with a heading is <details class="group" data-ui="…">
+   with its <h2> inside the <summary>: tap the heading to fold or unfold it, and the app remembers each one (st.ui).
+   Reference sections (Learn the Ideas, On Your Phone, About This Version, Credits) start closed; the rest start open. ---- */
+details.group>summary{min-height:44px;margin:-10px 0;padding:10px 0;line-height:24px;list-style-position:inside}
+details.group[open]>summary{margin-bottom:-2px}
+details.group>summary h2{display:inline;margin:0;line-height:inherit}
+details.group>summary .sub{font-weight:400}
+details.group>summary::marker{color:var(--muted)}
+details.group>summary::-webkit-details-marker{color:var(--muted)}
+/* ---- LC's accent colours (from the spec) ---- */
+:root{--accent:#3F6E8C;--accent-ink:#FFFFFF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#82A1B4;--accent-ink:#151A1D}}
+:root[data-theme="dark"]{--accent:#82A1B4;--accent-ink:#151A1D}
+/* ==== APP CSS START ==== */
+/* Listener's Challenge: the scene, the inside row, the acts and the record */
+:root{--lc-wall:#E9E4DC;--lc-floor:#CFC6B8;--lc-furn:#B9AE9E;--lc-furn2:#9C907F;--lc-cloth:#F6F2EA;--lc-win:#CFE2EE;--lc-person:#5D6B7D;--lc-you:#2F3B4A;--lc-tear:#3D8FD1;--lc-water:#4F87AE;--lc-dim:rgba(20,24,32,.18)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lc-wall:#2A2E36;--lc-floor:#22252C;--lc-furn:#4A4F59;--lc-furn2:#5A606B;--lc-cloth:#3A3F48;--lc-win:#33465A;--lc-person:#9FAEC2;--lc-you:#C9D3E0;--lc-tear:#7FC0F2;--lc-water:#6FA5CC;--lc-dim:rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--lc-wall:#2A2E36;--lc-floor:#22252C;--lc-furn:#4A4F59;--lc-furn2:#5A606B;--lc-cloth:#3A3F48;--lc-win:#33465A;--lc-person:#9FAEC2;--lc-you:#C9D3E0;--lc-tear:#7FC0F2;--lc-water:#6FA5CC;--lc-dim:rgba(0,0,0,.35)}
+
+.lc-visits{display:grid;gap:10px;margin-top:8px}
+.lc-visit{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;border-radius:14px;padding:12px 14px;min-height:44px;cursor:pointer}
+.lc-visit b{display:block;font-size:17px}
+.lc-visit span{display:block;font-size:14px;color:var(--muted)}
+.lc-visit .lc-done{color:var(--accent);font-weight:700}
+.lc-visit:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.lc-draft{font-style:italic}
+.lc-ref{background:var(--chip);border-radius:12px;padding:10px 14px;margin:8px 0}
+.lc-col{display:flex;flex-direction:column;gap:8px;max-width:360px}
+.lc-col .btn{text-align:left}
+
+#lcScene{display:block;width:100%;height:auto;max-height:46vh;border-radius:12px;background:var(--lc-wall)}
+#lcScene .wall{fill:var(--lc-wall)}#lcScene .floor{fill:var(--lc-floor)}
+#lcScene .furn{fill:var(--lc-furn)}#lcScene .furn2{fill:var(--lc-furn2)}#lcScene .cloth{fill:var(--lc-cloth)}
+#lcScene .win{fill:var(--lc-win)}#lcScene .line{stroke:var(--lc-furn2);stroke-width:2;fill:none}
+#lcScene .person{fill:var(--lc-person)}
+#lcScene .you{fill:var(--lc-you);opacity:.9}
+#lcScene .youline{fill:none;stroke:var(--lc-you);stroke-width:2}
+#lcScene .water{fill:var(--lc-water);transition:y .6s ease}
+#lcScene .tear{fill:var(--lc-tear)}
+#lcScene .lbl{fill:var(--muted);font-size:11px;font-weight:700}
+#lcScene .dim{fill:var(--lc-dim);opacity:0;transition:opacity .8s}
+#lcScene.quiet .dim{opacity:1}
+.lc-drop{animation:lcDrop 2.2s ease-in infinite}
+.lc-drop.d2{animation-delay:.7s}.lc-drop.d3{animation-delay:1.4s}
+.slow .lc-drop{animation-duration:3.4s}
+@keyframes lcDrop{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(20px);opacity:0}}
+
+.lc-moment{margin:12px 0 4px;font-size:14px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.lc-say{margin:4px 0 10px;font-size:17px}
+.lc-result{border-left:4px solid var(--accent);background:var(--chip);border-radius:0 12px 12px 0;padding:8px 12px;margin:8px 0}
+.lc-result p{margin:0 0 4px}.lc-result p:last-child{margin:0}
+.lc-result .you{font-style:italic}
+.lc-result.lc-private{border-left-style:dashed;background:transparent;border:1px dashed var(--line);border-left:4px dashed var(--accent);border-radius:12px}
+.lc-ptag{font-size:13px;font-weight:700;color:var(--muted)}
+
+.lc-inside{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0}
+.lc-in-head{margin:0 0 6px}
+.lc-close{margin:0 0 6px;font-weight:700;color:var(--accent)}
+.lc-acts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.lc-acts .btn{text-align:left;line-height:1.25}
+.lc-names{background:var(--chip);border-radius:12px;padding:8px}
+.lc-names .btn{background:var(--panel)}
+.lc-grp{margin:10px 0 0;font-size:14px;font-weight:700;color:var(--muted)}
+#lcGame.busy .lc-acts .btn{opacity:.45;pointer-events:none}
+
+.lc-silence,.lc-breathe{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:12px;margin:10px 0;border-radius:14px;background:var(--chip)}
+.lc-silence p,.lc-breathe p{margin:0}
+.lc-ring{width:54px;height:54px;border-radius:50%;border:3px solid var(--accent);animation:lcBreath 8s ease-in-out infinite}
+.lc-breathe .lc-ring{animation:lcBreath 4s ease-in-out 1}
+@keyframes lcBreath{0%,100%{transform:scale(.55)}50%{transform:scale(1)}}
+
+.lc-rec{border-top:1px solid var(--line);padding:10px 0 4px}
+.lc-rec p{margin:0 0 6px}
+.lc-rec .rn{font-size:14px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.lc-rec .ri{font-size:14px;color:var(--muted)}
+.lc-rec .rr{font-size:14px;background:var(--chip);border-radius:10px;padding:6px 10px}
+.lc-rec .tag{display:inline-block;min-width:2.4em;font-weight:700}
+.lc-leave{border-top:1px solid var(--line);margin-top:14px;padding-top:10px}
+.lc-leave .btn{background:transparent;color:var(--muted)}
+.lc-qs{margin:6px 0 12px;padding-left:22px}
+#lcNotes{font-family:inherit;font-size:15px;height:auto;min-height:120px}
+@media (prefers-reduced-motion:reduce){.lc-drop,.lc-ring{animation:none}#lcScene .water,#lcScene .dim{transition:none}}
+/* ==== APP CSS END ==== */
+</style>
+</head>
+<body>
+<div class="nojs-note" id="nojsNote"><p><b>This is only a preview, so LC can’t run here.</b></p><p>To use it, open this file in a web browser on a computer, such as Chrome, Edge, Safari or Firefox.</p></div>
+<header>
+  <div class="hub-top" data-hub="back-icon"></div>
+  <h1 id="appTitle">LC: Listener&#39;s Challenge</h1>
+  <p id="appTag">You are the chaplain, and the person you are with starts to cry. What do you do, and what do you do with your own tears?</p>
+</header>
+<main class="wrap solo">
+  <div class="controls solo">
+    <p class="warn" id="saveMsg" hidden>This browser isn’t keeping your work between visits.</p>
+    <!-- ==== APP PANELS START ==== -->
+    <details class="group" id="playSec" data-ui="playSec" open>
+      <summary><h2>Play <button type="button" class="q" aria-expanded="false" aria-controls="t-play" aria-label="Help: play">?</button></h2></summary>
+      <div class="tip" id="t-play" hidden>
+        <p>This is the game. You are the chaplain, and in each visit the person you are with starts to cry.</p>
+        <ul>
+          <li><b>Each moment</b>, choose one thing to do. Before that, you may take one moment inside yourself.</li>
+          <li><b>Be still</b> starts a real silence. End it when you choose, or wait and see.</li>
+          <li><b>The water in your figure</b> shows what is rising in you.</li>
+          <li><b>There is no score.</b> At the end you see your visit written out like a verbatim.</li>
+        </ul>
+      </div>
+
+      <div id="lcStart">
+        <p>You are the chaplain. In each visit, the person you are with starts to cry. Choose what you do, notice what stirs in you, and see what happens. There is no score.</p>
+        <p class="warn">This game is about illness, grief and tears. If it stirs something in you, that belongs in supervision or with your peer group.</p>
+        <p class="sub"><b>How the game decides.</b> Every line was written ahead of time, for each moment and each choice. What the person says next depends on what you choose and on how open they have become. No AI runs while you play, and nothing is scored. Moves inside yourself stay private: the person never hears them, unless you let a tear show.</p>
+        <p class="sub lc-draft">Draft 0.2 for S. Katz to try. Please don’t pass it on yet.</p>
+        <h3>Choose a Visit</h3>
+        <div class="lc-visits" id="lcVisits"></div>
+      </div>
+
+      <div id="lcIntro" hidden>
+        <h3 id="lcIntroTitle"></h3>
+        <p class="lc-ref" id="lcIntroRef"></p>
+        <p id="lcAskQ"><b>Before you knock:</b> does this touch anything in your own life?</p>
+        <div class="lc-col" role="group" aria-labelledby="lcAskQ">
+          <button type="button" class="btn" data-touch="0">Not that I know of</button>
+          <button type="button" class="btn" data-touch="1">A little</button>
+          <button type="button" class="btn" data-touch="2">Yes, closely</button>
+        </div>
+        <p class="sub">Your answer isn’t kept. It sets how much this visit stirs in you.</p>
+        <div class="btns"><button type="button" class="btn sm" id="lcIntroBack">Choose Another Visit</button></div>
+      </div>
+
+      <div id="lcGame" hidden>
+        <svg id="lcScene" viewBox="0 0 360 210" role="img" aria-labelledby="lcSceneTitle"><title id="lcSceneTitle"></title></svg>
+        <p class="lc-moment" id="lcMoment"></p>
+        <div class="lc-result" id="lcResult" hidden></div>
+        <p class="lc-say" id="lcSay"></p>
+
+        <div class="lc-silence" id="lcSilence" hidden>
+          <div class="lc-ring" aria-hidden="true"></div>
+          <p id="lcSilenceText"></p>
+          <button type="button" class="btn primary" id="lcBreak">Break the Silence</button>
+        </div>
+
+        <div class="lc-inside" id="lcInside">
+          <p class="lc-in-head">Inside you: <b id="lcInnerWord">calm</b></p>
+          <p class="lc-close" id="lcClose" hidden>Your eyes sting. Tears are close.</p>
+          <div class="lc-breathe" id="lcBreathe" hidden><div class="lc-ring" aria-hidden="true"></div><p>Breathe in slowly… and out slower.</p></div>
+          <div class="lc-acts" id="lcInActs">
+            <button type="button" class="btn" data-in="breathe">Breathe</button>
+            <button type="button" class="btn" data-in="name" aria-expanded="false" aria-controls="lcNames">Name what I feel</button>
+            <button type="button" class="btn" data-in="tear">Let a tear show</button>
+            <button type="button" class="btn" data-in="hold" id="lcHold" hidden>Hold it for now</button>
+            <button type="button" class="btn" data-in="aside">Set it aside for supervision</button>
+          </div>
+          <div class="lc-acts lc-names" id="lcNames" hidden role="group" aria-label="What do you feel?"></div>
+          <p class="sub" id="lcInNote">You may take one moment inside before you act. It stays private: the person doesn’t hear it, unless you let a tear show.</p>
+        </div>
+
+        <div id="lcActs">
+          <h3>What Do You Do?</h3>
+          <p class="lc-grp" id="lcG1">Stay with them</p>
+          <div class="lc-acts" role="group" aria-labelledby="lcG1">
+            <button type="button" class="btn" data-act="still">Be still</button>
+            <button type="button" class="btn" data-act="reflect">Reflect what you hear</button>
+            <button type="button" class="btn" data-act="ask">Ask an open question</button>
+            <button type="button" class="btn" data-act="thanks" id="lcThanks" hidden>Receive their thanks</button>
+          </div>
+          <p class="lc-grp" id="lcG2">Offer</p>
+          <div class="lc-acts" role="group" aria-labelledby="lcG2">
+            <button type="button" class="btn" data-act="near">Put the tissues within reach</button>
+            <button type="button" class="btn" data-act="hand">Hand them a tissue</button>
+            <button type="button" class="btn" data-act="touch">Ask before touching</button>
+            <button type="button" class="btn" data-act="pray">Offer a blessing or a quiet moment</button>
+          </div>
+          <p class="lc-grp" id="lcG3">Something else</p>
+          <div class="lc-acts" role="group" aria-labelledby="lcG3">
+            <button type="button" class="btn" data-act="reassure">Reassure</button>
+            <button type="button" class="btn" data-act="share">Share something of your own</button>
+            <button type="button" class="btn" data-act="out">Step out</button>
+          </div>
+        </div>
+
+        <div class="btns" id="lcEndBtns" hidden><button type="button" class="btn primary" id="lcSeeRec">See Your Visit</button></div>
+        <div class="lc-leave"><button type="button" class="btn sm" id="lcLeave">Leave This Visit</button></div>
+      </div>
+
+      <div id="lcRecord" hidden>
+        <h3 id="lcRecTitle">Your Visit</h3>
+        <p class="sub">Written out like a verbatim: P is the person, C is you, the chaplain. “Inside you” lines are private: what you noticed in yourself, for your verbatim, never said aloud.</p>
+        <div id="lcRecList"></div>
+        <h3>Questions to Take With You</h3>
+        <ol class="lc-qs">
+          <li>What do the tears of another person trigger in me?</li>
+          <li>How can I manage my feelings and be emotionally present for another person?</li>
+          <li>What choices do I have?</li>
+        </ol>
+        <label for="lcNotes"><b>Your notes</b> <span class="sub">(kept only until you close this page, unless you save them)</span></label>
+        <textarea id="lcNotes" rows="6"></textarea>
+        <div class="btns">
+          <button type="button" class="btn primary" id="lcSave">Save as Text</button>
+          <button type="button" class="btn" id="lcAgain">Play This Visit Again</button>
+          <button type="button" class="btn" id="lcOther">Choose Another Visit</button>
+        </div>
+        <p class="sub" id="lcSaveMsg" aria-live="polite"></p>
+      </div>
+    </details>
+
+    <details class="group" id="howSec" data-ui="howSec">
+      <summary><h2>How to Play</h2></summary>
+      <ul class="sub">
+        <li>Choose a visit and read the referral. Say whether it touches your own life: that sets how much the visit stirs in you.</li>
+        <li>Each visit has five moments. In each one, choose one thing to do. Before you act, you may take one moment inside: breathe, name what you feel, let a tear show, or set it aside for supervision.</li>
+        <li><b>Be still</b> starts a real silence while the person cries. End it when you choose, or wait and see what happens.</li>
+        <li>The water in your own figure shows what is rising in you, and only you see it. Breathing and naming what you feel bring it down. When tears are close, you can let one show, hold it, or step out.</li>
+        <li>There is no score. The person shows how they are doing only through what they say and do.</li>
+        <li>At the end you see your visit written out like a verbatim, with what you noticed inside yourself kept apart from what you said, and S. Katz’s three questions to take with you.</li>
+        <li><b>How the game decides:</b> every line was written ahead of time, for each moment and each choice. What the person says next depends on what you choose and how open they have become. No AI runs while you play.</li>
+      </ul>
+    </details>
+
+    <details class="group" id="groupSec" data-ui="groupSec">
+      <summary><h2>For CPE Groups</h2></summary>
+      <ul class="sub">
+        <li>Play on one screen everyone can see. Decide each move together, or take turns.</li>
+        <li>Pause at each moment and ask: what is the person feeling? What is stirring in me? What are my choices?</li>
+        <li>Play the same visit twice with different choices and compare the two records.</li>
+        <li>Use Save as Text to bring a record to individual or group supervision, as you would a verbatim.</li>
+        <li>Nothing is kept. When the page closes, the record and notes are gone unless you saved them.</li>
+        <li>The people are made up. If a visit brings up something of your own, take it to your supervisor or peer group.</li>
+      </ul>
+    </details>
+<!-- ==== APP PANELS END ==== -->    <details class="group" id="aboutAll" data-ui="aboutAll">
+      <summary><h2>About</h2></summary>
+      <details class="mini" id="learn" data-ui="learnSec">
+        <summary><h3>Learn the Ideas</h3></summary>
+        <ul class="sub" id="learnList"></ul>
+      </details>
+      <details class="mini" id="homeBox" data-ui="homeSec">
+        <summary><h3>On Your Phone</h3></summary>
+        <div class="sub" id="homeHow"></div>
+      </details>
+      <details class="mini" id="aboutBox" data-ui="aboutSec">
+        <summary><h3>This Version <span class="sub" id="aboutWhen"></span></h3></summary>
+        <ul class="sub" id="aboutList"></ul>
+        <p data-hub="fresh"></p>
+      </details>
+      <details class="mini" id="creditBox" data-ui="creditSec">
+        <summary><h3>Credits</h3></summary>
+        <ul class="sub" id="creditList"></ul>
+      </details>
+    </details>
+  </div>
+</main>
+<p class="foot">LC 0.2, made with Manifest 1.10.4. One file, no server: everything stays in this browser.</p>
+<div id="sr" class="sr" aria-live="polite"></div>
+<script>
+/* LC: Listener's Challenge 0.2. Made with Manifest 1.10.4 (core 1.7.1).
+   The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
+(()=>{
+'use strict';
+const HAS={"board":false,"picture":false,"edit":false,"progress":false,"project":false,"export":false};
+/* ---------- base: helpers, storage, settings, controls and files. Every app has this part. ---------- */
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const plural=(n,one,many)=>n.toLocaleString()+' '+(n===1?one:(many||one+'s'));
+const txt=(id,t)=>{const e=$(id);if(e&&e.textContent!==t)e.textContent=t};
+const signed=v=>v>0?'+'+v:v<0?'−'+(-v):'0';
+const hashStr=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)}return(h>>>0).toString(36)};
+
+/* The app spec: name, version, colours, sizes and words, written by the generator. The page reads it at start-up. */
+const SPEC=JSON.parse($('app-spec').textContent);
+const VERSION=SPEC.version,KEY=SPEC.key;
+
+/* ---------- storage: localStorage when it works, memory when it doesn't ---------- */
+const mem={},unsaved=new Set();
+const store={
+  get(k){if(unsaved.has(k))return mem[k];try{const v=localStorage.getItem(k);if(v!=null)return JSON.parse(v)}catch(e){}return k in mem?mem[k]:null},
+  set(k,v){mem[k]=v;let ok=true;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){ok=false}
+    ok?unsaved.delete(k):unsaved.add(k);const m=$('saveMsg');if(m){const was=m.hidden;m.hidden=!unsaved.size;if(was&&!m.hidden)reveal(m)}return ok},
+  del(k){delete mem[k];unsaved.delete(k);try{localStorage.removeItem(k)}catch(e){}}
+};
+/* An app that was renamed moves what this browser saved under its old names (SPEC.oldKeys). */
+try{for(const ok of SPEC.oldKeys||[]){const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(ok))old.push(k)}
+  for(const k of old){const n=KEY+k.slice(ok.length);if(localStorage.getItem(n)==null)localStorage.setItem(n,localStorage.getItem(k));localStorage.removeItem(k)}}}catch(e){}
+
+/* ---------- hooks: the app's own code (APP CODE) can set any of these ---------- */
+const APP={
+  unit:{one:SPEC.unit.one,many:SPEC.unit.many},
+  palette:SPEC.palette.map((c,i)=>({name:c.name,hex:c.hex.toUpperCase(),code:c.code||'',i})),
+  describe:null,     /* (x, y, colourIndex) => {name, where}: what the readout says about a tapped cell */
+  cellSvg:null,      /* (cell) => SVG markup for one cell; cell has i, x, y, cx, cy, c, hex */
+  cellPaint:null,    /* (g, cell, u) => draws one cell on a canvas for Save picture; u is pixels per cell */
+  lists:[],          /* more lists under Export: {id, label, ext, make: () => text} */
+  onPattern:null,    /* (pattern) => after every rebuild */
+  onSync:null,       /* () => keep the app's own controls in step with the settings */
+  onRefresh:null,    /* () => after every redraw of the cell states */
+  projectOut:null,   /* () => extra data to keep in project files */
+  projectIn:null,    /* (data) => read that data back (tidy it first: files can be old or hand-made) */
+  onStart:null       /* () => once, when the page has loaded */
+};
+const PAL_BY=new Map(APP.palette.map(c=>[c.name,c]));
+const units=n=>plural(n,APP.unit.one,APP.unit.many);   /* "3 beads", "1 bead" */
+const HOOK={load:[],start:[],sync:[],refresh:[],compose:[],after:[],resize:[]};
+
+/* ---------- settings: defaults, allowed choices and number limits, gathered from each part and from the app ---------- */
+const DEF={tap:'inspect',ui:{}},CHOICES={tap:['inspect']},LIMITS={},TIDY=[];
+function addSettings(def,choices,limits,tidyFn){
+  (function deep(d,s){for(const k in s){if(s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k])){if(!d[k]||typeof d[k]!=='object')d[k]={};deep(d[k],s[k])}else d[k]=s[k]}})(DEF,def||{});
+  for(const k in choices||{})CHOICES[k]=[...new Set([...(CHOICES[k]||[]),...choices[k]])];
+  Object.assign(LIMITS,limits||{});if(tidyFn)TIDY.push(tidyFn);
+}
+const getIn=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+const setIn=(o,p,v)=>{const ks=p.split('.'),l=ks.pop();ks.reduce((a,k)=>a[k],o)[l]=v};
+function merge(d,s){
+  if(d===null)return null;   /* null defaults are read back by that part's own tidy step */
+  if(Array.isArray(d))return Array.isArray(s)?s.slice(0,500):d.slice();
+  if(typeof d==='object'){const o={};for(const k in d)o[k]=merge(d[k],s&&typeof s==='object'&&!Array.isArray(s)?s[k]:undefined);return o}
+  return typeof s===typeof d&&(typeof s!=='number'||Number.isFinite(s))?s:d;
+}
+/* tidy: anything read from storage or a file becomes valid settings */
+function tidy(s){
+  if(!s||typeof s!=='object')s={};
+  const o=merge(DEF,s);
+  for(const p in CHOICES)if(!CHOICES[p].includes(getIn(o,p)))setIn(o,p,getIn(DEF,p));
+  for(const p in LIMITS){const[a,b,f]=LIMITS[p],v=Number(getIn(o,p)),d=getIn(DEF,p);setIn(o,p,clamp(Number.isFinite(v)?(f?v:Math.round(v)):d,a,b))}
+  const ui={};if(s.ui&&typeof s.ui==='object')for(const k in s.ui)if(/^\w{1,30}$/.test(k))ui[k]=!!s.ui[k];o.ui=ui;
+  for(const f of TIDY)f(o,s);
+  return o;
+}
+let st=null;
+const saveSettings=()=>store.set(KEY+'settings',st);
+
+/* open every folded section round an element, so something the app shows by itself (a message, a warning, a help tip)
+   can be seen. Returns the element. Sections fold up (house rule 10), so APP CODE should call this too. */
+function reveal(el){for(let d=el&&el.closest?el.closest('details'):null;d;d=d.parentElement?d.parentElement.closest('details'):null)if(!d.open)d.open=true;return el}
+
+/* one-off messages for screen readers */
+function say(t){const e=$('sr');if(!e)return;e.textContent='';setTimeout(()=>{e.textContent=t},60)}
+
+/* ---------- controls ----------
+   .seg buttons with data-k (a setting path) and data-v (its value), checkboxes with data-k, and sliders set up with slider().
+   watch(test, fn) says what happens after a setting changes; anything unclaimed rebuilds. */
+const WATCH=[];
+function watch(test,fn){WATCH.push([test,fn])}
+function changed(k){for(const[t,f]of WATCH)if(typeof t==='function'?t(k):t.test(k)){f(k);return}rebuild()}
+function asValue(k,v){const d=getIn(DEF,k);return typeof d==='number'?Number(v):typeof d==='boolean'?v==='true':v}
+document.querySelectorAll('.seg button[data-k]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;setIn(st,k,asValue(k,b.dataset.v));changed(k)}));
+document.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>c.addEventListener('change',()=>{setIn(st,c.dataset.k,c.checked);changed(c.dataset.k)}));
+const OUT={},FMT={};
+function readout(id,v){const t=(FMT[id]||String)(v),o=$(OUT[id]||id+'Out');if(o&&o.textContent!==t)o.textContent=t;const e=$(id);if(e)e.setAttribute('aria-valuetext',t)}
+function put(id,v){const e=$(id);if(!e)return;e.value=v;readout(id,v)}
+/* fmt: value to text; commit: once when the drag ends; live: on every step of the drag */
+function slider(id,fmt,commit,live){FMT[id]=fmt;const e=$(id);if(!e)return;e.addEventListener('input',()=>{if(live)live(+e.value);readout(id,+e.value)});e.addEventListener('change',()=>commit(+e.value))}
+/* a slider tied straight to a setting */
+function bindSlider(id,key,fmt){slider(id,fmt||String,v=>{setIn(st,key,v);changed(key)});HOOK.sync.push(()=>put(id,getIn(st,key)))}
+function fillBox(id,html){const b=$(id);if(b&&b.dataset.h!==html){b.innerHTML=html;b.dataset.h=html}}
+/* a button that needs a second tap within 3 seconds, for things that can't be undone */
+function twoTap(id,again,fn){const b=$(id);if(!b)return;const label=b.textContent;let armed=0;
+  b.addEventListener('click',()=>{if(!armed){b.textContent=again;armed=setTimeout(()=>{armed=0;b.textContent=label},3000);return}
+    clearTimeout(armed);armed=0;b.textContent=label;fn()})}
+
+/* the three steps every change goes through: rebuild (remake what's shown), sync (controls), refresh (cell states) */
+let rebuild=()=>{saveSettings();sync();refresh()};
+function sync(){
+  document.querySelectorAll('.seg button[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(String(getIn(st,b.dataset.k))===b.dataset.v)));
+  document.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>{c.checked=!!getIn(st,c.dataset.k)});
+  for(const f of HOOK.sync)f();
+  if(APP.onSync)APP.onSync();
+}
+function refresh(){for(const f of HOOK.refresh)f();if(APP.onRefresh)APP.onRefresh()}
+
+/* ---------- files ---------- */
+/* hand a file to the person: through the host's save box where there is one, otherwise as an ordinary download. True if it went. */
+async function saveFile(name,blob,msg){
+  let dl=null;
+  try{if(window.claude&&typeof window.claude.use==='function')dl=await window.claude.use('downloads')}catch(e){}
+  if(dl){
+    try{await dl.save({filename:name,data:blob});msg.textContent='Saved '+name+'.';return true}
+    catch(e){msg.textContent=e&&e.code==='declined'?'Save cancelled.':'Saving isn’t available here. Open the page in your browser instead.';return false}
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);msg.textContent='Downloaded '+name+'.';return true;
+}
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
+const fileBase=()=>{const n=$('projName');return slug(n&&n.value.trim()||'')||slug(SPEC.code+' '+SPEC.unit.one+'s')||'app'};
+/* a CSV cell: quoted when needed, and never read as a formula by a spreadsheet */
+const csv=v=>{let s=String(v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+
+/* ---------- the parts of the page written from the spec: header, Learn the ideas, About, Credits ---------- */
+function specText(){
+  document.title=SPEC.code+': '+SPEC.name;txt('appTitle',SPEC.code+': '+SPEC.name);txt('appTag',SPEC.tagline);
+  const L=$('learnList');if(L)L.innerHTML=(SPEC.learn||[]).map(t=>`<li><b>${esc(t.topic)}</b>: `+t.links.map(l=>
+    `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title)}</a>`+(l.source?` (${esc(l.source)})`:'')).join(', ')+'.</li>').join('');
+  const lg=$('learn');if(lg)lg.hidden=!(SPEC.learn||[]).length;
+  txt('aboutWhen',SPEC.version+' · '+SPEC.date);
+  const A=$('aboutList');if(A)A.innerHTML=(SPEC.changes||[]).map(c=>`<li>${esc(c)}</li>`).join('');
+  const C=$('creditList');if(C)C.innerHTML=(SPEC.credits||[]).concat(CREDITS).map(c=>`<li>${esc(c)}</li>`).join('');
+}
+const CREDITS=[];   /* each part adds the credits it needs */
+
+/* ---------- start-up ---------- */
+function start(){
+  st=tidy(store.get(KEY+'settings'));
+  for(const f of HOOK.load)f();
+  specText();
+  /* a help tip can have more than one ? button: they open and close it together. A ? in a section's heading sits inside
+     its <summary>, so its click stops there: it opens the help (and the section, if folded) without folding the section. */
+  document.querySelectorAll('.q').forEach(b=>b.addEventListener('click',ev=>{if(b.closest('summary')){ev.preventDefault();ev.stopPropagation()}
+    const id=b.getAttribute('aria-controls'),t=$(id);if(!t)return;const open=t.hidden||!!t.closest('details:not([open])');t.hidden=!open;if(open)reveal(t);
+    document.querySelectorAll('.q[aria-controls="'+id+'"]').forEach(x=>x.setAttribute('aria-expanded',String(open)))}));
+  document.querySelectorAll('details[data-ui]').forEach(d=>{const k=d.dataset.ui;d.open=k in st.ui?st.ui[k]:d.hasAttribute('open');
+    d.addEventListener('toggle',()=>{if(st.ui[k]!==d.open){st.ui[k]=d.open;saveSettings()}})});
+  for(const f of HOOK.start)f();
+  if(APP.onStart)APP.onStart();
+  rebuild();
+  homeHint({code:SPEC.code,name:SPEC.name,url:SPEC.homeUrl||'',key:KEY,mount:$('homeHow'),version:SPEC.version,slots:true});
+}
+
+/* ---------- home screen: helps people put the app on a phone's Home Screen ----------
+   Works out where the page is running (iPhone or iPad, Android, a computer, inside another app's browser, already on the
+   Home Screen, opened as a file, or inside another page) and shows the taps that apply, with pictures of the buttons.
+   On a phone it shows once as a card at the bottom until it's dismissed; the steps also go in `mount` if given.
+   Self-contained, so it can also be added to apps the generator didn't make (FIG, BIG): homeHint({code, name, url, key, mount, version, guard}).
+   A site with a launcher (DIS) sets window.HOME_HUB = {name, short, url, how, flag} in each app's web folder. Then, on an iPhone or
+   iPad, the card offers the launcher instead of this one app, and an app opened from inside the launcher gets a Back button and a
+   button that fetches the newest version (a Home Screen app has no address bar to reload from).
+   Core 1.7, the DIS slot: an app can say where those buttons go, in its own screens, with elements marked data-hub:
+     icons      ‹ DIS and ↻, small (a game's menu)          words  "‹ Back to DIS" and "↻ Get the Newest Version", full width (pause)
+     back       "‹ Back to DIS" (end screens, Turn Your Phone)   back-icon  "‹ DIS" (a picture app's header)
+     fresh      "↻ Get the Newest Version" (This Version)
+   data-hub-class="b" gives the buttons the app's own class. With slots (cfg.slots, or any data-hub on the page) there is no
+   floating bar. Opened anywhere but inside the launcher, every slot stays empty and hidden. homeHint.fill(root) fills the
+   slots in root, for a screen drawn after start-up; each is filled once (data-hub-done). Apps without slots keep the bar. */
+function homeHint(cfg){
+  const d=document,ua=navigator.userAgent||'',code=String(cfg.code||'this app'),name=String(cfg.name||code);
+  const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ipad=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),ios=ipad||/iPhone|iPod/.test(ua),android=/Android/.test(ua);
+  let standalone=navigator.standalone===true;try{standalone=standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches}catch(x){}
+  let framed=false;try{framed=window.self!==window.top}catch(x){framed=true}
+  const web=/^https?:$/.test(location.protocol);
+  const inApp=/GSA\/|FBAN|FBAV|FB_IAB|Instagram|Line\/|LinkedInApp|Twitter|Snapchat|Pinterest|; wv\)/.test(ua)||(ios&&!/Safari\//.test(ua));
+  const iosOther=/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+  /* From iOS 26 Safari stops raising the iOS number in its name, so go by its own Version/ number to guess the layout */
+  const sv=/Version\/(\d+)/.exec(ua),safari=sv?+sv[1]:0;
+  const where=standalone?'installed':!web?'file':framed?'framed':ios?(inApp?'ios-app':'ios'):android?(inApp?'android-app':'android'):'computer';
+  const url=cfg.url||(web&&!framed?location.href.split('#')[0]:'');
+  const pre=cfg.key||code.toLowerCase()+':',key=pre+'homeHint',freshKey=pre+'fresh';
+  /* the launcher, if the site has one (checked, since it comes from the page) */
+  let hub=cfg.hub||(typeof window!=='undefined'?window.HOME_HUB:null);
+  hub=hub&&typeof hub==='object'&&typeof hub.url==='string'&&hub.short?{name:String(hub.name||hub.short),short:String(hub.short),url:hub.url,how:String(hub.how||hub.url),flag:String(hub.flag||'')}:null;
+  let inHub=false;if(hub&&standalone&&hub.flag)try{inHub=sessionStorage.getItem(hub.flag)==='1'}catch(x){}
+  /* pictures of the buttons to tap (drawn here, not taken from any system) */
+  const svg=p=>`<span class="hh-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
+  const I={share:svg('<path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 11H6v9h12v-9h-1"/>'),dots:svg('<circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/>'),
+    plus:svg('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>'),kebab:svg('<circle cx="12" cy="5.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor"/>'),
+    compass:svg('<circle cx="12" cy="12" r="8.5"/><path d="M15 9l-2 4-4 2 2-4z" fill="currentColor"/>')};
+  let prompt=null;
+  /* where Share is, from Apple's iPhone and iPad User Guides (iOS 18, 26 and 27): in the bar, behind the three dots, or in the Page Menu */
+  function shareStep(){
+    if(iosOther)return`Tap ${I.share} <b>Share</b> (in the address bar or the ${I.dots} menu).`;
+    if(ipad)return`Tap ${I.share} <b>Share</b> (top right), then <b>View More</b> if you see it.`;
+    const bar=` A Share button ${I.share} in the bar at the bottom? Tap that instead.`;
+    if(safari>=27)return`Tap the small button at the <b>left end of the address bar</b>, then <b>Share</b>.`+bar;
+    if(safari===26)return`Tap ${I.dots} to the right of the address bar, then <b>Share</b>.`+bar;
+    if(safari)return`Tap ${I.share} <b>Share</b>.`;
+    return`Tap ${I.share} <b>Share</b>. No Share button? Tap ${I.dots} or the button at the left end of the address bar, then <b>Share</b>.`;
+  }
+  function steps(){
+    if(where==='ios')return{lead:'It opens like an app, with its own icon.',list:[shareStep(),
+      `Scroll down and tap ${I.plus} <b>Add to Home Screen</b>. Not there? Tap <b>Edit Actions</b> at the bottom of the list and add it.`,
+      'If you see <b>Open as Web App</b>, leave it on.','Tap <b>Add</b>.'],note:'Best done before you start: the Home Screen app keeps its own copy of your work.'};
+    if(where==='ios-app')return{lead:'This page is open inside another app, which can’t add it to your Home Screen.',list:[
+      `Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b>. (Or copy the link and paste it into Safari.)`,
+      `In Safari, find ${I.share} <b>Share</b>, then tap ${I.plus} <b>Add to Home Screen</b>.`],copy:true};
+    if(where==='android')return{lead:'It opens like an app, with its own icon.',list:prompt?[`Tap <b>Install ${e(code)}</b> below.`]:[
+      `Tap ${I.kebab} (top right).`,'Tap <b>Add to Home screen</b> or <b>Install app</b>.','Tap <b>Install</b> or <b>Add</b>.']};
+    if(where==='android-app')return{lead:'This page is open inside another app, which can’t add it to your Home screen.',list:[
+      `Tap ${I.kebab} and choose <b>Open in Chrome</b> (or your browser).`,`Then tap ${I.kebab} again and <b>Add to Home screen</b>.`],copy:true};
+    if(where==='installed')return{lead:inHub?`You opened ${e(code)} from ${e(hub.short)}. Use <b>‹ ${e(hub.short)}</b> at the top to go back.`:`${e(code)} is on your Home Screen. Open it from there any time.`,list:[]};
+    if(where==='file')return{lead:`You opened ${e(code)} as a file. It works here, but a phone can’t run a file like this.`+
+      (url?` On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a> instead and follow the steps it shows.`:' To use it on a phone, it needs a web address.'),list:[],copy:!!url};
+    return{lead:url?`On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a>, and it shows the taps that put ${e(code)} on the Home Screen. On a computer, bookmark it.`:
+      `To put ${e(code)} on a phone, open its web address there.`,list:[],copy:!!url};
+  }
+  /* on an iPhone or iPad with a launcher, the card offers the launcher: one install for every app */
+  const hubCard=!!hub&&(where==='ios'||where==='ios-app');
+  function cardHtml(){
+    return`<div class="hh-t"><span>Get All of ${e(hub.name)}</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`+
+      `<p class="hh-lead">Put ${e(hub.short)} on your Home Screen: every app and game behind one icon.</p>`+
+      (where==='ios-app'?`<p class="hh-note"><b>This page is open inside another app.</b> Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b> first.</p>`:'<p class="hh-note">No Share button? Open this page in Safari first.</p>')+
+      `<div class="hh-btns"><a class="hh-b hh-go" href="${e(hub.how)}">Show Me How</a><button type="button" class="hh-b" data-hh="done">Already Did It</button><button type="button" class="hh-b" data-hh="later">Not Now</button><span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  function html(withTitle){
+    if(withTitle&&hubCard)return cardHtml();
+    const s=steps();
+    return(withTitle?`<div class="hh-t"><span>Put ${e(code)} on your Home Screen</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`:'')+
+      `<p class="hh-lead">${s.lead}</p>`+(s.list.length?`<ol class="hh-steps">${s.list.map(l=>`<li>${l}</li>`).join('')}</ol>`:'')+(s.note?`<p class="hh-note">${s.note}</p>`:'')+
+      (!withTitle&&hub&&!inHub?`<p class="hh-note">Want every app behind one icon? Put <a href="${e(hub.url)}">${e(hub.name)}</a> on your Home Screen instead. <a href="${e(hub.how)}">Show me how</a>.</p>`:'')+
+      `<div class="hh-btns">${prompt?`<button type="button" class="hh-b hh-go" data-hh="install">Install ${e(code)}</button>`:''}${s.copy&&url?'<button type="button" class="hh-b" data-hh="copy">Copy link</button>':''}${withTitle?'<button type="button" class="hh-b" data-hh="later">Not now</button>':''}`+
+      (!withTitle&&web&&!framed?'<button type="button" class="hh-b" data-hh="fresh">Get the Newest Version</button>':'')+`<span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  if(!d.getElementById('hh-style')){const st=d.createElement('style');st.id='hh-style';st.textContent=
+`#hh{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:9999;max-width:520px;margin:0 auto;background:var(--panel,#fff);color:var(--ink,#1b1f24);border:1px solid var(--edge,#c3c9d2);border-radius:16px;box-shadow:0 10px 32px rgba(0,0,0,.28);padding:12px 14px 10px;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh .hh-t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:16px}
+.hh-lead{margin:4px 0}.hh-steps{margin:6px 0;padding-left:1.4em}.hh-steps li{margin:5px 0}
+.hh-i{display:inline-flex;vertical-align:-5px;width:24px;height:24px;align-items:center;justify-content:center;border-radius:7px;background:var(--chip,#e9edf2);color:var(--accent,#0E7C7B);margin:0 1px}.hh-i svg{width:18px;height:18px}
+.hh-note,.hh-msg{color:var(--muted,#5b6470);font-size:13px;margin:4px 0}.hh-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.hh-b{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--chip,#e9edf2);color:inherit;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.hh-go{background:var(--accent,#0E7C7B);color:var(--accent-ink,#fff);border-color:transparent}
+#hh .hh-x{min-width:44px;min-height:44px;border:0;background:transparent;color:inherit;font-size:24px;line-height:1;cursor:pointer}
+#hh-bar{position:absolute;left:calc(6px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));z-index:9998;display:flex;gap:6px;font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh-bar a,#hh-bar button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--panel,#fff);color:var(--ink,#1b1f24);font:inherit;text-decoration:none;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer}
+#hh-bar button{padding:0;font-size:20px}
+[data-hub][hidden]{display:none!important}
+.hh-s{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,var(--line,#c3c9d2));background:var(--panel,#fff);color:var(--ink,#1b1f24);font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer}
+button.hh-s:not(.hh-w){padding:0;font-size:20px}
+.hh-w{display:flex;width:100%;box-sizing:border-box;justify-content:center;text-align:center;text-decoration:none}
+.hh-s:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+#hh-toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(58px + env(safe-area-inset-top));z-index:9999;background:var(--ink,#1b1f24);color:var(--panel,#fff);padding:10px 16px;border-radius:12px;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:90vw}
+#hh-bar a:focus-visible,#hh-bar button:focus-visible,.hh-b:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+@media (prefers-color-scheme:dark){#hh,#hh-bar a,#hh-bar button,.hh-s{background:var(--panel,#1d2229);color:var(--ink,#e8ebef);border-color:var(--edge,#3a424d)}.hh-i,.hh-b{background:var(--chip,#2a313a)}.hh-go{background:var(--accent,#3FB8B6);color:var(--accent-ink,#0B1F1F)}}`;
+    d.head.appendChild(st)}
+  const phone=where==='ios'||where==='ios-app'||where==='android'||where==='android-app';
+  let later=0,seen='';try{seen=localStorage.getItem(key)||'';later=+seen||0}catch(x){}
+  let card=null;
+  /* fetch the newest copy: ask the offline helper to check, then reload; after the reload, say which version this is */
+  async function fresh(m){
+    if(navigator.onLine===false){if(m)m.textContent='You’re offline. Connect to the internet, then try again.';return}
+    if(m)m.textContent='Getting the newest version…';
+    try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(x){}
+    try{sessionStorage.setItem(freshKey,'1')}catch(x){}
+    location.reload();
+  }
+  function wire(box){box.addEventListener('click',async ev=>{
+    const b=ev.target.closest('[data-hh],.hh-x');if(!b)return;const m=box.querySelector('.hh-msg'),act=b.dataset.hh||'later';
+    if(act==='install'&&prompt){prompt.prompt();try{const r=await prompt.userChoice;if(r&&r.outcome==='accepted')hide()}catch(x){}prompt=null;draw()}
+    else if(act==='copy'){try{await navigator.clipboard.writeText(url);if(m)m.textContent='Link copied.'}catch(x){if(m)m.textContent=url}}
+    else if(act==='fresh')fresh(m);
+    else if(act==='done'){try{localStorage.setItem(key,'done')}catch(x){}hide()}
+    else if(act==='later'){try{localStorage.setItem(key,String(Date.now()))}catch(x){}hide()}
+  })}
+  function hide(){if(card){card.remove();card=null}}
+  function draw(){
+    if(cfg.mount){cfg.mount.innerHTML=html(false);if(!cfg.mount.dataset.hh){cfg.mount.dataset.hh='1';wire(cfg.mount)}}
+    if(card)card.innerHTML=html(true);
+  }
+  if(phone&&seen!=='done'&&Date.now()-later>30*864e5){card=d.createElement('div');card.id='hh';card.setAttribute('role','dialog');card.setAttribute('aria-label',hubCard?'Get all of '+hub.name:'Put '+code+' on your Home Screen');d.body.appendChild(card);wire(card)}
+  /* opened from inside the launcher: a way back, and a way to fetch the newest version */
+  /* cfg.guard(kind, go), if given, is asked first ('back' or 'fresh'): a game in the middle of a run returns false, pauses,
+     asks the player, and calls go() if they say yes. Anything else goes ahead at once. */
+  const guard=typeof cfg.guard==='function'?cfg.guard:null,ask=(k,go)=>{try{return!guard||guard(k,go)!==false}catch(x){return true}};
+  const backTo=a=>a.addEventListener('click',ev=>{if(!ask('back',()=>{location.href=hub.url}))ev.preventDefault()});
+  const freshBy=(b,m)=>b.addEventListener('click',()=>{if(ask('fresh',()=>fresh(m)))fresh(m)});
+  function fillHub(root){
+    root=root||d;
+    root.querySelectorAll('[data-hub]:not([data-hub-done])').forEach(el=>{
+      el.setAttribute('data-hub-done','');
+      if(!inHub){el.hidden=true;el.innerHTML='';return}
+      const kind=el.getAttribute('data-hub'),c=e(el.getAttribute('data-hub-class')||'hh-s'),wide=kind==='words'||kind==='back'||kind==='fresh';
+      const back=w=>`<a href="${e(hub.url)}" class="${c}${wide?' hh-w':''}"${w?'':` aria-label="Back to ${e(hub.name)}"`}>‹ ${w?'Back to ':''}${e(hub.short)}</a>`;
+      const fr=w=>`<button type="button" class="${c}${wide?' hh-w':''}" ${w?'':`aria-label="Get the newest version of ${e(code)}"`}>↻${w?' Get the Newest Version':''}</button>`;
+      el.innerHTML=kind==='icons'?back(false)+fr(false):kind==='words'?back(true)+fr(true):kind==='back'?back(true):kind==='back-icon'?back(false)
+        :kind==='fresh'?fr(true)+'<span class="hh-msg" aria-live="polite"></span>':'';
+      el.hidden=!el.innerHTML;
+      el.querySelectorAll('a').forEach(backTo);el.querySelectorAll('button').forEach(b=>freshBy(b,el.querySelector('.hh-msg')));
+    });
+  }
+  homeHint.fill=fillHub;homeHint.inHub=inHub;
+  const slots=!!cfg.slots||!!d.querySelector('[data-hub]');
+  if(inHub&&!slots&&!d.getElementById('hh-bar')){
+    const bar=d.createElement('nav');bar.id='hh-bar';bar.setAttribute('aria-label',hub.short);
+    bar.innerHTML=`<a href="${e(hub.url)}" aria-label="Back to ${e(hub.name)}">‹ ${e(hub.short)}</a><button type="button" aria-label="Get the newest version of ${e(code)}">↻</button>`;
+    backTo(bar.querySelector('a'));freshBy(bar.querySelector('button'),null);d.body.appendChild(bar);
+    /* a page that scrolls makes room for the buttons above its heading; a full-screen game keeps its layout and they sit over its corner */
+    const room=()=>{if(d.documentElement.scrollHeight>innerHeight+8&&!d.body.style.paddingTop)d.body.style.paddingTop='calc(56px + env(safe-area-inset-top))'};
+    room();setTimeout(room,600);
+  }
+  fillHub(d);
+  let was=null;try{was=sessionStorage.getItem(freshKey);if(was)sessionStorage.removeItem(freshKey)}catch(x){}
+  if(was){const t=d.createElement('div');t.id='hh-toast';t.setAttribute('role','status');d.body.appendChild(t);
+    setTimeout(()=>{t.textContent=cfg.version?`${code} is up to date: version ${cfg.version}.`:`${code} is up to date.`},50);setTimeout(()=>t.remove(),5000)}
+  window.addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();prompt=ev;draw()});
+  window.addEventListener('appinstalled',()=>{hide()});
+  draw();
+  return where;
+}
+
+/* ==== APP CODE START ==== */
+/* Listener's Challenge: three pastoral visits in which the person starts to cry. No score: the person's state shows only in
+   what they say and do, and the player's own feelings show as water rising in their figure. Nothing is stored but the
+   settings the core keeps (which sections are open). Idea by S. Katz; built by Dave Schwartz with Claude. */
+
+/* ---------- the visits (made-up people; draft lines for S. Katz to correct) ---------- */
+const SCENES=[
+{id:'hospital',room:'hospital',place:'Hospital Room',who:'Rosa',full:'Rosa Delgado, 72',subj:'she',obj:'her',pos:'her',
+ referral:"Nurse’s referral: Rosa Delgado, 72. This morning she learned her cancer is back, five years after her last treatment. She asked for “someone to talk to.” Her family visits at six.",
+ touch:{you:"“Would it help if I held your hand?”",yes:"She reaches for your hand and holds on tight.",no:"She nods and takes your hand, but she keeps looking at the window."},
+ pray:{you:"“Would you like a blessing, or a moment of quiet together?”",yes:"“Would you pray with me?” she asks. She closes her eyes and holds your hand while you pray with her. At the end she whispers, “Amen. Thank you.”",no:"“Maybe later,” she says. “I can’t yet.”"},
+ reassure:{you:"“You’re strong. You beat this once, and you’ll beat it again.”",then:"She nods, but her eyes go to the window. “Everyone keeps saying that.”"},
+ share:{you:"“My aunt’s cancer came back too.”",then:"Rosa looks at you. “Oh, no. How is she?” For a moment she is taking care of you."},
+ near:["You set the box on the tray table, where she can reach it. A little later she takes one, in her own time.","You set the box within her reach. She nods and goes on."],
+ hand2:"She takes this one too and holds it in her lap without using it. She keeps her eyes on you.",
+ hand:["She takes the tissue and wipes her eyes fast. “Sorry. I’m sorry.” She sits up straighter, as if the crying has to stop.","She takes it. “Thank you.”"],
+ out:{you:"“I’m going to step out for a moment. I’ll come back.”",then:"She nods. “Okay.” The door closes behind you."},
+ close:{deep:"As you stand to go, Rosa says, “Will you come back tomorrow, before my scan?”",warm:"“Thank you for coming, Chaplain.”",closed:"“I’m tired. I think I’ll rest now.” She turns toward the window."},
+ beats:[
+  {cry:2,say:"Rosa looks up as you come in. “They told me this morning. It’s back.” Her face crumples, and she starts to cry.",
+   deepen:"After a while she lets out a long breath. “Five years. I thought I was done with all of this.”",
+   reflect:{you:"“It’s back,” you say quietly.",then:"She nods hard, still crying. Someone has heard it.",d:1},
+   ask:{you:"“What did the doctor tell you?”",then:"She shakes her head. She can’t find the words yet.",d:0}},
+  {cry:1,say:"“My granddaughter’s quinceañera is in March. I already bought the dress.” She laughs and cries at the same time.",
+   deepen:"“Maybe I’ll still go. Maybe I’ll go in a wig.” The laugh fades. “I’m scared, Chaplain.”",
+   reflect:{you:"“You were looking forward to March, and now it feels uncertain.”",then:"“Yes. Exactly that.” She dabs at her eyes with her sleeve.",d:1},
+   ask:{you:"“Tell me about her.”",then:"Her face softens. “Sofia. She’s fifteen. She wants to be a nurse.”",d:1}},
+  {cry:2,say:"“I don’t want to put them through it again. My husband sat with me every day last time. He’s not young anymore.” She covers her face with her hands.",
+   deepen:"From behind her hands: “Who will take care of him, if I’m the one who’s sick?”",
+   reflect:{you:"“You’re carrying them too, not only yourself.”",then:"She lowers her hands. “I always have.”",d:1},
+   ask:{you:"“What was it like for your family last time?”",then:"She tries to answer, then shakes her head and cries harder.",d:0}},
+  {cry:1,say:"She looks straight at you. “Do you think God is punishing me? I went to Mass every Sunday.”",
+   deepen:"She doesn’t wait for an answer. “My mother used to say God doesn’t give you more than you can carry. I can’t carry this.”",
+   reflect:{you:"“That’s a heavy question to be carrying.”",then:"“It is.” She is quiet. “I didn’t think I was allowed to ask it.”",d:1},
+   ask:{you:"“What do you believe about that?”",then:"She thinks for a long moment. “I don’t know anymore. Maybe that’s why I asked for you.”",d:1},
+   reassure:{you:"“God isn’t punishing you, Rosa.”",then:"She looks at you. “How do you know?”"}},
+  {cry:0,say:"She wipes her eyes and looks at the clock. “My family comes at six. I don’t want them to see me like this.”",
+   deepen:"“But maybe they should. Maybe I don’t have to be the strong one tonight.”",
+   reflect:{you:"“You’ve been the strong one for them for a long time.”",then:"She lets out a breath. “Forty-six years.”",d:1},
+   ask:{you:"“What would you want them to see tonight?”",then:"“That I’m still me.” She straightens her blanket.",d:1}}]},
+
+{id:'care',room:'care',place:'Long-Term Care',who:'Walter',full:'Walter Price, 86',subj:'he',obj:'him',pos:'his',
+ referral:"Note from the activities aide: Walter Price, 86. Today is two years since his wife, June, died. His son was coming to visit but called this morning to cancel. Walter has stayed in his room all day.",
+ touch:{you:"“Would it help if I held your hand?”",yes:"He hesitates, then holds out his hand. His grip is strong.",no:"“No, no. I’m all right.” He pats your arm once instead."},
+ pray:{you:"“Would you like a blessing, or a moment of quiet together?”",yes:"He is quiet for a moment. “June’s favorite hymn was ‘It Is Well with My Soul.’ Would you say the first verse with me?” You say it together, slowly.",no:"“No, thank you. I’m not much for that anymore.”"},
+ reassure:{you:"“At least you had fifty-one years together.”",then:"He nods slowly. “That’s what everybody said at the funeral.”"},
+ share:{you:"“I lost my grandfather last year.”",then:"“I’m sorry to hear it,” Walter says, and asks how old he was. The talk turns to you."},
+ near:["You move the tissue box from the dresser to the table by his chair. He doesn’t take one, but he doesn’t hide his face either.","You set the box beside him. He nods."],
+ hand2:"He takes it but doesn’t use it. “I’m all right,” he says, and looks back at the photo.",
+ hand:["He takes it and blows his nose hard. “Well. That’s enough of that.” He turns the photo face down on his knee.","“Thanks.” He folds it into his shirt pocket."],
+ out:{you:"“I’m going to step out for a moment. I’ll come back.”",then:"“Sure,” he says. “I’m not going anywhere.”"},
+ close:{deep:"When you stand, Walter says, “They have music in the lounge on Thursday. Maybe I’ll go, if you’re there.”",warm:"“Thanks for stopping by.”",closed:"“I think I’ll put the radio on now.”"},
+ beats:[
+  {cry:2,say:"Walter is in his armchair, holding a framed photo. “Two years today,” he says. His chin shakes, and he cries quietly, like someone who isn’t used to it.",
+   deepen:"“Fifty-one years we had. And I can’t remember what her voice sounded like.”",
+   reflect:{you:"“Two years today,” you say.",then:"He nods, still looking at the photo.",d:1},
+   ask:{you:"“Is that June?”",then:"He turns the frame so you can see. “Atlantic City, 1961.” Then the tears come again.",d:1}},
+  {cry:1,say:"“My son was going to come. He called this morning. Something at work.” He wipes his face with the back of his hand. “Men my age don’t cry. My father would’ve had something to say about it.”",
+   deepen:"“June would’ve said, ‘Walt, just let it out.’ She always knew what I felt before I did.”",
+   reflect:{you:"“It’s hard to cry, and harder when you were taught not to.”",then:"“You got that right.” He almost smiles.",d:1},
+   ask:{you:"“What would your father have said?”",then:"“Buck up. Be a man.” He shrugs. “Different times.”",d:1}},
+  {cry:2,say:"“I talk to her. Out loud. The aides must think I’ve lost my marbles.” He laughs, and then the tears come harder.",
+   deepen:"“Some mornings I still set out two coffee cups.”",
+   reflect:{you:"“You still talk to her. She’s still part of your days.”",then:"He nods. “Every day.”",d:1},
+   ask:{you:"“What do you tell her?”",then:"He can’t answer yet. He presses his lips together and shakes his head.",d:0}},
+  {cry:1,say:"“We sang in the choir at First Methodist for thirty years. I haven’t set foot in a church since the funeral.” He looks at you sideways. “You’re going to tell me to go back.”",
+   deepen:"“I don’t know if I believe it all anymore. I just miss singing with her.”",
+   reflect:{you:"“Church and June are all tangled up together.”",then:"“That’s it.” He looks at the photo. “I go in there and she’s not next to me.”",d:1},
+   ask:{you:"“What was it like, singing with her?”",then:"He hums a few notes, then stops. “She had the voice. I just stood next to her.”",d:1},
+   reassure:{you:"“God is still with you, Walter.”",then:"“Maybe so.” He looks away. “Doesn’t feel like it.”"}},
+  {cry:0,say:"He rests the photo on his knee. “You’ve been kind to sit with an old man.” He looks tired, but calmer.",
+   deepen:"“Maybe I’ll call my son tonight. Tell him what day it is. He might not remember.”",
+   reflect:{you:"“It’s been a long day of missing her.”",then:"“A long two years.” He nods. “But thanks.”",d:1},
+   ask:{you:"“What will you do with the rest of today?”",then:"He thinks. “Maybe I’ll call my son.”",d:1},
+   thanks:{you:"“It’s an honor to be with you. Thank you for sharing from your heart.”",then:"He looks up at you. His eyes fill again, gently this time. “Well. Thank you for listening to an old man.”",d:2}}]},
+
+{id:'icu',room:'icu',place:'ICU Waiting Room',who:'Marcus',full:'Marcus Bell, 45',subj:'he',obj:'him',pos:'his',placeholder:true,
+ referral:"Page from the ICU charge nurse: Marcus Bell, 45, is in the family waiting room. His wife, Grace, is in emergency surgery for bleeding in her brain. Their children, 6 and 9, are with his sister.",
+ touch:{you:"“Would it help if I put a hand on your shoulder?”",yes:"He nods. His shoulders shake under your hand.",no:"“I’m okay. Just… stay.”"},
+ pray:{you:"“Would you like a blessing for Grace, or a moment of quiet together?”",yes:"He nods. “Yeah. Keep it simple.” He bows his head, holding his phone in both hands.",no:"“Not yet. I’m not there yet.”"},
+ reassure:{you:"“The surgeons here are very good. She’s in good hands.”",then:"He nods quickly. “Yeah. Yeah, I know.” He checks his phone again."},
+ share:{you:"“My father had brain surgery once.”",then:"Marcus looks up. “Was he okay?” Now he is waiting on your answer, not the surgeon’s."},
+ near:["You bring the box from the side table and set it on the chair next to him. He takes one when he’s ready.","You set the box on the chair next to him."],
+ hand2:"He takes it and holds it without using it. “Thanks,” he says quietly, and looks at the door again.",
+ hand:["He takes it, wipes his face and says, “Sorry. I’m a mess.” He sits up and stares at the door.","“Thanks.”"],
+ out:{you:"“I’m going to step out, and I’ll check back with you.”",then:"“Okay,” he says. He doesn’t look up."},
+ close:{deep:"When a nurse comes to say the surgeon will be out soon, Marcus stands and grabs your hand. “Will you come with me?”",warm:"“Thanks for sitting with me.”",closed:"“I think I’ll walk for a bit.” He heads for the hallway."},
+ beats:[
+  {cry:2,say:"Marcus is standing by the window with his phone. When you say who you are, his face goes white. “Did something happen? Is she…?” You tell him you have no news; you came to sit with him. He sits down hard and starts to cry.",
+   deepen:"“They said it’s bleeding in her brain. She was fine at breakfast. She was laughing at the dog.”",
+   reflect:{you:"“You thought I was bringing news.”",then:"“Yeah.” He breathes out. “Everything scares me right now.”",d:1},
+   ask:{you:"“Can you tell me what happened?”",then:"He tries, but the words won’t come yet.",d:0}},
+  {cry:1,say:"“The surgeon said four hours, maybe more. It’s been two.” He keeps checking his phone. “I can’t sit still, and I can’t do anything.”",
+   deepen:"“I keep thinking I should have noticed something. She had a headache on Tuesday.”",
+   reflect:{you:"“Waiting with no way to help is its own kind of hard.”",then:"“It’s the worst.” He puts the phone face down on his knee.",d:1},
+   ask:{you:"“Who else knows you’re here?”",then:"“My sister has the kids. My mom’s flying in tonight.”",d:1}},
+  {cry:2,say:"“Our kids are six and nine. What do I tell them if…” He can’t finish. He bends forward, elbows on his knees, and sobs.",
+   deepen:"After a long while: “I don’t even know how to do the hair. Grace does the hair.” It comes out half a laugh.",
+   reflect:{you:"“You’re already trying to take care of them, even now.”",then:"He nods without lifting his head.",d:1},
+   ask:{you:"“What have you told them so far?”",then:"He shakes his head. He can’t talk yet.",d:0}},
+  {cry:1,say:"He sits up. “My sister keeps texting that she’s praying. I haven’t prayed since I was a kid. Is it fake if I start now?”",
+   deepen:"“An hour ago I made a deal in my head. If she’s okay, I’ll… I don’t even know what I’d promise.”",
+   reflect:{you:"“Part of you wants to pray, and part of you wonders if you’re allowed.”",then:"“Yeah. That’s exactly it.”",d:1},
+   ask:{you:"“If you did pray, what would you want to say?”",then:"He’s quiet. “Just… please.”",d:1},
+   reassure:{you:"“It’s not fake. God hears you.”",then:"“Maybe.” He rubs his face. “I don’t know.”"}},
+  {cry:0,say:"His phone buzzes. It’s his sister, not the doctors. He sets it face down. “Thank you for sitting here. I didn’t want to be alone, I think.”",
+   deepen:"“Will you stay till they come out? You don’t have to.”",
+   reflect:{you:"“It helps not to wait alone.”",then:"“It does.” His shoulders drop a little.",d:1},
+   ask:{you:"“Who can sit with you if I get called away?”",then:"“My brother-in-law can come. I’ll text him.”",d:1},
+   thanks:{you:"“It’s an honor to be with you. Thank you for sharing from your heart.”",then:"He nods slowly, and his shoulders drop. “I didn’t expect to say any of that out loud.”",d:2}}]}
+];
+
+const FEELINGS=['compassion','openness to their pain','sadness','helplessness','an urge to fix it','a memory of my own','fear','discomfort','something else'];
+const TOUCHED=['Not that I know of','A little','Yes, closely'];
+const BASE={2:14,1:9,0:6},WAIT={2:10,1:7,0:7};
+const word=v=>v>=90?'tears coming':v>=75?'close to tears':v>=50?'rising':v>=25?'stirring':'calm';
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const fill=(t,sc)=>t.replace(/\{who\}/g,sc.who).replace(/\{subj\}/g,sc.subj).replace(/\{Subj\}/g,cap(sc.subj)).replace(/\{obj\}/g,sc.obj).replace(/\{pos\}/g,sc.pos);
+const played=new Set();
+let S=null,timer=0,busyT=0;
+
+/* ---------- screens ---------- */
+function show(id){for(const s of ['lcStart','lcIntro','lcGame','lcRecord'])$(s).hidden=s!==id;reveal($(id))}
+function lift(el){try{el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}catch(e){}}
+function renderStart(){
+  $('lcVisits').innerHTML=SCENES.map((sc,i)=>`<button type="button" class="lc-visit" data-visit="${i}"><b>${esc(sc.place)}: ${esc(sc.who)}</b>`+
+    `<span>${esc(sc.full)}${sc.placeholder?'. A placeholder visit for now.':''}</span>${played.has(sc.id)?'<span class="lc-done">Played this time</span>':''}</button>`).join('');
+}
+function goStart(){stopTimers();S=null;renderStart();show('lcStart')}
+function openIntro(i){
+  const sc=SCENES[i];$('lcIntro').dataset.visit=i;
+  txt('lcIntroTitle',sc.place+': '+sc.who);txt('lcIntroRef',sc.referral);
+  show('lcIntro');lift($('lcIntro'));say(sc.place+'. '+sc.referral+' Before you knock: does this touch anything in your own life?');
+}
+
+/* ---------- a visit ---------- */
+function startVisit(i,touched){
+  const sc=SCENES[i];
+  S={sc,idx:i,touched,mult:[1,1.35,1.7][touched],inner:[5,15,25][touched],open:1,i:0,named:false,entries:[],ended:false,out:false,result:null};
+  show('lcGame');$('lcEndBtns').hidden=true;$('lcActs').hidden=false;$('lcInside').hidden=false;
+  enterBeat();render();lift($('lcScene'));announce();
+}
+function enterBeat(){
+  const b=S.sc.beats[S.i];
+  S.inner=clamp(S.inner+Math.round(BASE[b.cry]*S.mult*(S.named?0.75:1)),0,100);
+  S.cur={silences:[],inside:'',insideUsed:false,breathed:false,word:word(S.inner)};S.cry=b.cry;
+}
+function sceneSay(){return S.ended?S.closeText:S.sc.beats[S.i].say}
+function render(){
+  const sc=S.sc;
+  txt('lcMoment',S.ended?'The visit ends':`Moment ${S.i+1} of ${sc.beats.length} · ${sc.place}`);
+  const r=$('lcResult');
+  if(S.result){r.classList.toggle('lc-private',!!S.result.private);r.innerHTML=(S.result.private?'<p class="lc-ptag">Inside you, private. The person doesn’t hear this.</p>':'')+(S.result.you?`<p class="you">${esc(S.result.you)}</p>`:'')+`<p>${esc(S.result.then)}</p>`;r.hidden=false}else r.hidden=true;
+  txt('lcSay',sceneSay());
+  const w=word(S.inner);txt('lcInnerWord',w);
+  $('lcClose').hidden=S.ended||S.inner<75;$('lcHold').hidden=S.inner<75;
+  const used=S.cur&&S.cur.insideUsed;
+  document.querySelectorAll('#lcInActs .btn').forEach(b=>{b.disabled=!!used||S.ended});
+  $('lcThanks').hidden=S.ended||!(S.sc.beats[S.i]&&S.sc.beats[S.i].thanks);
+  txt('lcInNote',S.ended?'':used?'You have taken a moment inside. Now choose what you do.':'You may take one moment inside before you act. It stays private: the person doesn’t hear it, unless you let a tear show.');
+  drawScene();
+}
+function announce(extra){say((extra?extra+' ':'')+(S.ended?'The visit ends. ':`Moment ${S.i+1} of ${S.sc.beats.length}. `)+sceneSay()+(S.ended?'':' Inside you: '+word(S.inner)+'.'))}
+
+/* ---------- the picture ---------- */
+/* a seated figure: x is its middle, seat is where it sits; legs reach the floor at y 152 */
+function person(x,seat,cry,legs){
+  const dy=cry===2?9:cry===1?3:0,hx=cry===2?3:0,hy=seat-60+dy;
+  const drops=cry===2?[[hx-6,hy+5,''],[hx+6,hy+6,' d2'],[hx-2,hy+9,' d3']]:cry===1?[[hx+6,hy+6,'']]:[];
+  return `<g class="${cry===1?'slow':''}">`+
+    (legs?`<rect class="person" x="${x-15}" y="${seat+6}" width="11" height="${148-seat}" rx="4"/><rect class="person" x="${x+4}" y="${seat+6}" width="11" height="${148-seat}" rx="4"/><rect class="person" x="${x-23}" y="${seat-6}" width="46" height="16" rx="7"/>`:'')+
+    `<path class="person" d="M${x-25},${seat} Q${x-27},${seat-40} ${x},${seat-44} Q${x+27},${seat-40} ${x+25},${seat} Z"/>`+
+    `<circle class="person" cx="${x+hx}" cy="${hy}" r="14"/>`+
+    drops.map(([dx,dy2,c])=>`<path class="tear lc-drop${c}" d="M${x+dx},${dy2} q3,4.5 0,6.8 q-3,-2.3 0,-6.8z"/>`).join('')+`</g>`;
+}
+function room(kind,cry){
+  const base=`<rect class="wall" width="360" height="150"/><rect class="floor" y="150" width="360" height="60"/>`;
+  if(kind==='hospital')return base+
+    `<rect class="win" x="28" y="22" width="92" height="62" rx="4"/><path class="line" d="M74,22v62M28,53h92"/>`+
+    `<rect class="furn2" x="176" y="150" width="6" height="16"/><rect class="furn2" x="330" y="150" width="6" height="16"/>`+
+    `<rect class="furn" x="170" y="118" width="172" height="32" rx="6"/><rect class="furn2" x="326" y="80" width="12" height="72" rx="4"/>`+
+    `<rect class="cloth" x="292" y="82" width="34" height="30" rx="8"/>`+
+    `<path class="line" d="M352,36V166"/><rect class="cloth" x="346" y="40" width="12" height="18" rx="3"/>`+
+    `<rect class="furn2" x="136" y="100" width="44" height="6" rx="2"/><path class="line" d="M158,106V166"/><rect class="cloth" x="146" y="90" width="20" height="10" rx="2"/>`+
+    person(290,120,cry,false)+`<rect class="cloth" x="182" y="108" width="146" height="22" rx="9"/>`;
+  if(kind==='care')return base+
+    `<rect class="win" x="30" y="24" width="84" height="60" rx="4"/><path class="line" d="M72,24v60M30,54h84"/>`+
+    `<rect class="furn2" x="122" y="96" width="62" height="56" rx="3"/><rect class="cloth" x="140" y="80" width="16" height="16" rx="2"/><path class="line" d="M170,96V70"/><path class="furn" d="M162,70h16l-4,-12h-8z"/>`+
+    `<rect class="furn2" x="234" y="58" width="84" height="66" rx="16"/>`+person(276,116,cry,false)+
+    `<rect class="cloth" x="268" y="92" width="16" height="13" rx="2"/>`+
+    `<rect class="furn" x="226" y="108" width="100" height="44" rx="14"/><rect class="furn2" x="226" y="100" width="16" height="52" rx="7"/><rect class="furn2" x="310" y="100" width="16" height="52" rx="7"/>`;
+  return base+
+    `<rect class="furn2" x="150" y="44" width="40" height="40" rx="4"/><rect class="win" x="155" y="49" width="30" height="24" rx="2"/>`+
+    `<circle class="cloth" cx="220" cy="34" r="13"/><path class="line" d="M220,34v-8M220,34l6,3"/>`+
+    `<rect class="win" x="292" y="24" width="56" height="70" rx="3"/><path class="line" d="M292,38h56M292,52h56M292,66h56M292,80h56"/>`+
+    [128,182,236].map(x=>`<rect class="furn2" x="${x+2}" y="96" width="44" height="24" rx="6"/><rect class="furn2" x="${x+20}" y="130" width="6" height="22"/><rect class="furn" x="${x}" y="118" width="48" height="12" rx="4"/>`).join('')+
+    person(260,120,cry,true);
+}
+function drawScene(){
+  const sc=S.sc,cry=S.ended?0:S.cry;
+  const lvl=S.inner,top=128,bot=210,wy=bot-(bot-top)*lvl/100;
+  const you=`<clipPath id="lcYouClip"><path d="M24,212 Q24,170 70,164 Q116,170 116,212 Z"/><circle cx="70" cy="146" r="19"/></clipPath>`+
+    `<path class="you" d="M24,212 Q24,170 70,164 Q116,170 116,212 Z"/><circle class="you" cx="70" cy="146" r="19"/>`+
+    `<rect class="water" clip-path="url(#lcYouClip)" x="20" y="${wy.toFixed(1)}" width="100" height="90"/>`+
+    `<path class="youline" d="M24,212 Q24,170 70,164 Q116,170 116,212 Z"/><circle class="youline" cx="70" cy="146" r="19"/>`+
+    `<text class="lbl" x="96" y="140">You</text>`;
+  const svg=$('lcScene');
+  const state=cry===2?'crying hard':cry===1?'crying softly':'not crying now';
+  svg.innerHTML=`<title id="lcSceneTitle">${esc(`${sc.place}. ${sc.who} is ${state}. Inside you: ${word(lvl)}.`)}</title>`+room(sc.room,cry)+you+`<rect class="dim" width="360" height="210"/>`;
+  svg.classList.toggle('quiet',!!S.silent);
+}
+
+/* ---------- inside ---------- */
+function setBusy(on){S.busy=on;$('lcGame').classList.toggle('busy',on)}
+function inside(kind,feel){
+  if(!S||S.ended||S.busy||S.cur.insideUsed)return;
+  const sc=S.sc;let t='',rec='';
+  if(kind==='breathe'){
+    S.cur.insideUsed=true;setBusy(true);$('lcBreathe').hidden=false;say('Breathe in slowly, and out slower.');
+    busyT=setTimeout(()=>{$('lcBreathe').hidden=true;setBusy(false);S.inner=clamp(S.inner-15,0,100);S.cur.breathed=true;
+      S.cur.inside='You breathed.';S.result={you:'',then:'You breathe in slowly, and out slower. Your feet are on the floor.',private:true};render();say(S.result.then+' Inside you: '+word(S.inner)+'.')},4000);
+    render();return;
+  }
+  if(kind==='name'){S.inner=clamp(S.inner-10,0,100);S.named=true;t=`You name it to yourself: ${feel}. Naming it steadies you a little.`;rec=`You named it: ${feel}.`;$('lcNames').hidden=true}
+  else if(kind==='aside'){S.inner=clamp(S.inner-6,0,100);t='You notice what is stirring in you and set it aside, to bring to supervision.';rec='You set it aside for supervision.'}
+  else if(kind==='hold'){t=fill('You hold it in. Your throat is tight, but you stay with {who}.',sc);rec='You held your tears in.'}
+  else if(kind==='tear'){
+    if(S.inner<50){S.inner=clamp(S.inner-10,0,100);t=fill('Your eyes fill a little, and you let them. {who} doesn’t seem to notice, or doesn’t mind.',sc);rec='You let your eyes fill.'}
+    else if(S.inner<90&&S.open>=1){S.inner=clamp(S.inner-20,0,100);S.open+=1;t=fill('A tear runs down your cheek, and {who} sees it. “You’re crying too,” {subj} says softly, and something in {pos} shoulders lets go.',sc);rec=fill('You let a tear show. {who} saw it and softened.',sc)}
+    else{S.inner=clamp(S.inner-30,0,100);S.open-=1;t=fill('Your voice catches, and more tears come than you meant. {who} looks at you with worry. “Oh, I’m sorry. I didn’t mean to upset you.” For a moment, {subj} is looking after you.',sc);rec=fill('Your tears came more than you meant, and {who} began looking after you.',sc)}
+  }
+  S.cur.insideUsed=true;S.cur.inside=rec;S.result={you:'',then:t,private:kind!=='tear'};render();say((kind!=='tear'?'Private. ':'')+t+' Inside you: '+word(S.inner)+'.');
+}
+
+/* ---------- acts ---------- */
+function resolve(id,i){
+  const sc=S.sc,b=sc.beats[i],hi=S.open>=2,peak=b.cry===2;
+  switch(id){
+    case 'reflect':return{you:b.reflect.you,then:b.reflect.then,d:b.reflect.d,dIn:0};
+    case 'ask':return{you:b.ask.you,then:b.ask.then,d:b.ask.d,dIn:0};
+    case 'near':return{you:'(You put the tissues within reach.)',then:peak?sc.near[0]:sc.near[1],d:peak?1:0,dIn:0};
+    case 'hand':return{you:`(You hand ${sc.obj} a tissue.)`,then:S.handed?sc.hand2:peak?sc.hand[0]:sc.hand[1],d:peak?-1:0,dIn:0};
+    case 'thanks':return b.thanks?{you:b.thanks.you,then:b.thanks.then,d:b.thanks.d,dIn:0}:null;
+    case 'touch':return{you:sc.touch.you,then:hi?sc.touch.yes:sc.touch.no,d:hi?1:0,dIn:4};
+    case 'pray':return{you:sc.pray.you,then:hi?sc.pray.yes:sc.pray.no,d:hi?2:0,dIn:hi?3:0};
+    case 'reassure':{const r=b.reassure||sc.reassure;return{you:r.you,then:r.then,d:-1,dIn:0}}
+    case 'share':return{you:sc.share.you,then:sc.share.then,d:-1,dIn:10};
+    case 'out':return{you:sc.out.you,then:sc.out.then,d:0,dIn:0};
+  }
+  return null;
+}
+function act(id){
+  if(!S||S.ended||S.busy||S.silent)return;
+  if(id==='still'){startSilence();return}
+  const r=resolve(id,S.i);if(!r)return;
+  commit(id,r);
+}
+function commit(id,r){
+  const b=S.sc.beats[S.i];
+  S.entries.push({n:S.i+1,say:b.say,pre:S.cur.silences.slice(),you:r.you,then:r.then,inside:S.cur.inside,inner:S.cur.word,id});
+  S.open+=r.d;S.inner=clamp(S.inner+r.dIn,0,100);S.result={you:r.you,then:r.then};$('lcNames').hidden=true;if(id==='hand')S.handed=true;
+  if(id==='out'){S.out=true;finish();return}
+  S.i++;
+  if(S.i>=S.sc.beats.length){finish();return}
+  enterBeat();render();lift($('lcScene'));announce((r.you?r.you+' ':'')+r.then);
+}
+function finish(){
+  const sc=S.sc;S.ended=true;played.add(sc.id);
+  S.closeText=S.open>=6?sc.close.deep:S.open>=2?sc.close.warm:sc.close.closed;
+  $('lcActs').hidden=true;$('lcInside').hidden=true;$('lcEndBtns').hidden=false;
+  render();lift($('lcScene'));announce((S.result.you?S.result.you+' ':'')+S.result.then);
+}
+
+/* ---------- silence, in real time ---------- */
+function startSilence(){
+  const sc=S.sc,b=sc.beats[S.i],need=WAIT[b.cry];let s=0;
+  S.silent=true;$('lcSilence').hidden=false;$('lcActs').hidden=true;$('lcInside').hidden=true;$('lcResult').hidden=true;
+  const line=()=>txt('lcSilenceText',s<4?`Silence. ${b.cry?`${sc.who} is crying.`:`${sc.who} is quiet.`}`:'The quiet goes on.');
+  line();drawScene();say(`Silence. ${sc.who} ${b.cry?'is crying':'is quiet'}. Tap Break the Silence when you choose.`);
+  timer=setInterval(()=>{s++;S.silS=s;
+    if(!S.cur.breathed&&s%2===0){S.inner=clamp(S.inner+1,0,100);txt('lcInnerWord',word(S.inner))}
+    line();if(s===4)drawScene();
+    if(s>=need){stopSilence(false)}
+  },1000);
+}
+function stopSilence(early){
+  clearInterval(timer);timer=0;const s=S.silS||0;S.silS=0;S.silent=false;
+  $('lcSilence').hidden=true;$('lcActs').hidden=false;$('lcInside').hidden=false;
+  const b=S.sc.beats[S.i];
+  if(early){S.cur.silences.push(s);S.result={you:'',then:`You break the silence after ${s} ${s===1?'second':'seconds'}. ${S.sc.who} is still with you.`};render();say(S.result.then+' Choose what you do.');return}
+  commit('still',{you:`(You stay quiet for ${s} seconds.)`,then:b.deepen,d:2,dIn:4});
+}
+function stopTimers(){clearInterval(timer);timer=0;clearTimeout(busyT);busyT=0;if(S){S.silent=false;S.busy=false}
+  $('lcGame').classList.remove('busy');$('lcSilence').hidden=true;$('lcBreathe').hidden=true}
+
+/* ---------- the record ---------- */
+function renderRecord(){
+  const sc=S.sc;txt('lcRecTitle','Your Visit: '+sc.place);
+  let h=`<p class="ri">${esc(sc.full)}. Before you knocked, you said this touched your own life: ${esc(TOUCHED[S.touched].toLowerCase())}.</p>`;
+  for(const e of S.entries){
+    h+=`<div class="lc-rec"><p class="rn">Moment ${e.n}</p><p><span class="tag">P${e.n}</span> ${esc(e.say)}</p>`+
+      `<p class="ri"><b>Inside you (private, for your verbatim):</b> ${esc(e.inner)}.${e.inside?' '+esc(e.inside):''}</p>`+
+      e.pre.map(s=>`<p><span class="tag">C${e.n}</span> (Silent ${s} ${s===1?'second':'seconds'}, then you spoke.)</p>`).join('')+
+      `<p><span class="tag">C${e.n}</span> ${esc(e.you)}</p><p><span class="tag"></span> ${esc(e.then)}</p></div>`;
+  }
+  h+=`<div class="lc-rec"><p class="rn">${S.out?'You stepped out':'Closing'}</p>${S.out?`<p>You left after moment ${S.entries.length} of ${sc.beats.length}.</p>`:''}<p>${esc(S.closeText)}</p></div>`;
+  $('lcRecList').innerHTML=h;show('lcRecord');lift($('lcRecord'));say('Your visit, written out. Moments '+S.entries.length+'.');
+}
+function recordText(){
+  const sc=S.sc,L=[],d=new Date();
+  L.push("Listener's Challenge: a visit record",'',`Visit: ${sc.place} (${sc.full}, a made-up person)`,`Saved: ${d.getDate()} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]} ${d.getFullYear()}`,
+    `Before you knocked, does this touch your own life? ${TOUCHED[S.touched]}`,'',`Referral: ${sc.referral}`,'');
+  for(const e of S.entries){
+    L.push(`Moment ${e.n}`,`P${e.n}: ${e.say}`,`Inside you (private, for your verbatim): ${e.inner}.${e.inside?' '+e.inside:''}`);
+    for(const s of e.pre)L.push(`C${e.n}: (Silent ${s} ${s===1?'second':'seconds'}, then you spoke.)`);
+    L.push(`C${e.n}: ${e.you}`,`     ${e.then}`,'');
+  }
+  L.push(S.out?`You stepped out after moment ${S.entries.length} of ${sc.beats.length}.`:'Closing',S.closeText,'',
+    'Questions to take with you','1. What do the tears of another person trigger in me?','2. How can I manage my feelings and be emotionally present for another person?','3. What choices do I have?','');
+  const notes=$('lcNotes').value.trim();if(notes)L.push('My notes',notes,'');
+  L.push(`Idea by S. Katz. Built by Dave Schwartz with Claude. Listener's Challenge ${SPEC.version} (draft).`);
+  return L.join('\n');
+}
+
+/* ---------- start-up ---------- */
+APP.onStart=()=>{
+  $('lcNames').innerHTML=FEELINGS.map(f=>`<button type="button" class="btn" data-feel="${esc(f)}">${esc(cap(f))}</button>`).join('')+
+    '<button type="button" class="btn" data-feel="">Not now</button>';
+  $('lcVisits').addEventListener('click',e=>{const b=e.target.closest('[data-visit]');if(b)openIntro(+b.dataset.visit)});
+  document.querySelectorAll('[data-touch]').forEach(b=>b.addEventListener('click',()=>startVisit(+$('lcIntro').dataset.visit,+b.dataset.touch)));
+  $('lcIntroBack').addEventListener('click',goStart);
+  document.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>act(b.dataset.act)));
+  document.querySelectorAll('[data-in]').forEach(b=>b.addEventListener('click',()=>{
+    if(b.dataset.in==='name'){const n=$('lcNames'),open=n.hidden;n.hidden=!open;b.setAttribute('aria-expanded',String(open));if(open){const f=n.querySelector('button');if(f)f.focus()}return}
+    inside(b.dataset.in)}));
+  $('lcNames').addEventListener('click',e=>{const b=e.target.closest('[data-feel]');if(!b)return;
+    if(!b.dataset.feel){$('lcNames').hidden=true;document.querySelector('[data-in="name"]').setAttribute('aria-expanded','false');return}
+    document.querySelector('[data-in="name"]').setAttribute('aria-expanded','false');inside('name',b.dataset.feel)});
+  $('lcBreak').addEventListener('click',()=>{if(S&&S.silent)stopSilence(true)});
+  $('lcSeeRec').addEventListener('click',renderRecord);
+  twoTap('lcLeave','Tap again to leave',goStart);
+  $('lcAgain').addEventListener('click',()=>{const i=S.idx;$('lcNotes').value='';$('lcSaveMsg').textContent='';stopTimers();openIntro(i)});
+  $('lcOther').addEventListener('click',()=>{$('lcNotes').value='';$('lcSaveMsg').textContent='';goStart()});
+  $('lcSave').addEventListener('click',()=>{if(!S)return;saveFile(`listeners-challenge-${S.sc.id}.txt`,new Blob([recordText()],{type:'text/plain;charset=utf-8'}),$('lcSaveMsg'))});
+  renderStart();
+};
+/* ==== APP CODE END ==== */
+
+start();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+{
+ "kind": "game",
+ "code": "STILL",
+ "name": "Sitting Still",
+ "tagline": "Sit with someone who is grieving. Notice the urge to say something, and see what happens when you wait.",
+ "version": "0.3",
+ "date": "10 December 2026",
+ "accent": "#5B6B8C",
+ "story": "Someone close to grief has a few minutes, and you are sitting beside them. You'll feel the urge to say something, fix something or check the time. You can act on any of it. Or you can stay, breathe and wait, and see what they say when the silence is theirs. Content note: this game is about grief and death.",
+ "canvasLabel": "Two people sitting side by side in a quiet room.",
+ "playLabel": "Sit Down",
+ "look": {
+  "light": {
+   "bg": "#efe9df",
+   "panel": "#fbf8f3",
+   "ink": "#2b2a33",
+   "muted": "#615d6b",
+   "accent": "#4b5b7c",
+   "btn": "#3d4a66",
+   "btnInk": "#fbf8f3",
+   "line": "rgba(43,42,51,.2)",
+   "pad": "rgba(251,248,243,.94)",
+   "padInk": "#2b2a33",
+   "padLine": "rgba(43,42,51,.4)"
+  },
+  "dark": {
+   "bg": "#1d1f27",
+   "panel": "#262833",
+   "ink": "#ecebf2",
+   "muted": "#b6b3c4",
+   "accent": "#aab8dc",
+   "btn": "#c9d2ea",
+   "btnInk": "#1d1f27",
+   "line": "rgba(236,235,242,.2)",
+   "pad": "rgba(38,40,51,.94)",
+   "padInk": "#ecebf2",
+   "padLine": "rgba(236,235,242,.4)"
+  }
+ },
+ "controls": {
+  "stick": false,
+  "buttons": []
+ },
+ "orientation": "both",
+ "layout": {
+  "deck": 0,
+  "float": 0,
+  "keys": 0
+ },
+ "changes": [
+  "Version 0.3, 10 December 2026 (a private draft, not on the site). A practice at the door before each visit: one slow breath, one urge, and someone who opens the door and speaks, so you can try each button before you go in. The person’s words now come in a bubble that points to them, with their name, in place of the text at the top. Everything that’s yours is in your colour: your quiet thoughts are small clouds above your head, your urges and replies are buttons with dots that lead back to you, and your own words are in a bubble that points to you. Hold to Breathe is now a smaller button on the floor right under you.",
+  "Version 0.2, 9 December 2026 (a private draft, not on the site). The Hold to Breathe button no longer covers the two people’s heads, and you can also press and hold anywhere in the room to breathe. Quiet thoughts rise beside you while you breathe. Both people breathe and nod, she cries when her eyes fill, fidgets, looks at you or away, and fades a little when you act on an urge, coming back as the quiet returns.",
+  "Version 0.1, 9 December 2026 (a private draft, not on the site). The first version: two scenes, a shiva house and a hospital staff room; urges that rise and fade; Hold to Breathe; replies of a nod, a few words back or silence; and an ending with a timeline of the visit that you can save as text."
+ ],
+ "credits": [
+  "Draft for Sandra Katz to try. Please don’t pass it on yet.",
+  "Idea by Sandra Katz and Dave Schwartz. Built by Dave Schwartz with Claude, an AI from Anthropic. The scenes, every line in them, the practice at the door and the thoughts that rise while you breathe were drafted with Claude for Sandra to correct.",
+  "Every picture is drawn by the game’s own code, and every sound is made in your browser. Nothing you do here is sent anywhere or kept after you close it, unless you save it to a file."
+ ]
+}

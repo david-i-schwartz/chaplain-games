@@ -1,0 +1,62 @@
+/* The Four Chaplains: the ship at night, what you carry, the men, the record */
+:root{--fc-sky:#22324A;--fc-sky2:#2E4260;--fc-sea:#16324A;--fc-foam:#9FB6CC;--fc-hull:#3B3F47;--fc-deck:#6A6F79;--fc-house:#8D929B;--fc-boat:#C9C2B1;--fc-lamp:#F4C95D;--fc-fig:#E9E4D8;--fc-star:#E9E4D8;--fc-dim:rgba(8,12,20,.6)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fc-sky:#0B1220;--fc-sky2:#121C2E;--fc-sea:#08182A;--fc-foam:#5E7891;--fc-hull:#262A31;--fc-deck:#4A4F58;--fc-house:#5E636D;--fc-boat:#8F897B;--fc-lamp:#E9B949;--fc-fig:#D9D3C5;--fc-star:#B9B4A8;--fc-dim:rgba(0,0,0,.65)}}
+:root[data-theme="dark"]{--fc-sky:#0B1220;--fc-sky2:#121C2E;--fc-sea:#08182A;--fc-foam:#5E7891;--fc-hull:#262A31;--fc-deck:#4A4F58;--fc-house:#5E636D;--fc-boat:#8F897B;--fc-lamp:#E9B949;--fc-fig:#D9D3C5;--fc-star:#B9B4A8;--fc-dim:rgba(0,0,0,.65)}
+
+.fc-draft{font-style:italic}
+.fc-col{display:flex;flex-direction:column;gap:8px;max-width:420px}
+.fc-col .btn{text-align:left;line-height:1.3}
+.fc-goal{margin:4px 0 8px;font-size:22px;font-weight:800;letter-spacing:.01em}
+.fc-goal span{display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+#fcScene{display:block;width:100%;height:auto;max-height:42vh;border-radius:12px;background:var(--fc-sky)}
+#fcScene .sky{fill:var(--fc-sky)}#fcScene .sky2{fill:var(--fc-sky2)}
+#fcScene .star{fill:var(--fc-star)}
+#fcScene .sea{fill:var(--fc-sea)}#fcScene .foam{stroke:var(--fc-foam);stroke-width:1.5;fill:none;opacity:.6}
+#fcScene .hull{fill:var(--fc-hull)}#fcScene .deck{fill:var(--fc-deck)}#fcScene .house{fill:var(--fc-house)}
+#fcScene .boat{fill:var(--fc-boat)}#fcScene .lamp{fill:var(--fc-lamp)}
+#fcScene .fig{fill:var(--fc-fig)}#fcScene .arms{stroke:var(--fc-fig);stroke-width:2;fill:none}
+#fcScene .dim{fill:var(--fc-dim);opacity:0;transition:opacity 2.5s}
+#fcScene.quiet .dim{opacity:1}
+#fcShip{transition:transform 1.2s ease-out}
+.slow #fcShip,.slow #fcScene .dim{transition:none}
+.fc-where{margin:12px 0 2px}
+.fc-who{margin:0 0 6px;color:var(--muted);font-size:15px}
+.fc-intro{background:var(--chip);border-radius:12px;padding:10px 14px;margin:8px 0}
+.fc-carry{border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin:10px 0}
+.fc-carry h3{margin:0 0 4px;font-size:15px}
+.fc-carry ul{margin:0;padding-left:1.1em}
+.fc-carry li{margin:2px 0}
+.fc-carry s{color:var(--muted)}
+.fc-carry .worn{color:var(--muted);font-size:14px}
+.fc-say{margin:8px 0;font-size:17px}
+.fc-men{display:grid;gap:8px;margin:6px 0}
+.fc-man{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;border-radius:14px;padding:10px 14px;min-height:44px;cursor:pointer}
+.fc-man b{display:block;font-size:16px}
+.fc-man span{display:block;font-size:14px;color:var(--muted)}
+.fc-man:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.fc-acts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.fc-acts .btn{text-align:left;line-height:1.25}
+.fc-sub{background:var(--chip);border-radius:12px;padding:8px;margin:6px 0}
+.fc-sub .btn{background:var(--panel)}
+.fc-sub p{margin:2px 4px 6px;font-size:14px;color:var(--muted)}
+.fc-result{border-left:4px solid var(--accent);background:var(--chip);border-radius:0 12px 12px 0;padding:8px 12px;margin:8px 0}
+.fc-result p{margin:0 0 6px}.fc-result p:last-child{margin:0}
+.fc-result .you{font-style:italic}
+.fc-result .hist{font-size:14px;color:var(--muted)}
+.fc-pr{display:block;margin:4px 0;font-style:italic}
+.fc-leave{margin-top:14px}
+.fc-quiet{margin:10px 0}
+.fc-quiet p{margin:0 0 10px;font-size:17px}
+.fc-quiet .fc-pr{font-size:16px}
+.fc-ln{opacity:0;transition:opacity 1.6s}
+.fc-ln.on{opacity:1}
+.slow .fc-ln{transition:none}
+.fc-hist p{margin:0 0 10px}
+.fc-rec{border-top:1px solid var(--line);padding:8px 0}
+.fc-rec p{margin:0 0 4px}
+.fc-rec .rn{font-weight:700;margin-bottom:4px}
+.fc-rec .rs{color:var(--muted);font-size:14px}
+.fc-qs li{margin:0 0 8px}
+#fcNotes{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);margin-top:6px}
+#fcNotes:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.fc-lead{font-size:17px}

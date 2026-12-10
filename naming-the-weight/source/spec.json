@@ -1,0 +1,174 @@
+{
+ "code": "MORAL",
+ "name": "Naming the Weight",
+ "tagline": "You are the chaplain. Three people carry a moral weight. Is it a dilemma, distress or an injury, and what do you offer?",
+ "version": "0.1",
+ "date": "8 Dec 2026",
+ "unit": {
+  "one": "cell",
+  "many": "cells"
+ },
+ "shape": "circle",
+ "pitch": 0,
+ "accent": "#6B5B8C",
+ "accentDark": "",
+ "features": {
+  "board": false,
+  "picture": false,
+  "edit": false,
+  "progress": false,
+  "project": false,
+  "export": false
+ },
+ "grid": {
+  "minW": 4,
+  "maxW": 160,
+  "defW": 48,
+  "defH": 48,
+  "maxCells": 40000
+ },
+ "boards": [],
+ "palette": [
+  {
+   "name": "White",
+   "hex": "#FFFFFF"
+  },
+  {
+   "name": "Light grey",
+   "hex": "#C8CCD2"
+  },
+  {
+   "name": "Dark grey",
+   "hex": "#5E636B"
+  },
+  {
+   "name": "Black",
+   "hex": "#15171B"
+  },
+  {
+   "name": "Red",
+   "hex": "#D7262E"
+  },
+  {
+   "name": "Orange",
+   "hex": "#F07D1A"
+  },
+  {
+   "name": "Yellow",
+   "hex": "#F6CF2A"
+  },
+  {
+   "name": "Lime",
+   "hex": "#9BCB3C"
+  },
+  {
+   "name": "Green",
+   "hex": "#2E9A4B"
+  },
+  {
+   "name": "Teal",
+   "hex": "#138C8C"
+  },
+  {
+   "name": "Light blue",
+   "hex": "#6CB8E6"
+  },
+  {
+   "name": "Blue",
+   "hex": "#2457B8"
+  },
+  {
+   "name": "Purple",
+   "hex": "#6E3FA3"
+  },
+  {
+   "name": "Pink",
+   "hex": "#EE8CB4"
+  },
+  {
+   "name": "Tan",
+   "hex": "#D9B98C"
+  },
+  {
+   "name": "Brown",
+   "hex": "#7A4A2A"
+  }
+ ],
+ "sets": [],
+ "learn": [
+  {
+   "topic": "Moral injury",
+   "links": [
+    {
+     "title": "Introduction to the special issue on moral injury",
+     "url": "https://sites.bu.edu/litzlab/files/2023/05/Journal-of-Traumatic-Stress-2019-Litz-Introduction-to-the-Special-Issue-on-Moral-Injury-Conceptual-Challenges-.pdf",
+     "source": "Litz and Kerig, Journal of Traumatic Stress, 2019"
+    },
+    {
+     "title": "Moral injury and moral repair in war veterans",
+     "url": "https://sites.bu.edu/litzlab/files/2023/04/Moral-injury-and-moral-repair-in-war-veterans-Litz-2009.pdf",
+     "source": "Litz et al., Clinical Psychology Review, 2009"
+    },
+    {
+     "title": "Moral injury",
+     "url": "https://www.penncerl.org/wp-content/uploads/2022/01/4602-moralinjuryshayexcerptpdf.pdf",
+     "source": "Jonathan Shay, Psychoanalytic Psychology, 2014 (excerpt)"
+    },
+    {
+     "title": "Moral Injury",
+     "url": "https://www.ptsd.va.gov/professional/treat/cooccurring/moral_injury.asp",
+     "source": "Norman and Maguen, National Center for PTSD, U.S. Department of Veterans Affairs"
+    }
+   ]
+  },
+  {
+   "topic": "Moral distress and moral dilemma",
+   "links": [
+    {
+     "title": "What is 'moral distress'? A narrative synthesis of the literature",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6506903",
+     "source": "Morley et al., Nursing Ethics, 2019"
+    },
+    {
+     "title": "Moral Distress, Moral Residue, and the Crescendo Effect",
+     "url": "https://library.consciencelaws.org/?p=16284",
+     "source": "Epstein and Hamric, Journal of Clinical Ethics, 2009 (summary)"
+    },
+    {
+     "title": "Defining and addressing moral distress",
+     "url": "https://www.ovid.com/journals/adcrc/abstract/01256961-200604000-00011~defining-and-addressing-moral-distress-tools-for-critical",
+     "source": "Cynda Rushton, AACN Advanced Critical Care, 2006"
+    },
+    {
+     "title": "Moral distress card",
+     "url": "https://my.clevelandclinic.org/-/scassets/files/org/landing/preparing-for-coronavirus/communication-resources/moral-distress-card.pdf?la=en",
+     "source": "Cleveland Clinic Center for Bioethics, 2020"
+    }
+   ]
+  },
+  {
+   "topic": "The chaplain's part",
+   "links": [
+    {
+     "title": "Chaplaincy, Spiritual Care and Moral Injury: Considerations Regarding Screening and Treatment",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6290645",
+     "source": "Carey and Hodgson, Frontiers in Psychiatry, 2018"
+    }
+   ]
+  }
+ ],
+ "changes": [
+  "First draft, for S. Katz to try: three people (a nurse, a flight surgeon and a former Air Force medic), three visits each, listening cards with clues, a Moral Map you place each person on, response cards, and a chaplain's note you can save as text. No score."
+ ],
+ "credits": [
+  "Idea by S. Katz.",
+  "Built by Dave Schwartz with Claude. The people, their words and the responses were drafted with Claude for S. Katz to correct.",
+  "The people and places are made up. The Moral Map and pictures are drawn in this file; there is no outside code, font or image.",
+  "The ideas behind the game are listed, with links, under Learn the Ideas."
+ ],
+ "homeUrl": "",
+ "oldCodes": [],
+ "key": "moral:",
+ "oldKeys": [],
+ "ext": ".moral.json"
+}

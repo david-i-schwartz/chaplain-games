@@ -1,0 +1,14 @@
+{"code":"FC","name":"The Four Chaplains","tagline":"The night the Dorchester sank, four army chaplains gave away what they carried, then their own life jackets. Play them. You can't win.","version":"0.1","date":"9 Dec 2026","accent":"#2F4A6B",
+"features":{"board":false,"picture":false,"edit":false,"progress":false,"project":false,"export":false},
+"learn":[
+ {"topic":"The Four Chaplains","links":[
+  {"title":"Chaplain Corps History: The Four Chaplains","url":"https://www.army.mil/article/34090/chaplain_corps_history_the_four_chaplains","source":"U.S. Army"},
+  {"title":"Honoring Sacrifice: The Story of Four Chaplains Day","url":"https://www.army.mil/article/284486/honoring_sacrifice_the_story_of_four_chaplains_day_and_their_heroic_legacy","source":"U.S. Army"},
+  {"title":"The Four Chaplains","url":"https://www.nationalmuseum.af.mil/Visit/MuseumExhibits/FactSheets/Display/tabid/509/Article/196136/the-four-chaplains.aspx","source":"National Museum of the U.S. Air Force"},
+  {"title":"Who were the Four Chaplains of Four Chaplains Day?","url":"https://www.wgbh.org/news/national/2022-02-06/who-were-the-four-chaplains-of-four-chaplains-day","source":"GBH News, 2022"}]},
+ {"topic":"Chaplain competencies","links":[
+  {"title":"Common Qualifications and Competencies for Professional Chaplains","url":"https://www.apchaplains.org/wp-content/uploads/2022/05/2017-Common-Qualifications-and-Competencies-for-Professional-Chaplains.pdf","source":"APC, ACPE, CASC, NACC and NAJC, 2017"}]},
+ {"topic":"Games you can't win","links":[
+  {"title":"Train (board game)","url":"https://en.wikipedia.org/wiki/Train_(board_game)","source":"Brenda Romero, 2009"}]}],
+"changes":["First draft, for S. Katz to try: five scenes on the USAT Dorchester, playing the four chaplains in turn. What you carry only empties, the deck tilts in real time, the goal changes, and there is no score. At the end: the history, three questions, a notes box and Save as Text."],
+"credits":["Idea by S. Katz and Dave Schwartz.","Built by Dave Schwartz with Claude. The scenes and the men's words were drafted with Claude for S. Katz to correct.","The chaplains, the ship and John J. Mahoney are real. The other men are made up. The chaplains say only words survivors reported, or prayers from their traditions.","Prayers in traditional English: the Shema (Deuteronomy 6:4), the Lord's Prayer, the Hail Mary and Psalm 23 (King James Version).","A game you can't win follows Brenda Romero's Train (2009).","The pictures are drawn in this file; there is no outside code, font or image."]}

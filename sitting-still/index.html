@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#5B6B8C">
+<meta name="generator" content="Manifest 1.10.2">
+<title>Sitting Still</title>
+<script>document.documentElement.classList.remove('nojs')/* scripts run, so the game shows instead of the preview note */</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%235B6B8C%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2239%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%3ESTIL%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script type="application/json" id="app-spec">
+{
+ "kind": "game",
+ "code": "STILL",
+ "name": "Sitting Still",
+ "tagline": "Sit with someone who is grieving. Notice the urge to say something, and see what happens when you wait.",
+ "version": "0.3",
+ "date": "10 December 2026",
+ "accent": "#5B6B8C",
+ "story": "Someone close to grief has a few minutes, and you are sitting beside them. You'll feel the urge to say something, fix something or check the time. You can act on any of it. Or you can stay, breathe and wait, and see what they say when the silence is theirs. Content note: this game is about grief and death.",
+ "canvasLabel": "Two people sitting side by side in a quiet room.",
+ "playLabel": "Sit Down",
+ "look": {
+  "light": {
+   "bg": "#efe9df",
+   "panel": "#fbf8f3",
+   "ink": "#2b2a33",
+   "muted": "#615d6b",
+   "accent": "#4b5b7c",
+   "btn": "#3d4a66",
+   "btnInk": "#fbf8f3",
+   "line": "rgba(43,42,51,.2)",
+   "pad": "rgba(251,248,243,.94)",
+   "padInk": "#2b2a33",
+   "padLine": "rgba(43,42,51,.4)"
+  },
+  "dark": {
+   "bg": "#1d1f27",
+   "panel": "#262833",
+   "ink": "#ecebf2",
+   "muted": "#b6b3c4",
+   "accent": "#aab8dc",
+   "btn": "#c9d2ea",
+   "btnInk": "#1d1f27",
+   "line": "rgba(236,235,242,.2)",
+   "pad": "rgba(38,40,51,.94)",
+   "padInk": "#ecebf2",
+   "padLine": "rgba(236,235,242,.4)"
+  }
+ },
+ "controls": {
+  "stick": false,
+  "buttons": []
+ },
+ "orientation": "both",
+ "layout": {
+  "deck": 0,
+  "float": 0,
+  "keys": 0
+ },
+ "changes": [
+  "Version 0.3, 10 December 2026 (a private draft, not on the site). A practice at the door before each visit: one slow breath, one urge, and someone who opens the door and speaks, so you can try each button before you go in. The person’s words now come in a bubble that points to them, with their name, in place of the text at the top. Everything that’s yours is in your colour: your quiet thoughts are small clouds above your head, your urges and replies are buttons with dots that lead back to you, and your own words are in a bubble that points to you. Hold to Breathe is now a smaller button on the floor right under you.",
+  "Version 0.2, 9 December 2026 (a private draft, not on the site). The Hold to Breathe button no longer covers the two people’s heads, and you can also press and hold anywhere in the room to breathe. Quiet thoughts rise beside you while you breathe. Both people breathe and nod, she cries when her eyes fill, fidgets, looks at you or away, and fades a little when you act on an urge, coming back as the quiet returns.",
+  "Version 0.1, 9 December 2026 (a private draft, not on the site). The first version: two scenes, a shiva house and a hospital staff room; urges that rise and fade; Hold to Breathe; replies of a nod, a few words back or silence; and an ending with a timeline of the visit that you can save as text."
+ ],
+ "credits": [
+  "Draft for Sandra Katz to try. Please don’t pass it on yet.",
+  "Idea by Sandra Katz and Dave Schwartz. Built by Dave Schwartz with Claude, an AI from Anthropic. The scenes, every line in them, the practice at the door and the thoughts that rise while you breathe were drafted with Claude for Sandra to correct.",
+  "Every picture is drawn by the game’s own code, and every sound is made in your browser. Nothing you do here is sent anywhere or kept after you close it, unless you save it to a file."
+ ]
+}
+</script>
+<style>
+/* ==== CORE CSS: made by Manifest 1.10.2 (game core 0.4). Upgrade it with the generator rather than editing it here. ==== */
+/* ---------- game core 0.3: the page, the top bar, touch controls, the panel for menus, and Turn Your Phone ---------- */
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
+--font:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+body{position:fixed;inset:0;font:17px/1.45 var(--font);color:var(--ink)}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+@media (prefers-color-scheme:dark){:focus-visible{outline-color:#93c5fd}}
+.hide{visibility:hidden}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+
+/* the top bar: Pause, an optional progress bar, then the game's own parts (APP STAGE) */
+#hud{position:fixed;left:0;right:0;top:0;z-index:3;display:flex;align-items:center;gap:10px;max-width:560px;margin:0 auto;
+padding:calc(8px + var(--sat)) calc(10px + var(--sar)) 6px calc(10px + var(--sal))}
+.ib{flex:none;width:48px;height:48px;border-radius:15px;border:2px solid var(--padLine);background:var(--pad);color:var(--padInk);display:grid;place-items:center;padding:0}
+.ib svg{display:block;pointer-events:none}
+#prog,.grow{flex:1;min-width:0}
+#progLbl{margin:0 0 4px;font-weight:800;font-size:15px;line-height:1;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar{height:16px;border-radius:10px;background:rgba(0,0,0,.4);border:2px solid rgba(255,255,255,.85);overflow:hidden}
+#fill{height:100%;width:0;background:linear-gradient(90deg,#fde047,#fb923c);border-radius:8px}
+
+/* touch controls: a thumbstick pinned in the bottom-left corner, and round buttons on the right */
+#touch{position:fixed;inset:0;z-index:3;pointer-events:none;display:none}
+body.touch #touch:not(.hide){display:block}
+#joyZone{position:absolute;left:0;bottom:0;width:calc(min(50%,250px) + var(--sal));height:calc(230px + var(--sab));pointer-events:auto;touch-action:none}
+.joy{position:absolute;border-radius:50%;pointer-events:none}
+#joyBase{width:124px;height:124px;margin:-62px 0 0 -62px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+#joyBase::before,#joyBase::after{content:"";position:absolute;top:50%;margin-top:-9px;border:9px solid transparent}
+#joyBase::before{left:9px;border-left:0;border-right:12px solid rgba(255,255,255,.7)}
+#joyBase::after{right:9px;border-right:0;border-left:12px solid rgba(255,255,255,.7)}
+#joyKnob{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(255,255,255,.75);box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#joyZone.idle .joy{opacity:.6}
+.tb{position:absolute;pointer-events:auto;touch-action:none;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;letter-spacing:.04em;box-shadow:0 4px 14px rgba(0,0,0,.35);border:3px solid rgba(255,255,255,.8)}
+.tb span{pointer-events:none}
+.tb1{right:calc(16px + var(--sar));bottom:calc(30px + var(--sab));width:100px;height:100px}
+.tb2{right:calc(128px + var(--sar));bottom:calc(14px + var(--sab));width:80px;height:80px}
+/* three buttons (as in Pablo vs. Oakley 0.5): the second smaller, the third above it, all on the deck, none over the play area */
+.n3 .tb2{right:calc(120px + var(--sar));bottom:calc(12px + var(--sab));width:70px;height:70px;font-size:15px}
+.n3 .tb3{right:calc(124px + var(--sar));bottom:calc(88px + var(--sab));width:62px;height:62px;font-size:15px}
+.tb.on{transform:scale(.92);filter:brightness(1.15)}
+/* game core 0.3: a bar of buttons along the bottom (controls.pad). The play area ends where it starts, so no button covers the game.
+   With both a thumbstick and a bar, the player picks (the Controls button): body[data-ctl] says which. */
+#pad{position:fixed;left:0;right:0;bottom:0;z-index:3;display:none;flex-direction:column;gap:8px;max-width:560px;margin:0 auto;
+padding:8px calc(10px + var(--sar)) calc(10px + var(--sab)) calc(10px + var(--sal))}
+body.touch[data-ctl=pad] #pad{display:flex}
+body.touch[data-ctl=pad] #touch:not(.hide),body[data-ctl=pad] #touch{display:none}
+.prow{display:flex;gap:8px}
+.pb{position:relative;overflow:hidden;flex:1 1 0;min-width:0;min-height:56px;border-radius:16px;border:3px solid var(--padLine);background:var(--pad);color:var(--padInk);
+display:flex;align-items:center;justify-content:center;padding:0 8px;font-weight:900;font-size:18px;letter-spacing:.03em;touch-action:none;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.pb span{position:relative;z-index:1;pointer-events:none;white-space:nowrap}
+.pb.down{transform:scale(.96);filter:brightness(1.15)}
+/* a button that shows a wait or a countdown: setBtn(id, label, {fill: 0 to 1, wait: true, hot: true}) */
+.tb,.pb{overflow:hidden}
+.tb.filling::before,.pb.filling::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--p,0) * 100%);background:rgba(0,0,0,.3);pointer-events:none}
+.tb.wait,.pb.wait{opacity:.6;filter:saturate(.5)}
+.tb.hot,.pb.hot{animation:hotpulse .8s ease-in-out infinite}
+@keyframes hotpulse{50%{filter:brightness(1.25);box-shadow:0 0 0 5px rgba(253,224,71,.75)}}
+@media (prefers-reduced-motion:reduce){.tb.hot,.pb.hot{animation:none;box-shadow:0 0 0 5px rgba(253,224,71,.75)}}
+/* measures the strips a phone keeps clear (the notch, the home bar), so the game's code can read them */
+#safe{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+
+/* the panel for the menu, pause and the game's own screens */
+#overlay{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;
+padding:calc(12px + var(--sat)) calc(14px + var(--sar)) calc(12px + var(--sab)) calc(14px + var(--sal));pointer-events:none}
+#overlay[hidden]{display:none}
+#overlay.top{align-items:flex-start;padding-top:calc(18px + var(--sat))}
+.panel{pointer-events:auto;background:var(--panel);color:var(--ink);border-radius:22px;width:100%;max-width:460px;max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch;
+touch-action:pan-y;padding:20px 18px 16px;box-shadow:0 22px 60px rgba(0,0,0,.5);outline:none;-webkit-user-select:text;user-select:text}
+.panel h1,.panel h2{margin:0 0 8px;font-weight:900;line-height:1.08;letter-spacing:.01em}
+.panel h1{font-size:clamp(30px,9.5vw,42px);color:var(--accent)}
+.panel h2{font-size:clamp(26px,8vw,34px)}
+.panel p{margin:0 0 12px}
+.lead{font-size:18px}
+.muted{color:var(--muted);font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}
+.b{flex:1 1 140px;min-height:52px;border-radius:16px;border:2px solid var(--btn);background:transparent;color:var(--ink);font-weight:800;font-size:18px;padding:8px 14px}
+.b.go{background:var(--btn);color:var(--btnInk);font-size:21px;min-height:60px}
+.panel details{border-top:1px solid var(--line)}
+.panel summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;cursor:pointer;list-style:none}
+.panel summary::-webkit-details-marker{display:none}
+.panel summary::after{content:"+";font-size:24px;font-weight:700;color:var(--muted);width:24px;text-align:center}
+.panel details[open]>summary::after{content:"\2212"}
+.panel details>div{padding:0 0 6px}
+/* game core 0.4: the smaller fold-outs inside About, and the DIS slot */
+.panel details.kin details{border-top:1px solid var(--line);margin-left:4px}
+.panel details.kin details>summary{min-height:44px;font-size:16px;font-weight:700}
+.hubrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:-6px 0 6px}
+.hubrow.words{flex-direction:column;align-items:stretch;border-top:1px solid var(--line);margin:14px 0 0;padding-top:12px}
+.hubrow.words .b{flex:0 0 auto;width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-decoration:none}
+#turn .hubrow.words{width:min(320px,80vw);border-top:0}
+.panel ul{margin:0 0 12px;padding-left:22px}
+.panel li{margin:0 0 7px}
+.links{list-style:none;padding:0;margin:0 0 12px}
+.panel .links{padding:0}
+.links li{margin:0 0 8px}
+.links a{display:block;min-height:48px;padding:9px 12px;border:2px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none}
+.links b{display:block;color:var(--accent);text-decoration:underline;font-size:18px}
+.links small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+
+/* a game that plays one way only: shown the other way on a phone */
+#turn{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;
+padding:24px calc(24px + var(--sar)) calc(24px + var(--sab)) calc(24px + var(--sal));background:var(--panel);color:var(--ink);font-weight:800;font-size:22px;line-height:1.25}
+#turn[hidden]{display:none}
+#turn p{margin:0}
+#turn svg{display:block}
+
+/* opened as a file where scripts can't run (a phone's file preview): only a note with the web address shows */
+.nojs-note{display:none}
+.nojs .nojs-note{display:block;position:fixed;inset:0;z-index:9;overflow:auto;padding:24px;background:var(--panel);color:var(--ink);font-size:17px;line-height:1.5}
+.nojs .nojs-note a{color:var(--accent);font-weight:700;word-break:break-all}
+.nojs #hud,.nojs #touch,.nojs #overlay,.nojs canvas{display:none}
+/* ---- STILL's colours and buttons (from the spec) ---- */
+:root{--bg:#efe9df;--panel:#fbf8f3;--ink:#2b2a33;--muted:#615d6b;--accent:#4b5b7c;--btn:#3d4a66;--btnInk:#fbf8f3;--line:rgba(43,42,51,.2);--pad:rgba(251,248,243,.94);--padInk:#2b2a33;--padLine:rgba(43,42,51,.4)}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1f27;--panel:#262833;--ink:#ecebf2;--muted:#b6b3c4;--accent:#aab8dc;--btn:#c9d2ea;--btnInk:#1d1f27;--line:rgba(236,235,242,.2);--pad:rgba(38,40,51,.94);--padInk:#ecebf2;--padLine:rgba(236,235,242,.4)}}
+
+/* ==== APP CSS START ==== */
+/* Sitting Still's own parts: the Leave button, the urges, the replies, the practice button and Hold to Breathe */
+.ib.still-leave{width:auto;padding:0 14px;font-weight:800;font-size:16px;margin-left:auto}
+.ib.still-leave.hide{display:none}
+#st{position:fixed;z-index:2;pointer-events:none;color:var(--ink);--you:#55657f;--them:#8a5f7b;--other:#6d7457}
+#st[hidden]{display:none}
+/* 0.3: everything that is yours (urges, replies, the breath) is in your colour, and the words of the person you visit are
+   drawn in a bubble that points to them. The buttons are placed in pixels by place(), so nothing covers the two people */
+#chips{position:absolute;inset:0}
+.chip{position:absolute;pointer-events:auto;min-height:44px;min-width:44px;padding:8px 14px;border-radius:22px;border:2px solid var(--you);
+  background:var(--panel);color:var(--ink);font-size:16px;font-weight:700;line-height:1.25;transform-origin:center;box-sizing:border-box;
+  transform:translate(-50%,-50%) scale(var(--s,1));opacity:var(--o,1);box-shadow:0 2px 0 var(--you)}
+.chip:focus-visible,.rb:focus-visible,.tb:focus-visible,#breatheB:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#replies{position:absolute;pointer-events:auto;display:flex;flex-direction:column;gap:8px}
+#replies[hidden],#tut[hidden]{display:none}
+#replyLab{margin:0;font-size:14px;font-weight:800;color:var(--you)}
+.rb{min-height:48px;border-radius:22px;border:2px solid var(--you);background:var(--panel);color:var(--ink);font-weight:700;font-size:16px;padding:6px 12px;
+  box-shadow:0 2px 0 var(--you)}
+#tut{position:absolute;pointer-events:auto}
+.tb{width:100%;min-height:52px;border-radius:16px;border:2px solid var(--btn);background:var(--btn);color:var(--btnInk);font-weight:800;font-size:18px;padding:6px 14px}
+#breatheB{position:absolute;pointer-events:auto;min-height:52px;border-radius:26px;border:2px solid var(--you);background:var(--you);color:#fff;font-weight:800;font-size:18px;
+  padding:0 10px;box-sizing:border-box;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#breatheB.on{background:var(--panel);color:var(--ink)}
+@media (prefers-color-scheme:dark){#st{--you:#9fb0d4;--them:#d3a4c2;--other:#b8c09a}#breatheB{color:#1d1f27}}
+/* the ending */
+.tl{position:relative;height:34px;border-radius:10px;background:var(--line);margin:8px 0 4px}
+.tl i{position:absolute;top:5px;width:6px;height:24px;border-radius:3px;margin-left:-3px}
+.tl i.u{background:#c2410c}.tl i.l{background:var(--ink)}.tl i.b{background:var(--accent);opacity:.55;top:11px;height:12px;width:12px;border-radius:6px;margin-left:-6px}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--muted);margin:0 0 10px}
+.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.facts{margin:0 0 10px;padding-left:20px}.facts li{margin:0 0 6px}
+.said{margin:0 0 10px;padding-left:20px}.said li{margin:0 0 6px;font-style:italic}
+#saveMsg{min-height:1.2em;margin:0 0 8px}
+.scenes .b{text-align:left;display:block;width:100%;margin:0 0 10px}
+.scenes .b small{display:block;font-weight:500;font-size:15px;margin-top:3px}
+@media (prefers-color-scheme:dark){.tl i.u{background:#fdba74}}
+/* ==== APP CSS END ==== */
+</style>
+</head>
+<body>
+<div class="nojs-note" id="nojsNote"><p><b>This is only a preview, so Sitting Still can’t run here.</b></p><p>To play it, open this file in a web browser on a computer, such as Chrome, Edge, Safari or Firefox.</p></div>
+<canvas id="c" role="img" aria-label="Two people sitting side by side in a quiet room."></canvas>
+
+<div id="hud" class="hide">
+  <button class="ib" id="bP" type="button" aria-label="Pause"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="4" y="3" width="5" height="16" rx="1.5" fill="currentColor"/><rect x="13" y="3" width="5" height="16" rx="1.5" fill="currentColor"/></svg></button>
+  <div class="grow"></div>
+  <!-- ==== APP STAGE START ==== -->
+<button id="leaveB" class="ib still-leave hide" type="button">Leave</button>
+<!-- ==== APP STAGE END ==== -->
+</div>
+
+<div id="touch" class="hide" aria-hidden="true">
+
+</div>
+<div id="safe"></div>
+
+<!-- ==== APP PANELS START ==== -->
+<div id="st" hidden>
+  <div id="chips" role="group" aria-label="Your urges"></div>
+  <div id="replies" role="group" aria-labelledby="replyLab" hidden>
+    <p id="replyLab">Your reply</p>
+    <button class="rb" type="button" data-r="nod">Nod</button>
+    <button class="rb" type="button" data-r="reflect" id="reflectB">Say it back</button>
+    <button class="rb" type="button" data-r="silent">Stay silent</button>
+  </div>
+  <div id="tut" hidden><button id="tutB" class="tb" type="button">Next</button></div>
+  <button id="breatheB" type="button" aria-describedby="breatheHint">Hold to Breathe</button>
+  <p id="breatheHint" class="sr">Press and hold for one slow breath. Space does the same.</p>
+</div>
+<!-- ==== APP PANELS END ==== -->
+<div id="overlay"><div class="panel" id="panel" tabindex="-1"></div></div>
+<div hidden><div id="homeHow"></div></div>
+<p id="live" class="sr" aria-live="polite"></p>
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center">This game needs JavaScript. Open it in a web browser.</p></noscript>
+<script>
+/* STILL: Sitting Still 0.3. Made with Manifest 1.10.2 (game core 0.4).
+   The core parts below are shared by every game the generator makes; the game's own code is between the APP CODE markers. */
+(()=>{
+'use strict';
+/* ---------- home screen: helps people put the app on a phone's Home Screen ----------
+   Works out where the page is running (iPhone or iPad, Android, a computer, inside another app's browser, already on the
+   Home Screen, opened as a file, or inside another page) and shows the taps that apply, with pictures of the buttons.
+   On a phone it shows once as a card at the bottom until it's dismissed; the steps also go in `mount` if given.
+   Self-contained, so it can also be added to apps the generator didn't make (FIG, BIG): homeHint({code, name, url, key, mount, version, guard}).
+   A site with a launcher (DIS) sets window.HOME_HUB = {name, short, url, how, flag} in each app's web folder. Then, on an iPhone or
+   iPad, the card offers the launcher instead of this one app, and an app opened from inside the launcher gets a Back button and a
+   button that fetches the newest version (a Home Screen app has no address bar to reload from).
+   Core 1.7, the DIS slot: an app can say where those buttons go, in its own screens, with elements marked data-hub:
+     icons      ‹ DIS and ↻, small (a game's menu)          words  "‹ Back to DIS" and "↻ Get the Newest Version", full width (pause)
+     back       "‹ Back to DIS" (end screens, Turn Your Phone)   back-icon  "‹ DIS" (a picture app's header)
+     fresh      "↻ Get the Newest Version" (This Version)
+   data-hub-class="b" gives the buttons the app's own class. With slots (cfg.slots, or any data-hub on the page) there is no
+   floating bar. Opened anywhere but inside the launcher, every slot stays empty and hidden. homeHint.fill(root) fills the
+   slots in root, for a screen drawn after start-up; each is filled once (data-hub-done). Apps without slots keep the bar. */
+function homeHint(cfg){
+  const d=document,ua=navigator.userAgent||'',code=String(cfg.code||'this app'),name=String(cfg.name||code);
+  const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ipad=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),ios=ipad||/iPhone|iPod/.test(ua),android=/Android/.test(ua);
+  let standalone=navigator.standalone===true;try{standalone=standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches}catch(x){}
+  let framed=false;try{framed=window.self!==window.top}catch(x){framed=true}
+  const web=/^https?:$/.test(location.protocol);
+  const inApp=/GSA\/|FBAN|FBAV|FB_IAB|Instagram|Line\/|LinkedInApp|Twitter|Snapchat|Pinterest|; wv\)/.test(ua)||(ios&&!/Safari\//.test(ua));
+  const iosOther=/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+  /* From iOS 26 Safari stops raising the iOS number in its name, so go by its own Version/ number to guess the layout */
+  const sv=/Version\/(\d+)/.exec(ua),safari=sv?+sv[1]:0;
+  const where=standalone?'installed':!web?'file':framed?'framed':ios?(inApp?'ios-app':'ios'):android?(inApp?'android-app':'android'):'computer';
+  const url=cfg.url||(web&&!framed?location.href.split('#')[0]:'');
+  const pre=cfg.key||code.toLowerCase()+':',key=pre+'homeHint',freshKey=pre+'fresh';
+  /* the launcher, if the site has one (checked, since it comes from the page) */
+  let hub=cfg.hub||(typeof window!=='undefined'?window.HOME_HUB:null);
+  hub=hub&&typeof hub==='object'&&typeof hub.url==='string'&&hub.short?{name:String(hub.name||hub.short),short:String(hub.short),url:hub.url,how:String(hub.how||hub.url),flag:String(hub.flag||'')}:null;
+  let inHub=false;if(hub&&standalone&&hub.flag)try{inHub=sessionStorage.getItem(hub.flag)==='1'}catch(x){}
+  /* pictures of the buttons to tap (drawn here, not taken from any system) */
+  const svg=p=>`<span class="hh-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
+  const I={share:svg('<path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 11H6v9h12v-9h-1"/>'),dots:svg('<circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/>'),
+    plus:svg('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>'),kebab:svg('<circle cx="12" cy="5.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor"/>'),
+    compass:svg('<circle cx="12" cy="12" r="8.5"/><path d="M15 9l-2 4-4 2 2-4z" fill="currentColor"/>')};
+  let prompt=null;
+  /* where Share is, from Apple's iPhone and iPad User Guides (iOS 18, 26 and 27): in the bar, behind the three dots, or in the Page Menu */
+  function shareStep(){
+    if(iosOther)return`Tap ${I.share} <b>Share</b> (in the address bar or the ${I.dots} menu).`;
+    if(ipad)return`Tap ${I.share} <b>Share</b> (top right), then <b>View More</b> if you see it.`;
+    const bar=` A Share button ${I.share} in the bar at the bottom? Tap that instead.`;
+    if(safari>=27)return`Tap the small button at the <b>left end of the address bar</b>, then <b>Share</b>.`+bar;
+    if(safari===26)return`Tap ${I.dots} to the right of the address bar, then <b>Share</b>.`+bar;
+    if(safari)return`Tap ${I.share} <b>Share</b>.`;
+    return`Tap ${I.share} <b>Share</b>. No Share button? Tap ${I.dots} or the button at the left end of the address bar, then <b>Share</b>.`;
+  }
+  function steps(){
+    if(where==='ios')return{lead:'It opens like an app, with its own icon.',list:[shareStep(),
+      `Scroll down and tap ${I.plus} <b>Add to Home Screen</b>. Not there? Tap <b>Edit Actions</b> at the bottom of the list and add it.`,
+      'If you see <b>Open as Web App</b>, leave it on.','Tap <b>Add</b>.'],note:'Best done before you start: the Home Screen app keeps its own copy of your work.'};
+    if(where==='ios-app')return{lead:'This page is open inside another app, which can’t add it to your Home Screen.',list:[
+      `Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b>. (Or copy the link and paste it into Safari.)`,
+      `In Safari, find ${I.share} <b>Share</b>, then tap ${I.plus} <b>Add to Home Screen</b>.`],copy:true};
+    if(where==='android')return{lead:'It opens like an app, with its own icon.',list:prompt?[`Tap <b>Install ${e(code)}</b> below.`]:[
+      `Tap ${I.kebab} (top right).`,'Tap <b>Add to Home screen</b> or <b>Install app</b>.','Tap <b>Install</b> or <b>Add</b>.']};
+    if(where==='android-app')return{lead:'This page is open inside another app, which can’t add it to your Home screen.',list:[
+      `Tap ${I.kebab} and choose <b>Open in Chrome</b> (or your browser).`,`Then tap ${I.kebab} again and <b>Add to Home screen</b>.`],copy:true};
+    if(where==='installed')return{lead:inHub?`You opened ${e(code)} from ${e(hub.short)}. Use <b>‹ ${e(hub.short)}</b> at the top to go back.`:`${e(code)} is on your Home Screen. Open it from there any time.`,list:[]};
+    if(where==='file')return{lead:`You opened ${e(code)} as a file. It works here, but a phone can’t run a file like this.`+
+      (url?` On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a> instead and follow the steps it shows.`:' To use it on a phone, it needs a web address.'),list:[],copy:!!url};
+    return{lead:url?`On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a>, and it shows the taps that put ${e(code)} on the Home Screen. On a computer, bookmark it.`:
+      `To put ${e(code)} on a phone, open its web address there.`,list:[],copy:!!url};
+  }
+  /* on an iPhone or iPad with a launcher, the card offers the launcher: one install for every app */
+  const hubCard=!!hub&&(where==='ios'||where==='ios-app');
+  function cardHtml(){
+    return`<div class="hh-t"><span>Get All of ${e(hub.name)}</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`+
+      `<p class="hh-lead">Put ${e(hub.short)} on your Home Screen: every app and game behind one icon.</p>`+
+      (where==='ios-app'?`<p class="hh-note"><b>This page is open inside another app.</b> Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b> first.</p>`:'<p class="hh-note">No Share button? Open this page in Safari first.</p>')+
+      `<div class="hh-btns"><a class="hh-b hh-go" href="${e(hub.how)}">Show Me How</a><button type="button" class="hh-b" data-hh="done">Already Did It</button><button type="button" class="hh-b" data-hh="later">Not Now</button><span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  function html(withTitle){
+    if(withTitle&&hubCard)return cardHtml();
+    const s=steps();
+    return(withTitle?`<div class="hh-t"><span>Put ${e(code)} on your Home Screen</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`:'')+
+      `<p class="hh-lead">${s.lead}</p>`+(s.list.length?`<ol class="hh-steps">${s.list.map(l=>`<li>${l}</li>`).join('')}</ol>`:'')+(s.note?`<p class="hh-note">${s.note}</p>`:'')+
+      (!withTitle&&hub&&!inHub?`<p class="hh-note">Want every app behind one icon? Put <a href="${e(hub.url)}">${e(hub.name)}</a> on your Home Screen instead. <a href="${e(hub.how)}">Show me how</a>.</p>`:'')+
+      `<div class="hh-btns">${prompt?`<button type="button" class="hh-b hh-go" data-hh="install">Install ${e(code)}</button>`:''}${s.copy&&url?'<button type="button" class="hh-b" data-hh="copy">Copy link</button>':''}${withTitle?'<button type="button" class="hh-b" data-hh="later">Not now</button>':''}`+
+      (!withTitle&&web&&!framed?'<button type="button" class="hh-b" data-hh="fresh">Get the Newest Version</button>':'')+`<span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  if(!d.getElementById('hh-style')){const st=d.createElement('style');st.id='hh-style';st.textContent=
+`#hh{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:9999;max-width:520px;margin:0 auto;background:var(--panel,#fff);color:var(--ink,#1b1f24);border:1px solid var(--edge,#c3c9d2);border-radius:16px;box-shadow:0 10px 32px rgba(0,0,0,.28);padding:12px 14px 10px;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh .hh-t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:16px}
+.hh-lead{margin:4px 0}.hh-steps{margin:6px 0;padding-left:1.4em}.hh-steps li{margin:5px 0}
+.hh-i{display:inline-flex;vertical-align:-5px;width:24px;height:24px;align-items:center;justify-content:center;border-radius:7px;background:var(--chip,#e9edf2);color:var(--accent,#0E7C7B);margin:0 1px}.hh-i svg{width:18px;height:18px}
+.hh-note,.hh-msg{color:var(--muted,#5b6470);font-size:13px;margin:4px 0}.hh-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.hh-b{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--chip,#e9edf2);color:inherit;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.hh-go{background:var(--accent,#0E7C7B);color:var(--accent-ink,#fff);border-color:transparent}
+#hh .hh-x{min-width:44px;min-height:44px;border:0;background:transparent;color:inherit;font-size:24px;line-height:1;cursor:pointer}
+#hh-bar{position:absolute;left:calc(6px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));z-index:9998;display:flex;gap:6px;font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh-bar a,#hh-bar button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--panel,#fff);color:var(--ink,#1b1f24);font:inherit;text-decoration:none;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer}
+#hh-bar button{padding:0;font-size:20px}
+[data-hub][hidden]{display:none!important}
+.hh-s{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,var(--line,#c3c9d2));background:var(--panel,#fff);color:var(--ink,#1b1f24);font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer}
+button.hh-s:not(.hh-w){padding:0;font-size:20px}
+.hh-w{display:flex;width:100%;box-sizing:border-box;justify-content:center;text-align:center;text-decoration:none}
+.hh-s:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+#hh-toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(58px + env(safe-area-inset-top));z-index:9999;background:var(--ink,#1b1f24);color:var(--panel,#fff);padding:10px 16px;border-radius:12px;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:90vw}
+#hh-bar a:focus-visible,#hh-bar button:focus-visible,.hh-b:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+@media (prefers-color-scheme:dark){#hh,#hh-bar a,#hh-bar button,.hh-s{background:var(--panel,#1d2229);color:var(--ink,#e8ebef);border-color:var(--edge,#3a424d)}.hh-i,.hh-b{background:var(--chip,#2a313a)}.hh-go{background:var(--accent,#3FB8B6);color:var(--accent-ink,#0B1F1F)}}`;
+    d.head.appendChild(st)}
+  const phone=where==='ios'||where==='ios-app'||where==='android'||where==='android-app';
+  let later=0,seen='';try{seen=localStorage.getItem(key)||'';later=+seen||0}catch(x){}
+  let card=null;
+  /* fetch the newest copy: ask the offline helper to check, then reload; after the reload, say which version this is */
+  async function fresh(m){
+    if(navigator.onLine===false){if(m)m.textContent='You’re offline. Connect to the internet, then try again.';return}
+    if(m)m.textContent='Getting the newest version…';
+    try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(x){}
+    try{sessionStorage.setItem(freshKey,'1')}catch(x){}
+    location.reload();
+  }
+  function wire(box){box.addEventListener('click',async ev=>{
+    const b=ev.target.closest('[data-hh],.hh-x');if(!b)return;const m=box.querySelector('.hh-msg'),act=b.dataset.hh||'later';
+    if(act==='install'&&prompt){prompt.prompt();try{const r=await prompt.userChoice;if(r&&r.outcome==='accepted')hide()}catch(x){}prompt=null;draw()}
+    else if(act==='copy'){try{await navigator.clipboard.writeText(url);if(m)m.textContent='Link copied.'}catch(x){if(m)m.textContent=url}}
+    else if(act==='fresh')fresh(m);
+    else if(act==='done'){try{localStorage.setItem(key,'done')}catch(x){}hide()}
+    else if(act==='later'){try{localStorage.setItem(key,String(Date.now()))}catch(x){}hide()}
+  })}
+  function hide(){if(card){card.remove();card=null}}
+  function draw(){
+    if(cfg.mount){cfg.mount.innerHTML=html(false);if(!cfg.mount.dataset.hh){cfg.mount.dataset.hh='1';wire(cfg.mount)}}
+    if(card)card.innerHTML=html(true);
+  }
+  if(phone&&seen!=='done'&&Date.now()-later>30*864e5){card=d.createElement('div');card.id='hh';card.setAttribute('role','dialog');card.setAttribute('aria-label',hubCard?'Get all of '+hub.name:'Put '+code+' on your Home Screen');d.body.appendChild(card);wire(card)}
+  /* opened from inside the launcher: a way back, and a way to fetch the newest version */
+  /* cfg.guard(kind, go), if given, is asked first ('back' or 'fresh'): a game in the middle of a run returns false, pauses,
+     asks the player, and calls go() if they say yes. Anything else goes ahead at once. */
+  const guard=typeof cfg.guard==='function'?cfg.guard:null,ask=(k,go)=>{try{return!guard||guard(k,go)!==false}catch(x){return true}};
+  const backTo=a=>a.addEventListener('click',ev=>{if(!ask('back',()=>{location.href=hub.url}))ev.preventDefault()});
+  const freshBy=(b,m)=>b.addEventListener('click',()=>{if(ask('fresh',()=>fresh(m)))fresh(m)});
+  function fillHub(root){
+    root=root||d;
+    root.querySelectorAll('[data-hub]:not([data-hub-done])').forEach(el=>{
+      el.setAttribute('data-hub-done','');
+      if(!inHub){el.hidden=true;el.innerHTML='';return}
+      const kind=el.getAttribute('data-hub'),c=e(el.getAttribute('data-hub-class')||'hh-s'),wide=kind==='words'||kind==='back'||kind==='fresh';
+      const back=w=>`<a href="${e(hub.url)}" class="${c}${wide?' hh-w':''}"${w?'':` aria-label="Back to ${e(hub.name)}"`}>‹ ${w?'Back to ':''}${e(hub.short)}</a>`;
+      const fr=w=>`<button type="button" class="${c}${wide?' hh-w':''}" ${w?'':`aria-label="Get the newest version of ${e(code)}"`}>↻${w?' Get the Newest Version':''}</button>`;
+      el.innerHTML=kind==='icons'?back(false)+fr(false):kind==='words'?back(true)+fr(true):kind==='back'?back(true):kind==='back-icon'?back(false)
+        :kind==='fresh'?fr(true)+'<span class="hh-msg" aria-live="polite"></span>':'';
+      el.hidden=!el.innerHTML;
+      el.querySelectorAll('a').forEach(backTo);el.querySelectorAll('button').forEach(b=>freshBy(b,el.querySelector('.hh-msg')));
+    });
+  }
+  homeHint.fill=fillHub;homeHint.inHub=inHub;
+  const slots=!!cfg.slots||!!d.querySelector('[data-hub]');
+  if(inHub&&!slots&&!d.getElementById('hh-bar')){
+    const bar=d.createElement('nav');bar.id='hh-bar';bar.setAttribute('aria-label',hub.short);
+    bar.innerHTML=`<a href="${e(hub.url)}" aria-label="Back to ${e(hub.name)}">‹ ${e(hub.short)}</a><button type="button" aria-label="Get the newest version of ${e(code)}">↻</button>`;
+    backTo(bar.querySelector('a'));freshBy(bar.querySelector('button'),null);d.body.appendChild(bar);
+    /* a page that scrolls makes room for the buttons above its heading; a full-screen game keeps its layout and they sit over its corner */
+    const room=()=>{if(d.documentElement.scrollHeight>innerHeight+8&&!d.body.style.paddingTop)d.body.style.paddingTop='calc(56px + env(safe-area-inset-top))'};
+    room();setTimeout(room,600);
+  }
+  fillHub(d);
+  let was=null;try{was=sessionStorage.getItem(freshKey);if(was)sessionStorage.removeItem(freshKey)}catch(x){}
+  if(was){const t=d.createElement('div');t.id='hh-toast';t.setAttribute('role','status');d.body.appendChild(t);
+    setTimeout(()=>{t.textContent=cfg.version?`${code} is up to date: version ${cfg.version}.`:`${code} is up to date.`},50);setTimeout(()=>t.remove(),5000)}
+  window.addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();prompt=ev;draw()});
+  window.addEventListener('appinstalled',()=>{hide()});
+  draw();
+  return where;
+}
+
+/* ---------- game: the shell every game shares (game core 0.3) ----------
+   Taken from what Turkey Gets Away, Pablo vs. Oakley and Miko Finds Hazel share: the page, saving, sound, the
+   thumbstick and round buttons, keys, pause, menus with folding help, the frame loop and a test hook. 0.2 adds the two
+   layouts (upright and sideways), room for the DIS launcher's Back and Refresh buttons, a Turn Your Phone screen for a game
+   that plays one way only, and a question before Back or Refresh would end a run.
+   0.3 adds, for Turkey Gets Away and Miko Finds Hazel: a bar of buttons (controls.pad) beside the thumbstick, with a Controls
+   switch; swipes (controls.swipe); buttons whose words and look change while playing (setBtn); extra buttons on the menu and
+   pause screen (GAME.moreButtons); and a Music button beside Sound (spec music).
+   The game's own code (APP CODE) fills in the GAME hooks below. Don't edit this part in a game file:
+   change it in the kit, so every game gets the change. */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const hash=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};   /* the same number every time for the same n */
+
+/* The game's spec: name, version, story, controls, sections, changes and credits, written by the generator. */
+const SPEC=JSON.parse($('app-spec').textContent);
+const VERSION=SPEC.version,DATE=SPEC.date,KEY=SPEC.key;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mqDark=matchMedia('(prefers-color-scheme: dark)');
+let dark=mqDark.matches;
+if(mqDark.addEventListener)mqDark.addEventListener('change',e=>{dark=e.matches});
+const cv=$('c'),padEl=$('pad');
+
+/* ---------- saving: best effort; every key starts with the game's short name (house rule 4) ---------- */
+const store={ok:true,
+  get(k){try{return localStorage.getItem(KEY+k)}catch(e){this.ok=false;return null}},
+  set(k,v){try{localStorage.setItem(KEY+k,String(v))}catch(e){this.ok=false}},
+  del(k){try{localStorage.removeItem(KEY+k)}catch(e){}},
+  json(k,def){try{const v=JSON.parse(this.get(k)||'null');return v==null?def:v}catch(e){return def}}};
+/* a game that was renamed moves what this browser saved under its old names (SPEC.oldKeys) */
+try{for(const ok of SPEC.oldKeys||[]){const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(ok))old.push(k)}
+  for(const k of old){const n=KEY+k.slice(ok.length);if(localStorage.getItem(n)==null)localStorage.setItem(n,localStorage.getItem(k));localStorage.removeItem(k)}}}catch(e){}
+store.set('v',VERSION);
+let soundOn=store.get('sound')!=='0';
+let musicOn=!!SPEC.music&&store.get('music')!=='0';   /* the Music button is there only when the spec says music: true */
+/* touch controls: the thumbstick with round buttons, or a bar of buttons (controls.pad). A game with both lets the player switch, and the choice is saved. */
+const PAD=SPEC.controls.pad,SWIPE=SPEC.controls.swipe,both=!!(PAD&&(SPEC.controls.stick||SPEC.controls.buttons.length));
+let ctl=PAD?(both&&['pad','stick'].includes(store.get('ctl'))?store.get('ctl'):SPEC.controls.start):'stick';
+const ctlLabel=()=>'Controls: '+(ctl==='stick'?'Thumb Stick':'Buttons');
+
+/* ---------- sound: everything is made here, nothing is loaded. A.tone and A.noise are quiet until a tap starts them. ---------- */
+const A={ctx:null,master:null,
+  init(){try{if(!this.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+      this.ctx=new C();this.master=this.ctx.createGain();this.master.gain.value=0.55;this.master.connect(this.ctx.destination)}
+    if(this.ctx.state==='suspended')this.ctx.resume()}catch(e){this.ctx=null}},
+  /* a note sliding from f0 to f1 Hz */
+  tone(f0,f1,dur,type,vol,delay){if(!soundOn||!this.ctx)return;
+    try{const c=this.ctx,t=c.currentTime+(delay||0),o=c.createOscillator(),gn=c.createGain();
+      o.type=type||'sine';o.frequency.setValueAtTime(f0,t);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t+dur);
+      gn.gain.setValueAtTime(0.0001,t);gn.gain.linearRampToValueAtTime(vol||0.3,t+0.012);gn.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+      o.connect(gn);gn.connect(this.master);o.start(t);o.stop(t+dur+0.04)}catch(e){}},
+  /* a burst of hiss through a low-pass filter at freq Hz */
+  noise(dur,vol,freq,delay){if(!soundOn||!this.ctx)return;
+    try{const c=this.ctx,t=c.currentTime+(delay||0),n=Math.floor(c.sampleRate*dur),buf=c.createBuffer(1,n,c.sampleRate),d=buf.getChannelData(0);
+      for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
+      const s=c.createBufferSource(),f=c.createBiquadFilter(),gn=c.createGain();
+      s.buffer=buf;f.type='lowpass';f.frequency.value=freq||1000;gn.gain.value=vol||0.3;s.connect(f);f.connect(gn);gn.connect(this.master);s.start(t)}catch(e){}}};
+
+/* ---------- the hooks: the game's own code sets these ---------- */
+const GAME={
+  start:null,       /* () => begin a game (Play, Play Again, Start Over); call showPanel(null) when play begins */
+  update:null,      /* (dt) => one step of the game, dt in seconds (at most 0.05); not called while paused */
+  draw:null,        /* () => draw a frame on cv */
+  layout:null,      /* (view) => after the screen changes size; view is the play area left for the game (see below) */
+  inPlay:()=>false, /* () => true while the game is being played, so Pause and the game's keys work */
+  onPause:null,onResume:null,   /* () => as play stops and starts again */
+  toMenu:null,      /* () => tidy up before the menu shows */
+  key:null,         /* (key, down, event) => true if the game used the key; P and Escape are taken for Pause */
+  button:null,      /* (id, down) => a round touch button was pressed (down true) or let go */
+  stick:null,       /* (stick) => the thumbstick moved: stick.x and stick.y run from -1 to 1 (0 near the middle); stick.on */
+  clearInput:null,  /* () => let go of everything held (the window lost focus, the game paused) */
+  how:null,         /* () => markup for How to Play; the core adds the silent-switch tip */
+  menuNotes:null,   /* () => markup under Play on the menu: a best score, or that this browser isn't saving */
+  sections:[],      /* the game's own menu sections, after How to Play: {id, title, html: markup or () => markup, open} */
+  panel:null,       /* (name) => markup for the game's own screens (a win, out of lives); showPanel(name) shows one. Opened from the launcher,
+                       the core adds Back to DIS at the bottom (game core 0.4, rule G4) */
+  hubOn:null,       /* (name) => false to leave Back to DIS off one of the game's own screens */
+  action:null,      /* (name, button) => a button with data-a that the core doesn't handle */
+  canLeave:null,    /* () => true if leaving the page now loses nothing; default: not playing and not paused */
+  swipe:null,       /* (dir) => a swipe on the game: 'left', 'right', 'up', 'down', or 'tap' (a quick touch that didn't move); needs controls.swipe */
+  moreButtons:null, /* (where) => markup for extra buttons beside Sound ('menu' or 'paused'): <button class="b" data-a="name">; handle them in action */
+  onMusic:null,     /* (on) => the Music button was switched (spec music: true); musicOn says where it stands */
+  onStart:null      /* () => once, just before the menu first shows */
+};
+
+/* ---------- the screen: two layouts, and the parts of it kept clear ----------
+   view is the play area left for the game once the top bar, the thumbs, the notch, the home bar and the DIS corner are kept clear:
+   view.x, view.y, view.w, view.h (CSS pixels); view.mode: 'keys' (no touch controls), 'deck' (touch controls on a deck below
+   the play area: upright phones and tablets), 'float' (touch controls in the bottom corners over it: sideways phones) or
+   'pad' (a bar of buttons along the bottom, from controls.pad: the play area ends where the bar starts);
+   view.upright (taller than wide) and view.hub (the DIS bar is showing). SPEC.layout says how much room each mode leaves
+   under the play area for thumbs: {deck, float, keys}. */
+const LAY=SPEC.layout,ORIENT=SPEC.orientation;
+const view={x:0,y:0,w:0,h:0,mode:'keys',upright:true,hub:false};
+let W=0,H=0,DPR=1,hudB=60,safeT=0,safeB=0,safeL=0,safeR=0,touchUI=false;
+/* The site's launcher (DIS) adds Back and Refresh buttons at the top left (#hh-bar) when a game is opened from it on a Home Screen.
+   Keep the top bar and the menus clear of them: slide the top bar over if there's room (sideways phones, computers),
+   otherwise drop it below them (upright phones). Taken from Pablo vs. Oakley 0.5.1. */
+function clearCorner(){
+  const hb=document.getElementById('hh-bar'),hud=$('hud'),ov=$('overlay'),turn=$('turn');
+  hud.style.paddingLeft=hud.style.paddingTop='';ov.style.paddingTop='';if(turn)turn.style.paddingTop='';
+  let on=false;
+  if(hb&&getComputedStyle(hb).display!=='none'){
+    const r=hb.getBoundingClientRect();
+    if(r.width>0&&r.height>0){
+      on=true;
+      const h=hud.getBoundingClientRect(),cs=getComputedStyle(hud),padL=parseFloat(cs.paddingLeft)||0,padT=parseFloat(cs.paddingTop)||0;
+      const need=r.right+8-h.left,grow=hud.querySelector('#prog,.grow');   /* the left padding that clears the buttons */
+      const room=(grow?grow.getBoundingClientRect().width:0)-(need-padL);
+      if(need>padL){if(room>=120)hud.style.paddingLeft=need+'px';else hud.style.paddingTop=Math.max(padT,r.bottom+6-h.top)+'px'}
+      const os=getComputedStyle(ov),oL=parseFloat(os.paddingLeft)||0,oR=parseFloat(os.paddingRight)||0;
+      const pw=Math.min(460,W-oL-oR),pl=(W-pw)/2;
+      if(pl<r.right+4)ov.style.paddingTop=Math.max(parseFloat(os.paddingTop)||0,r.bottom+8)+'px';
+      if(turn)turn.style.paddingTop=(r.bottom+16)+'px';
+    }
+  }
+  document.body.classList.toggle('hub',on);
+  return on;
+}
+function layout(){
+  DPR=Math.min(window.devicePixelRatio||1,2.5);W=window.innerWidth;H=window.innerHeight;
+  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+  const sf=getComputedStyle($('safe'));   /* measured, because env() alone can't be read from script */
+  safeT=parseFloat(sf.paddingTop)||0;safeB=parseFloat(sf.paddingBottom)||0;safeL=parseFloat(sf.paddingLeft)||0;safeR=parseFloat(sf.paddingRight)||0;
+  document.body.dataset.ctl=ctl;          /* body[data-ctl=pad] or body[data-ctl=stick]: set first, so the bar of buttons can be measured */
+  view.hub=clearCorner();
+  hudB=$('hud').getBoundingClientRect().bottom||60;
+  view.upright=H>=W;
+  view.mode=!touchUI?'keys':ctl==='pad'?'pad':W>H&&H<520?'float':'deck';
+  /* where the play area ends: above the bar of buttons (measured) in pad mode, otherwise a set room under it */
+  const padTop=view.mode==='pad'&&padEl?padEl.getBoundingClientRect().top:0;
+  const endY=view.mode==='pad'?(padTop||H-LAY.deck):H-LAY[view.mode]-safeB;
+  view.x=safeL;view.w=Math.max(0,W-safeL-safeR);view.y=hudB;view.h=Math.max(0,endY-hudB);
+  document.body.dataset.mode=view.mode;   /* so a game's CSS can follow it: body[data-mode=float] */
+  placeStick();
+  checkTurn();
+  if(GAME.layout)GAME.layout(view);
+}
+/* a game that plays one way only shows Turn Your Phone the other way on a phone (Safari can't lock the screen), and pauses */
+let turned=false;
+function checkTurn(){
+  const t=$('turn');if(!t)return;
+  const wrong=touchUI&&(ORIENT==='upright'?W>H&&H<520:ORIENT==='sideways'?H>W&&W<520:false);
+  if(wrong===turned)return;
+  turned=wrong;t.hidden=!wrong;
+  if(wrong){pause();say(t.textContent.trim())}
+}
+/* touch controls show on touch screens, and on any screen once it's touched; computers use the keys */
+function setTouch(){if(touchUI)return;touchUI=true;document.body.classList.add('touch');layout()}
+if(window.matchMedia&&matchMedia('(pointer: coarse)').matches){touchUI=true;document.body.classList.add('touch')}
+addEventListener('touchstart',()=>{setTouch();A.init()},{passive:true});
+
+/* ---------- the thumbstick: pinned in the bottom-left corner (as in Miko Finds Hazel 0.3.2) ----------
+   Only touches inside its zone count, measured from the stick's middle, so a touch right of it moves right at once. */
+const stick={x:0,y:0,on:false,id:null,ox:0,oy:0};
+const stickZone=$('joyZone'),stickBase=$('joyBase'),stickKnob=$('joyKnob'),STICK_R=54;
+function stickHome(){const h=stickZone.getBoundingClientRect().height||230+safeB;return{x:92+safeL,y:Math.max(70,h-92-safeB)}}   /* the zone's height, even while it's hidden */
+function placeStick(){if(!stickZone||stick.id!==null)return;const h=stickHome();
+  stickBase.style.left=stickKnob.style.left=h.x+'px';stickBase.style.top=stickKnob.style.top=h.y+'px'}
+function stickMove(e){
+  if(e.pointerId!==stick.id)return;
+  const r=stickZone.getBoundingClientRect();let dx=e.clientX-r.left-stick.ox,dy=e.clientY-r.top-stick.oy;const d=Math.hypot(dx,dy);
+  if(d>STICK_R){dx*=STICK_R/d;dy*=STICK_R/d}
+  stickKnob.style.left=(stick.ox+dx)+'px';stickKnob.style.top=(stick.oy+dy)+'px';
+  let jx=dx/STICK_R,jy=dy/STICK_R;if(Math.hypot(jx,jy)<0.18)jx=jy=0;
+  stick.x=jx;stick.y=jy;if(GAME.stick)GAME.stick(stick);
+}
+function stickEnd(){if(!stickZone)return;stick.id=null;stick.x=stick.y=0;stick.on=false;stickZone.classList.add('idle');placeStick();if(GAME.stick)GAME.stick(stick)}
+if(stickZone){
+  stickZone.addEventListener('pointerdown',e=>{
+    e.preventDefault();setTouch();A.init();if(stick.id!==null)return;
+    const h=stickHome();stick.id=e.pointerId;stick.ox=h.x;stick.oy=h.y;stick.on=true;stickZone.classList.remove('idle');
+    try{stickZone.setPointerCapture(e.pointerId)}catch(_){}
+    stickMove(e)});
+  stickZone.addEventListener('pointermove',stickMove);
+  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>stickZone.addEventListener(t,e=>{if(e.pointerId===stick.id)stickEnd()}));
+}
+/* running speed from the stick: nothing near the middle, then faster the farther out, full speed three-quarters of the way */
+const stickRun=x=>{const m=Math.abs(x);return m<0.18?0:Math.sign(x)*Math.min(1,(m-0.18)/0.57)};
+
+/* ---------- round touch buttons (from the spec), held down with a finger ---------- */
+document.querySelectorAll('#touch .tb').forEach(el=>{
+  const id=el.dataset.b;
+  el.addEventListener('pointerdown',e=>{e.preventDefault();setTouch();A.init();el.classList.add('on');try{el.setPointerCapture(e.pointerId)}catch(_){}
+    if(GAME.button)GAME.button(id,true)});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>el.addEventListener(t,()=>{if(!el.classList.contains('on'))return;el.classList.remove('on');
+    if(GAME.button)GAME.button(id,false)}));
+});
+$('touch').addEventListener('contextmenu',e=>e.preventDefault());
+
+/* ---------- the bar of buttons (controls.pad): the same GAME.button(id, down) as the round buttons; the ids are the spec's ---------- */
+document.querySelectorAll('#pad .pb').forEach(el=>{
+  const id=el.dataset.p;let lastDown=-1e9;
+  const press=()=>{el.classList.add('down');if(GAME.button)GAME.button(id,true)};
+  const lift=()=>{if(!el.classList.contains('down'))return;el.classList.remove('down');if(GAME.button)GAME.button(id,false)};
+  el.addEventListener('pointerdown',e=>{e.preventDefault();setTouch();A.init();lastDown=performance.now();try{el.setPointerCapture(e.pointerId)}catch(_){}press()});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>el.addEventListener(t,lift));
+  el.addEventListener('click',()=>{if(performance.now()-lastDown>700){press();lift()}});   /* a keyboard or a switch: Enter or Space is a click with no touch before it */
+  el.addEventListener('contextmenu',e=>e.preventDefault());
+});
+/* change a button's words or look while playing, on the round button and the pad button with that id:
+   setBtn('E','Lay Egg'); setBtn('E','3',{fill:0.4,wait:true}); fill 0 to 1 shows a bar filling the button (null takes it away); wait and hot are looks (hot pulses). */
+function setBtn(id,label,o){
+  for(const el of [$('b'+id),$('p'+id)]){
+    if(!el)continue;
+    if(typeof label==='string'){const sp=el.querySelector('span');if(sp&&sp.textContent!==label)sp.textContent=label}
+    if(o){
+      if('fill' in o){if(o.fill==null||o.fill===false)el.classList.remove('filling');else{el.classList.add('filling');el.style.setProperty('--p',String(clamp(+o.fill||0,0,1)))}}
+      if('wait' in o)el.classList.toggle('wait',!!o.wait);
+      if('hot' in o)el.classList.toggle('hot',!!o.hot);
+    }
+  }
+}
+/* switching between the thumbstick and the bar of buttons (only when the game has both) */
+function setControls(c){if(!both||c===ctl||!['pad','stick'].includes(c))return;ctl=c;store.set('ctl',c);letGo();layout()}
+
+/* ---------- swipes (controls.swipe): left, right, up, down or tap, on the game itself, while it's being played ---------- */
+if(SWIPE){
+  let sw=null;
+  cv.addEventListener('pointerdown',e=>{if(!paused&&!panelName&&GAME.inPlay())sw={x:e.clientX,y:e.clientY,done:false,t:performance.now()}});
+  cv.addEventListener('pointermove',e=>{
+    if(!sw||sw.done)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;
+    if(Math.abs(dx)<SWIPE.min&&Math.abs(dy)<SWIPE.min)return;
+    sw.done=true;if(GAME.swipe)GAME.swipe(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy<0?'up':'down'))});
+  cv.addEventListener('pointerup',()=>{if(sw&&!sw.done&&performance.now()-sw.t<SWIPE.tap&&GAME.swipe)GAME.swipe('tap');sw=null});
+  cv.addEventListener('pointercancel',()=>{sw=null});
+}
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+
+function clearInput(){stick.x=stick.y=0;if(GAME.clearInput)GAME.clearInput()}
+function letGo(){clearInput();stickEnd();document.querySelectorAll('#touch .tb.on').forEach(b=>{b.classList.remove('on');if(GAME.button)GAME.button(b.dataset.b,false)});
+  document.querySelectorAll('#pad .pb.down').forEach(b=>{b.classList.remove('down');if(GAME.button)GAME.button(b.dataset.p,false)})}
+
+/* ---------- words for screen readers, and the progress bar in the top bar ---------- */
+function say(m){const l=$('live');l.textContent='';l.textContent=m}
+let lastProg=-1;
+function setProg(p,force){const f=$('fill');if(!f)return;const v=Math.round(clamp(p,0,1)*100);if(v===lastProg&&!force)return;
+  lastProg=v;f.style.width=v+'%';$('bar').setAttribute('aria-valuenow',v)}
+
+/* ---------- menus and screens ----------
+   One panel over the game. The menu has the title, the story, Play, then sections that fold up and are remembered
+   (house rule 10): How to Play open, the rest closed to start. Pause has Keep Playing, Sound and Menu. */
+let panelName='menu',paused=false,manual=false;
+let leaveGo=null,leaveKind='',leaveBack=null;
+const fold={};
+const homeBox=$('homeHow');
+const soundLabel=()=>'Sound: '+(soundOn?'On':'Off');
+const soundBtn=()=>'<button class="b" data-a="sound" aria-pressed="'+soundOn+'">'+soundLabel()+'</button>';
+const musicLabel=()=>'Music: '+(musicOn?'On':'Off');
+/* beside Sound: Music (if the spec says music), the Controls switch (if the game has a thumbstick and a bar of buttons), then the game's own extras */
+const soundRow=where=>soundBtn()+(SPEC.music?'<button class="b" data-a="music" aria-pressed="'+musicOn+'">'+musicLabel()+'</button>':'')
+  +(both?'<button class="b" data-a="ctl">'+ctlLabel()+'</button>':'')+(GAME.moreButtons?GAME.moreButtons(where)||'':'');
+const body=x=>typeof x==='function'?x():(x||'');
+function allSections(){
+  const s=[{id:'how',title:'How to Play',open:true,html:()=>body(GAME.how)+'<p class="muted">No sound on a phone? Turn off its silent switch.</p>'}];
+  for(const g of GAME.sections||[])if(g&&/^\w{1,30}$/.test(g.id))s.push(g);
+  const M=SPEC.make;
+  if(M&&M.tools&&M.tools.length)s.push({id:'make',title:'Make Your Own Game',html:()=>(M.intro?'<p>'+esc(M.intro)+'</p>':'')+'<ul class="links">'
+    +M.tools.map(t=>'<li><a href="'+esc(t.url)+'" target="_blank" rel="noopener noreferrer"><b>'+esc(t.name)+'</b>'+esc(t.text)
+      +'<small>Opens '+esc(t.url.replace(/^https:\/\/(www\.)?/,'').replace(/\/$/,''))+'</small></a></li>').join('')+'</ul>'
+    +(M.note?'<p class="muted">'+esc(M.note)+'</p>':'')});
+  /* game core 0.4: On Your Phone, This Version and Credits sit inside one About section, as smaller fold-outs (house rules 10 and G1) */
+  s.push({id:'aboutAll',title:'About',kids:[
+    {id:'phone',title:'On Your Phone',html:'<div data-home></div>'},
+    {id:'about',title:'This Version',html:()=>SPEC.changes.map(c=>'<p>'+esc(c)+'</p>').join('')},
+    {id:'credits',title:'Credits',html:()=>SPEC.credits.map(c=>'<p>'+esc(c)+'</p>').join('')
+      +'<p class="muted">Made with Manifest '+esc(SPEC.generator)+' (game core '+esc(SPEC.core)+'). Code licensed under '+esc(SPEC.license)+'.</p>'}]});
+  return s;
+}
+const flatSections=()=>allSections().flatMap(s=>s.kids?[s,...s.kids]:[s]);
+const det=s=>'<details data-k="'+s.id+'"'+(s.kids?' class="kin"':'')+(fold[s.id]?' open':'')+'><summary>'+esc(s.title)+'</summary><div>'+(s.kids?s.kids.map(det).join(''):body(s.html))+'</div></details>';
+function menuHtml(){
+  return'<div class="hubrow" data-hub="icons"></div><h1 id="pt">'+esc(SPEC.name)+'</h1>'+(SPEC.story?'<p class="lead">'+esc(SPEC.story)+'</p>':'')
+    +'<div class="row"><button class="b go" data-a="play">'+esc(SPEC.playLabel)+'</button></div>'
+    +body(GAME.menuNotes)+allSections().map(det).join('')
+    +'<div class="row" style="margin-top:12px">'+soundRow('menu')+'</div>';
+}
+function showPanel(name){
+  panelName=name;
+  const ov=$('overlay'),pn=$('panel'),on=!!name;
+  ov.hidden=!on;ov.classList.toggle('top',on&&name!=='menu');
+  $('hud').classList.toggle('hide',on);$('touch').classList.toggle('hide',on);if(padEl)padEl.classList.toggle('hide',on);
+  if(!on){pn.innerHTML='';placeStick();try{cv.focus({preventScroll:true})}catch(e){}return}
+  const h=name==='menu'?menuHtml():name==='paused'?'<h2 id="pt">Paused</h2><div class="row"><button class="b go" data-a="resume">Keep Playing</button></div>'
+    +'<div class="row">'+soundRow('paused')+'<button class="b" data-a="menu">Menu</button></div><div class="hubrow words" data-hub="words" data-hub-class="b"></div>'
+    :name==='leave'?leaveHtml():GAME.panel?(GAME.panel(name)||'')+(GAME.hubOn&&GAME.hubOn(name)===false?'':'<div class="hubrow words" data-hub="back" data-hub-class="b"></div>'):'';
+  pn.innerHTML=h;if(homeHint.fill)homeHint.fill(pn);pn.setAttribute('role','dialog');pn.setAttribute('aria-labelledby','pt');pn.scrollTop=0;
+  const slot=pn.querySelector('[data-home]');if(slot&&homeBox)slot.appendChild(homeBox);
+  const first=pn.querySelector('.go');if(first){try{first.focus({preventScroll:true})}catch(e){}}
+}
+function pause(){if(paused||!GAME.inPlay())return;paused=true;if(GAME.onPause)GAME.onPause();clearInput();showPanel('paused');say('Paused.')}
+/* DIS's Back and Refresh buttons ask first if leaving now would end a run (the guard home.js calls) */
+const hubShort=()=>{const h=window.HOME_HUB;return h&&h.short?String(h.short):'the launcher'};
+function leaveGuard(kind,go){
+  const busy=GAME.canLeave?!GAME.canLeave():paused||GAME.inPlay();
+  if(!busy)return true;
+  leaveBack=panelName;pause();
+  leaveGo=go;leaveKind=kind;showPanel('leave');say(kind==='back'?'Go back? This run will end.':'Get the newest version? This run will end.');
+  return false;
+}
+function leaveHtml(){
+  const back=leaveKind==='back';
+  return'<h2 id="pt">'+(back?'Go Back to '+esc(hubShort())+'?':'Get the Newest Version?')+'</h2><p>This run will end.</p>'
+    +'<div class="row"><button class="b go" data-a="stay">Keep Playing</button></div><div class="row"><button class="b" data-a="leave">'+(back?'Go Back':'Get It')+'</button></div>';
+}
+function stay(){leaveGo=null;if(leaveBack===null)resume();else showPanel(leaveBack)}
+function resume(){if(!paused)return;paused=false;A.init();if(GAME.onResume)GAME.onResume();showPanel(null);last=0}
+function toMenu(){paused=false;clearInput();if(GAME.toMenu)GAME.toMenu();showPanel('menu')}
+$('panel').addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='play'){A.init();if(GAME.start)GAME.start()}
+  else if(a==='resume')resume();
+  else if(a==='menu')toMenu();
+  else if(a==='stay')stay();
+  else if(a==='leave'){const go=leaveGo;leaveGo=null;if(go)go()}
+  else if(a==='sound'){soundOn=!soundOn;store.set('sound',soundOn?'1':'0');b.textContent=soundLabel();b.setAttribute('aria-pressed',soundOn);
+    if(soundOn){A.init();A.tone(880,880,0.12,'sine',0.16)}}
+  else if(a==='music'){musicOn=!musicOn;store.set('music',musicOn?'1':'0');b.textContent=musicLabel();b.setAttribute('aria-pressed',musicOn);if(GAME.onMusic)GAME.onMusic(musicOn)}
+  else if(a==='ctl'){setControls(ctl==='stick'?'pad':'stick');b.textContent=ctlLabel();say(ctlLabel()+'.')}
+  else if(GAME.action)GAME.action(a,b);
+});
+$('panel').addEventListener('toggle',e=>{const k=e.target&&e.target.dataset&&e.target.dataset.k;
+  if(k&&k in fold){fold[k]=e.target.open;store.set('fold',JSON.stringify(fold))}},true);
+$('bP').addEventListener('click',pause);
+
+/* ---------- keys: P or Escape pauses and resumes; the game gets the rest while it's being played ---------- */
+addEventListener('keydown',e=>{
+  const k=e.key,onBtn=e.target&&e.target.closest&&e.target.closest('button,summary,a');
+  if(onBtn&&(k===' '||k==='Enter'))return;
+  const pk=k==='p'||k==='P'||k==='Escape';
+  if(paused){if(pk){resume();e.preventDefault()}return}
+  if(!GAME.inPlay())return;
+  if(pk){pause();e.preventDefault();return}
+  if(GAME.key&&GAME.key(k,true,e)){e.preventDefault();A.init()}
+});
+addEventListener('keyup',e=>{if(GAME.key)GAME.key(e.key,false,e)});
+addEventListener('blur',letGo);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+addEventListener('resize',layout);
+addEventListener('load',layout);
+/* the DIS bar can arrive or leave after the page is drawn */
+try{new MutationObserver(ms=>{if(ms.some(m=>[...m.addedNodes,...m.removedNodes].some(n=>n.id==='hh-bar')))layout()}).observe(document.body,{childList:true})}catch(e){}
+addEventListener('orientationchange',()=>setTimeout(layout,250));
+/* some phones only allow sound after a finished tap */
+['pointerup','touchend','click','keydown'].forEach(ev=>addEventListener(ev,()=>{if(A.ctx&&A.ctx.state==='suspended')A.init()},{passive:true}));
+
+/* ---------- the frame loop ---------- */
+let last=0;
+function frame(ts){
+  const dt=last?Math.min(0.05,(ts-last)/1000):0;last=ts;
+  if(!manual&&!paused&&GAME.update)GAME.update(dt);
+  if(GAME.draw)GAME.draw();
+  requestAnimationFrame(frame);
+}
+/* for the game's own code and for tests: CORE.manual = true stops the clock, so a test can step the game itself */
+const CORE={get manual(){return manual},set manual(v){manual=!!v},get paused(){return paused},get panel(){return panelName},get turned(){return turned},
+  get ctl(){return ctl},get musicOn(){return musicOn},
+  pause,resume,toMenu,showPanel,layout,stick,setTouch,view,leaveGuard,setBtn,setControls};
+window.__gamecore=CORE;   /* for tests: the same object, from outside the page's own code */
+
+function boot(){
+  const saved=store.json('fold',{});
+  for(const s of flatSections())fold[s.id]=saved&&typeof saved[s.id]==='boolean'?saved[s.id]:!!s.open;
+  homeHint({code:SPEC.code,name:SPEC.name,url:SPEC.homeUrl||'',key:KEY,mount:homeBox,version:VERSION,guard:leaveGuard,slots:true});
+  layout();
+  if(GAME.onStart)GAME.onStart();
+  showPanel('menu');
+  requestAnimationFrame(frame);
+}
+
+/* ==== APP CODE START ==== */
+/* Sitting Still's own code, on the shared game core (game core 0.4). Idea by Sandra Katz and Dave Schwartz: a one-verb game about
+   staying. The player sits beside someone who is grieving. Urges to say or do something rise and fade; acting on one is never
+   wrong, but acting early makes the person pull back or look after the player. Unbroken stillness lets them speak first.
+   Back's three silences (awkward, invitational, compassionate) shape the responses but are never named in play.
+   Before going in, the player can practice each control at the door (0.3). Words are shown in bubbles that point to whoever
+   says them, and everything that is the player's own is drawn in the player's colour.
+   Nothing the player does is kept or sent anywhere; the ending can be saved to a text file. */
+
+/* ---------- things that are easy to change ---------- */
+const CONFIG = {
+  URGE_EVERY: [4.5, 7.5],  // seconds between urges (more while calm after a breath)
+  URGE_LIFE: 10,           // seconds an urge stays before it fades by itself
+  MAX_URGES: 3,            // on screen at once
+  BREATH: 4,               // seconds of holding for one full breath in
+  CALM: 14,                // seconds the urges stay slower and smaller after a breath
+  KIND: 22,                // seconds a breath keeps the next silence a compassionate one
+  REPLY_WAIT: 12,          // seconds the reply buttons wait before silence is taken as the reply
+  PULL_BACK: 0.16,         // how much acting on an urge closes the person up (0 to 1)
+  FADE: 0.22,              // how much acting on an urge fades the person (0 to 1); quiet brings her back
+  FADE_BACK: 0.03,         // how fast she comes back each second of unbroken quiet (faster after a breath)
+  THOUGHT_EVERY: 1.3,      // seconds between quiet thoughts while you hold a breath
+  THOUGHT_LIFE: 4,         // seconds a quiet thought stays before it fades
+  TEARS: 24,               // seconds tears last after her eyes fill
+  PRACTICE_LIFE: 9         // seconds the practice urge at the door stays before it fades
+};
+
+/* ---------- the scenes: every word the person says is here, so it can be read and corrected in one place ---------- */
+const SCENES = [{
+  id: 'shiva', title: 'A Shiva House', who: 'Miriam', she: 'she', her: 'her', Her: 'Her', She: 'She',
+  blurb: 'Miriam, in her fifties, three days after her mother’s funeral.',
+  setup: 'Late afternoon at a shiva house. Visitors have come and gone all day. Miriam sits on a low stool, as mourners do. Her mother’s funeral was three days ago. You’ve come to sit with her.',
+  custom: 'At a shiva, visitors often wait for the mourner to speak first.',
+  cap: 300, capText: 'The doorbell rings. More visitors are at the door, and Miriam gets up to let them in.',
+  doneText: 'Miriam stands and smooths her skirt. “I should put the kettle on for the next ones.” She touches your shoulder as she goes.',
+  leaveText: 'You stand, and say you’ll come again. Miriam nods. “Thank you for coming.”',
+  seat: 'stool',
+  lines: [
+    { say: 'She made the coffee too strong. Every morning, fifty years.', back: 'Fifty years of strong coffee.', after: 'A small laugh. “Too strong,” she says again.', need: 9 },
+    { say: 'I keep reaching for the phone at four o’clock. That’s when I called her.', back: 'Four o’clock was hers.', after: '“It was,” she says, and looks at the clock.', need: 11 },
+    { say: 'Everyone tells me she had a good long life. I know. I know she did.', back: 'You know. And still.', after: '“And still,” she says quietly.', need: 13 },
+    { say: 'The last week she didn’t know me. She called me by her sister’s name.', back: 'She called you by her sister’s name.', after: 'She nods, and her eyes fill.', need: 13 },
+    { say: 'When it was over, part of me was relieved. Is that terrible?', back: 'Relieved, and it hurts.', after: '“Yes,” she says. “Both.” Her shoulders come down a little.', need: 15 },
+    { say: 'Thank you for just sitting. Most people talk.', back: 'I’m glad to sit with you.', after: 'She holds your hand for a moment.', need: 12 }
+  ],
+  urges: [
+    { id: 'sorry', label: 'Say I’m sorry', did: 'You said, “I’m so sorry for your loss.”', resp: '“Thank you.” She nods, and looks back down at her hands.', kind: 'back' },
+    { id: 'okay', label: 'Say it’ll be okay', did: 'You said, “She’s in a better place now.”', resp: '“That’s what everyone says.” She straightens the tablecloth.', kind: 'back' },
+    { id: 'tissue', label: 'Hand a tissue', did: 'You handed her a tissue.', resp: 'She takes it and folds it, and doesn’t use it. “I’m fine, really. Are you all right?”', kind: 'care' },
+    { id: 'ask', label: 'Ask what happened', did: 'You asked how her mother died.', resp: 'She tells you the hospital, the dates, the medicines, like reading a list.', kind: 'back' },
+    { id: 'time', label: 'Check the time', did: 'You glanced at the time.', resp: 'She notices. “You probably have somewhere to be.”', kind: 'odd' },
+    { id: 'help', label: 'Offer to help', did: 'You asked if she needs anything, some food perhaps.', resp: '“The neighbors brought too much already. Please, take some kugel home with you.”', kind: 'care' },
+    { id: 'mine', label: 'Share my own loss', did: 'You told her about when your own father died.', resp: 'She listens, and asks how you’re doing now. She’s looking after you.', kind: 'care' },
+    { id: 'photo', label: 'Mention the photos', did: 'You asked about the photos on the side table.', resp: '“That’s Atlantic City, 1974.” She smiles politely, and the smile goes.', kind: 'back' }
+  ],
+  nod: ['She nods back, slowly.', 'She lets out a breath.', 'She looks at you for a moment.'],
+  thoughts: ['Her hands are still.', 'The candle flickers.', 'Let her lead.', 'No need to fix this.', 'Feel your feet on the floor.', 'She doesn’t need an answer.', 'The house is quiet now.', 'You can stay.'],
+  quiet: ['She sits with it.', 'The clock ticks. She doesn’t seem to mind the quiet.', 'She looks at her hands, and then at you.']
+}, {
+  id: 'staff', title: 'A Hospital Staff Room', who: 'Jo', she: 'she', her: 'her', Her: 'Her', She: 'She',
+  blurb: 'Jo, a nurse with ten minutes before she goes back to her patients.',
+  setup: 'A staff room on a hospital ward, in the afternoon. Jo, a nurse, sits with a cup of coffee that’s gone cold. A patient she’d cared for all week died an hour ago. She has about ten minutes before she goes back to her other patients. You’ve come to sit with her.',
+  custom: 'Staff often get only a few minutes before they have to go back to work.',
+  cap: 240, capText: 'Jo’s pager goes. Her break is over, and she heads back to the ward.',
+  doneText: 'Jo stands and rinses her cup. “Okay. Okay.” At the door she looks back and nods to you, then goes.',
+  leaveText: 'You stand, and say you’ll be around. Jo nods. “Thanks for coming by.”',
+  seat: 'chair',
+  lines: [
+    { say: 'Mr. Alvarez liked the blind halfway. Not up, not down. Halfway.', back: 'Halfway, just how he liked it.', after: '“Every single time,” she says, almost smiling.', need: 9 },
+    { say: 'On Monday he made his daughter laugh so hard she cried. I was there.', back: 'You saw him make her laugh.', after: '“I did,” she says. “I’m glad I did.”', need: 11 },
+    { say: 'I was two doors down when the alarm went. Two doors.', back: 'Two doors away.', after: 'She looks at the floor. “Two doors.”', need: 13 },
+    { say: 'Everyone keeps saying there was nothing more anyone could have done.', back: 'Everyone keeps saying it.', after: '“They mean well,” she says. “It doesn’t help yet.”', need: 13 },
+    { say: 'I don’t think I’m allowed to be this sad about a patient.', back: 'This sad, about him.', after: 'Her eyes fill. She lets them.', need: 15 },
+    { say: 'Thank you for just sitting here. I needed that more than I knew.', back: 'I’m glad I was here.', after: 'She takes a long breath, in and out.', need: 12 }
+  ],
+  urges: [
+    { id: 'sorry', label: 'Say I’m sorry', did: 'You said, “I’m so sorry. That’s so hard.”', resp: '“It’s part of the job.” She picks up the cold coffee.', kind: 'back' },
+    { id: 'okay', label: 'Say you did all you could', did: 'You said, “You did everything you could.”', resp: '“Yeah.” She looks at the door.', kind: 'back' },
+    { id: 'tissue', label: 'Hand a tissue', did: 'You handed her a tissue.', resp: '“I can’t cry, I have to go back out there.” She hands it back.', kind: 'back' },
+    { id: 'ask', label: 'Ask what happened', did: 'You asked what happened.', resp: 'She gives you the clinical summary, fast and flat.', kind: 'back' },
+    { id: 'time', label: 'Check the time', did: 'You glanced at the clock.', resp: '“Right, I should get back.” She half stands, then sits again.', kind: 'odd' },
+    { id: 'help', label: 'Offer to get coffee', did: 'You offered to get her a fresh coffee.', resp: '“Oh, you don’t have to. I’m fine. How are you doing?”', kind: 'care' },
+    { id: 'mine', label: 'Share a loss of my own', did: 'You told her about a patient you lost once.', resp: 'She asks about yours, kindly. She’s looking after you now.', kind: 'care' },
+    { id: 'line', label: 'Mention the staff helpline', did: 'You mentioned the staff support line.', resp: '“I know about the helpline.” She tucks her badge into her pocket.', kind: 'back' }
+  ],
+  nod: ['She nods back.', 'She breathes out.', 'She glances at you, then down.'],
+  thoughts: ['Her coffee has gone cold.', 'Let her set the pace.', 'The clock keeps going.', 'No need to fix this.', 'Feel your feet on the floor.', 'She doesn’t need an answer.', 'Ten minutes is enough.', 'You can stay.'],
+  quiet: ['She sits with it.', 'The fridge hums. She doesn’t fill the quiet.', 'She turns the cup in her hands.']
+}];
+
+/* ---------- 0.3: the practice at the door. Before going in, the player can stop at the door: one slow breath, one urge, and
+   someone who opens the door and speaks, so each button is tried once before the visit ---------- */
+const DOORS = {
+  shiva: { who: 'Ruth', role: 'Miriam’s cousin', say: 'Come in. She’s in the front room, on the low stool.', back: 'On the low stool.',
+    nod: 'Ruth nods back, and holds the door for you.', after: '“That’s right,” Ruth says, and holds the door for you.',
+    quiet: 'Ruth holds the door, and lets you go in at your own pace.' },
+  staff: { who: 'Sam', role: 'the charge nurse', say: 'Jo’s in the staff room. She’s got about ten minutes.', back: 'About ten minutes.',
+    nod: 'Sam nods back, and holds the door for you.', after: '“Ten, if her pager’s kind,” Sam says, and holds the door.',
+    quiet: 'Sam holds the door, and lets you go in at your own pace.' }
+};
+const PRACTICE = { id: 'plan', label: 'Plan what to say', did: 'You go over what you might say to her.' };
+const DOOR_THOUGHTS = ['Your feet are on the floor.', 'You don’t have to know what to say.', 'You can just be there.'];
+const TEACH = {
+  breathe: 'First, take a slow breath. Press and hold anywhere, and let go when the ring is full.',
+  breathed: 'The small clouds were your quiet thoughts. After a breath, urges come slower.',
+  urge: 'An urge rises from you, like this one. Tap it to act on it, or let it fade.',
+  acted: 'Acting on an urge is never wrong. Inside, watch what she does next.',
+  passed: 'You let it pass. An urge you leave alone fades by itself.',
+  door: 'Their words come in a bubble that points to them. Reply, or wait: silence is a reply too.',
+  done: 'That’s all: breathe, notice urges, and reply. Leave, at the top, ends the visit.'
+};
+
+const g = cv.getContext('2d');
+const FONT = 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+/* sound starts off (the brief): only a soft tone while breathing, if the player turns sound on */
+if (store.get('sound') == null) { soundOn = false; store.set('sound', '0'); }
+
+/* ---------- state ---------- */
+const G = { state: 'menu', scene: 0 };
+let V = { x: 0, y: 0, w: 390, h: 700, mode: 'keys' };
+const st = $('st'), chipsEl = $('chips'), repliesEl = $('replies'), reflectB = $('reflectB'), breatheB = $('breatheB'), leaveB = $('leaveB'),
+  tutEl = $('tut'), tutB = $('tutB');
+const playing = () => G.state === 'sit' || G.state === 'door';
+
+function newRun(i) {
+  const S = SCENES[i];
+  return {
+    S, t: 0, still: 0, open: 0.2, line: 0, wait: null, nextUrge: 3, urges: [], uid: 0, used: new Set(),
+    breath: 0, holding: false, calm: 0, kind: 0, odd: false, care: 0, flinch: 0, ends: '', log: [],
+    longest: 0, curRun: 0, need: 1, breaths: 0, acted: 0, passed: 0,
+    // 0.2: how the two figures move. presence fades when an urge is acted on; nods, looks and tears run on timers
+    presence: 1, nodYou: 0, nodThem: 0, nodThemIn: 0, look: 0, tears: 0, away: 0, fidget: rnd(5, 9), fidgetT: 0,
+    thoughts: [], nextThought: 0, thoughtIx: Math.floor(rnd(0, 8)),
+    // 0.3: the words in bubbles (hers, yours, and the practice's own guide), and the practice at the door
+    her: null, you: null, guide: null, door: null, doorOpen: 0, doorOpening: false
+  };
+}
+let R = newRun(0);
+const log = (k, text) => R.log.push({ t: R.t, k, text });
+
+/* ---------- 0.3: words go in bubbles. Hers point to her and carry her name; yours point to you. Every one is also read out ---------- */
+function herSays(text, secs, delay, who, body) { R.her = { text, t: secs, d: delay || 0, who: who || R.S.who, body: !!body }; if (!delay && body) bodyFrom(text); }
+function youSay(text, secs) { R.you = { text, t: secs }; }
+// "You said, “…”" shows only the words in your bubble; anything else you do shows as what you did
+const spoken = did => { const m = did.match(/^You said, (“.*”)\.?$/); return m ? m[1] : did; };
+/* 0.2: the figure does what the words say: nods, looks at you, cries, looks away */
+const NOD = 1.4;
+function bodyFrom(text) {
+  const t = text.replace(/^You [^.”]*(“[^”]*”)?\.?\s*/, '');   // only what she does, not what you did
+  if (/\bnods?\b/i.test(t)) R.nodThemIn = 0.5;
+  if (/looks at you|glances at you|looks back/i.test(t)) R.look = 3;
+  if (/eyes fill|lets them/i.test(t)) R.tears = CONFIG.TEARS;
+}
+
+/* ---------- where things go: the two people, the bubbles above their heads, and the space for urges and replies ---------- */
+const low = () => V.h < 420 || V.mode === 'float';
+const floorRoom = () => (low() ? 72 : 110);
+const groundY = () => V.y + V.h - floorRoom();
+const figScale = () => Math.max(0.6, Math.min(1.5, V.w / 360, (V.h * 0.45) / 200));
+const figCX = () => V.x + V.w * (low() ? 0.68 : 0.5);   // wide, low screens put the people right of centre and the urges on the left
+const SLOT = 58;   // the height of one quiet thought's place above your head
+function lay() {   // in the play area's own pixels
+  const s = figScale(), ground = groundY() - V.y, cx = figCX() - V.x, door = G.state === 'door', wide = low();
+  const youX = cx - (door ? 50 : 70) * s, themX = cx + (door ? 100 : 70) * s;
+  const headY = ground - (door ? 178 : 128) * s, youHeadX = youX + (door ? 4 : 14) * s;
+  const slots = Math.max(1, Math.min(3, Math.floor((headY - 38) / SLOT)));
+  const urge = wide ? { x0: 8, x1: Math.max(150, V.w * 0.4), y0: 8, y1: ground - 6 }
+    : { x0: 8, x1: V.w - 8, y0: 8, y1: Math.max(120, headY - 30 - slots * SLOT - 6) };
+  const you = [wide ? urge.x1 + 8 : 8, cx - 6], her = [cx + 6, V.w - 8];
+  return { s, ground, cx, youX, themX, headY, youHeadX, urge, you, her, wide, slots, door };
+}
+
+/* ---------- urges ---------- */
+const chipW = label => { g.font = '700 16px ' + FONT; return Math.ceil(g.measureText(label).width) + 34; };
+function spawnUrge(practice) {
+  let u = practice;
+  if (!u) {
+    const free = R.S.urges.filter(x => !R.urges.some(c => c.u === x));
+    if (!free.length) return;
+    // urges not yet seen come first, so a short visit still meets most of them
+    const fresh = free.filter(x => !R.used.has(x.id)), pool = fresh.length ? fresh : free;
+    u = pool[Math.floor(rnd(0, pool.length))];
+    R.used.add(u.id);
+  }
+  const lanes = [0, 1, 2].filter(i => !R.urges.some(c => c.lane === i)), lane = practice ? 1 : lanes[Math.floor(rnd(0, lanes.length))];
+  if (lane === undefined) return;
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'chip'; b.textContent = u.label; b.dataset.id = ++R.uid;
+  chipsEl.appendChild(b);
+  R.urges.push({ u, lane, age: 0, el: b, id: R.uid, ph: rnd(0, 6), w: chipW(u.label), life: practice ? CONFIG.PRACTICE_LIFE : CONFIG.URGE_LIFE,
+    practice: !!practice, k: 1, o: 1, px: 0, py: 0, h: 44 });
+  placeUrges();
+}
+function dropUrge(c) { c.el.remove(); R.urges = R.urges.filter(o => o !== c); }
+function actOn(c) {
+  if (G.state === 'door') { if (c.practice) practiceActed(c); return; }
+  if (G.state !== 'sit' || R.wait) return;
+  const u = c.u; dropUrge(c);
+  R.acted++; log('urge', u.did + ' ' + u.resp);
+  R.still = 0; R.curRun = 0; R.open = Math.max(0, R.open - CONFIG.PULL_BACK); R.flinch = 1;
+  R.presence = Math.max(0.3, R.presence - CONFIG.FADE);
+  if (u.kind === 'back') R.away = 4;
+  if (u.kind === 'care') R.care = 7;
+  if (u.kind === 'odd') R.odd = true;
+  youSay(spoken(u.did), 6); herSays(u.resp, 9, 0.9, null, true);
+  say(u.did + ' ' + u.resp);
+  R.nextUrge = Math.max(R.nextUrge, 3);
+}
+chipsEl.addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  const c = R.urges.find(o => o.id === +b.dataset.id); if (c) actOn(c);
+});
+function tickUrges(dt) {
+  for (const c of R.urges.slice()) {
+    c.age += dt * (R.calm > 0 ? 0.8 : 1);
+    if (c.age >= c.life) {
+      dropUrge(c);
+      if (c.practice) practicePassed(); else { R.passed++; log('pass', 'You let “' + c.u.label + '” pass.'); }
+      continue;
+    }
+    const grow = Math.min(1, c.age / 3), fade = c.age > c.life - 2.5 ? (c.life - c.age) / 2.5 : 1;
+    c.k = (0.85 + 0.15 * grow) * (R.calm > 0 ? 0.85 : 1);
+    c.o = Math.max(0.15, fade * Math.min(1, 0.45 + grow));
+  }
+  placeUrges();
+}
+/* 0.3: urges rise in three rows in the space above (or, on wide low screens, beside) you, and dots lead from each one back to you */
+function placeUrges() {
+  if (!R.urges.length) return;
+  const L = lay(), u = L.urge, rw = u.x1 - u.x0, rowH = (u.y1 - u.y0) / 3, xs = L.wide ? [0.5, 0.5, 0.5] : [0.34, 0.66, 0.42];
+  for (const c of R.urges) {
+    const w = Math.min(c.w, rw), lines = c.w > rw ? Math.ceil((c.w - 34) / (rw - 34)) : 1;
+    c.h = 20 + lines * 20;
+    const drift = reduce ? 0 : (c.age / c.life - 0.5) * rowH * 0.45, sway = reduce ? 0 : Math.sin(c.age * 0.7 + c.ph) * 6;
+    c.px = Math.max(u.x0 + w / 2, Math.min(u.x1 - w / 2, u.x0 + xs[c.lane] * rw + sway));
+    c.py = Math.max(u.y0 + c.h / 2, u.y0 + (c.lane + 0.5) * rowH - drift);
+    const el = c.el.style;
+    el.left = c.px.toFixed(1) + 'px'; el.top = c.py.toFixed(1) + 'px'; el.width = w + 'px';
+    el.setProperty('--s', c.k.toFixed(3)); el.setProperty('--o', c.o.toFixed(3));
+  }
+}
+
+/* ---------- the person speaks first, and the player's one reply ---------- */
+function showReplies(back) {
+  reflectB.textContent = '“' + back + '”'; reflectB.setAttribute('aria-label', 'Say back: ' + back);
+  repliesEl.hidden = false; place();
+}
+function nextLine() {
+  const L = R.S.lines[R.line];
+  log('line', L.say); herSays('“' + L.say + '”', 1e9); R.you = null; say(R.S.who + ': ' + L.say);
+  R.wait = { t: 0 }; R.odd = false;
+  for (const c of R.urges.slice()) dropUrge(c);
+  showReplies(L.back);
+}
+function reply(kind) {
+  if (!R.wait || !playing()) return;
+  if (G.state === 'door') return practiceReply(kind);
+  const L = R.S.lines[R.line], pick = a => a[R.line % a.length];
+  repliesEl.hidden = true; R.wait = null;
+  if (kind === 'nod') { const r = pick(R.S.nod); R.nodYou = NOD; log('reply', 'You nodded. ' + r); youSay('You nod.', 3); herSays(r, 7, 0.9, null, true); say('You nod. ' + r); R.need = 1; }
+  else if (kind === 'reflect') { log('reply', 'You said, “' + L.back + '” ' + L.after); youSay('“' + L.back + '”', 5); herSays(L.after, 8, 1, null, true); say('You say, “' + L.back + '” ' + L.after); R.need = 0.85; R.open = Math.min(1, R.open + 0.1); }
+  else { const r = pick(R.S.quiet); log('reply', 'You stayed silent. ' + r); youSay('You stay quiet.', 3); herSays(r, 7, 1.2, null, true); say('You stay quiet. ' + r); R.need = 0.95; }
+  R.open = Math.min(1, R.open + 0.08); R.presence = Math.min(1, R.presence + 0.1); R.still = 0; R.line++; R.nextUrge = 3;
+  if (R.line >= R.S.lines.length) finish('done');
+}
+repliesEl.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) reply(b.dataset.r); });
+
+/* ---------- Hold to Breathe ---------- */
+function breatheDown() {
+  if (!playing() || R.holding) return;
+  R.holding = true; R.breath = 0; R.nextThought = 0.6; breatheB.classList.add('on'); breatheB.textContent = 'Breathing in…';
+  if (soundOn) { A.init(); A.tone(196, 220, CONFIG.BREATH, 'sine', 0.05); }
+}
+function breatheUp() {
+  if (!R.holding) return;
+  R.holding = false; breatheB.classList.remove('on'); breatheB.textContent = 'Hold to Breathe';
+  if (!playing()) return;
+  if (R.breath >= 0.75) {
+    R.breaths++; R.calm = CONFIG.CALM; R.kind = CONFIG.KIND; R.odd = false;
+    if (G.state === 'door') practiceBreathed(); else { log('breath', 'You took a slow breath.'); say('And breathe out. The urges slow down for a while.'); }
+    if (soundOn) A.tone(220, 165, 2.5, 'sine', 0.04);
+  }
+  R.breath = 0;
+}
+breatheB.addEventListener('pointerdown', e => { e.preventDefault(); try { breatheB.setPointerCapture(e.pointerId); } catch (_) {} breatheDown(); });
+breatheB.addEventListener('pointerup', breatheUp);
+/* 0.2: as the brief planned, pressing and holding anywhere in the room breathes too */
+cv.addEventListener('pointerdown', e => { if (!playing() || paused || panelName) return; try { cv.setPointerCapture(e.pointerId); } catch (_) {} breatheDown(); });
+cv.addEventListener('pointerup', breatheUp);
+cv.addEventListener('pointercancel', breatheUp);
+breatheB.addEventListener('pointercancel', breatheUp);
+breatheB.addEventListener('lostpointercapture', breatheUp);
+breatheB.addEventListener('contextmenu', e => e.preventDefault());
+breatheB.addEventListener('keydown', e => { if ((e.key === 'Enter') && !e.repeat) { e.preventDefault(); breatheDown(); } });
+breatheB.addEventListener('keyup', e => { if (e.key === 'Enter') breatheUp(); });
+breatheB.addEventListener('click', e => e.preventDefault());
+leaveB.addEventListener('click', () => { if (G.state === 'sit') finish('leave'); else if (G.state === 'door') sitDown(); });
+tutB.addEventListener('click', () => { const f = R.door && R.door.next; if (f) { R.door.next = null; tutEl.hidden = true; f(); } });
+
+/* ---------- 0.3: the practice at the door, one step at a time ---------- */
+function teach(k, label, then) {
+  R.guide = TEACH[k]; say(TEACH[k]);
+  if (label) { tutB.textContent = label; R.door.next = then; tutEl.hidden = false; place(); } else tutEl.hidden = true;
+}
+const later = (t, f) => { R.door.later = { t, f }; };
+function goDoor() {
+  R = newRun(G.scene); G.state = 'door'; R.door = { step: 'breathe', next: null, later: null };
+  clearStage(); showPanel(null); st.hidden = false; leaveB.textContent = 'Skip'; leaveB.classList.remove('hide');
+  teach('breathe'); wakeOn(); place();
+}
+function practiceBreathed() {
+  if (R.door.step !== 'breathe') return;
+  R.door.step = 'breathed'; R.guide = null; say('And breathe out.');
+  later(0.8, () => teach('breathed', 'Next', practiceUrge));
+}
+function practiceUrge() { R.door.step = 'urge'; teach('urge'); spawnUrge(PRACTICE); }
+function practiceActed(c) {
+  if (R.door.step !== 'urge') return;
+  dropUrge(c); R.door.step = 'urged'; R.guide = null; youSay(PRACTICE.did, 3); say(PRACTICE.did);
+  later(3.2, () => teach('acted', 'Next', practiceDoor));
+}
+function practicePassed() { if (R.door.step !== 'urge') return; R.door.step = 'urged'; teach('passed', 'Next', practiceDoor); }
+function practiceDoor() {
+  const D = DOORS[R.S.id];
+  R.door.step = 'door'; R.guide = null; R.doorOpening = true;
+  later(1.4, () => { herSays('“' + D.say + '”', 1e9, 0, D.who + ', ' + D.role); say(D.who + ': ' + D.say); teach('door'); R.wait = { t: 0 }; showReplies(D.back); });
+}
+function practiceReply(kind) {
+  const D = DOORS[R.S.id];
+  repliesEl.hidden = true; R.wait = null; R.guide = null; R.door.step = 'replied';
+  const who = D.who + ', ' + D.role;
+  if (kind === 'nod') { R.nodYou = NOD; youSay('You nod.', 2.5); herSays(D.nod, 7, 0.9, who); say('You nod. ' + D.nod); }
+  else if (kind === 'reflect') { youSay('“' + D.back + '”', 3); herSays(D.after, 7, 1, who); say('You say, “' + D.back + '” ' + D.after); }
+  else { youSay('You stay quiet.', 2.5); herSays(D.quiet, 7, 1, who); say('You stay quiet. ' + D.quiet); }
+  later(3.4, () => { store.set('taught', '1'); teach('done', 'Go In and Sit Down', sitDown); });
+}
+function doorTick(dt) {
+  if (R.doorOpening) R.doorOpen = Math.min(1, R.doorOpen + dt / 1.2);
+  const L = R.door.later;
+  if (L) { L.t -= dt; if (L.t <= 0 && !R.thoughts.length && !R.holding) { R.door.later = null; L.f(); } }
+  if (R.wait) { R.wait.t += dt; if (R.wait.t >= CONFIG.REPLY_WAIT) reply('silent'); }
+}
+
+/* ---------- keep the screen awake while sitting, where the browser allows it ---------- */
+let wake = null;
+async function wakeOn() { try { if (navigator.wakeLock && !wake) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); } } catch (e) { wake = null; } }
+function wakeOff() { try { if (wake) wake.release(); } catch (e) {} wake = null; }
+
+/* ---------- start, sit, finish ---------- */
+function clearStage() { for (const c of R.urges.slice()) dropUrge(c); chipsEl.textContent = ''; repliesEl.hidden = true; tutEl.hidden = true; }
+function begin(i) {
+  G.scene = i; R = newRun(i); G.state = 'intro';
+  clearStage();
+  showPanel('intro');
+}
+function sitDown() {
+  if (G.state === 'door') { store.set('taught', '1'); clearStage(); R = newRun(G.scene); }
+  G.state = 'sit'; showPanel(null); st.hidden = false; leaveB.textContent = 'Leave'; leaveB.classList.remove('hide');
+  say('You sit down beside ' + R.S.who + '. Stay as long as you like. Hold to Breathe, or Space, for a slow breath.');
+  wakeOn(); place();
+}
+function finish(why) {
+  R.ends = why; G.state = 'end'; breatheUp();
+  clearStage(); st.hidden = true; leaveB.classList.add('hide'); wakeOff();
+  log('end', why === 'done' ? R.S.doneText : why === 'cap' ? R.S.capText : R.S.leaveText);
+  showPanel('end');
+}
+function hideStage() { st.hidden = true; leaveB.classList.add('hide'); leaveB.textContent = 'Leave'; clearStage(); wakeOff(); }
+
+/* ---------- each frame ---------- */
+function update(dt) {
+  if (!playing()) return;
+  R.t += dt;
+  R.flinch = Math.max(0, R.flinch - dt * 0.6); R.care = Math.max(0, R.care - dt); R.calm = Math.max(0, R.calm - dt); R.kind = Math.max(0, R.kind - dt);
+  // 0.3: the bubbles: a reply waits a moment before it shows, and each one goes after a while
+  for (const k of ['her', 'you']) {
+    const b = R[k]; if (!b) continue;
+    if (b.d > 0) { b.d -= dt; if (b.d <= 0 && b.body) bodyFrom(b.text); continue; }
+    b.t -= dt; if (b.t <= 0) R[k] = null;
+  }
+  if (R.holding) R.breath = Math.min(1, R.breath + dt / CONFIG.BREATH), breatheB.textContent = R.breath >= 1 ? 'Now let go' : 'Breathing in…';
+  // 0.2: nods, looks, tears and turning away run down; she comes back as the quiet returns
+  R.nodYou = Math.max(0, R.nodYou - dt); R.nodThem = Math.max(0, R.nodThem - dt); R.look = Math.max(0, R.look - dt);
+  R.tears = Math.max(0, R.tears - dt); R.away = Math.max(0, R.away - dt);
+  if (R.nodThemIn > 0) { R.nodThemIn -= dt; if (R.nodThemIn <= 0) { R.nodThemIn = 0; R.nodThem = NOD; } }
+  if (!R.wait && R.flinch < 0.5) R.presence = Math.min(1, R.presence + dt * CONFIG.FADE_BACK * (R.kind > 0 ? 1.8 : 1));
+  R.fidget -= dt; if (R.fidget <= 0) { R.fidgetT = 2.4; R.fidget = rnd(7, 12); }
+  R.fidgetT = Math.max(0, R.fidgetT - dt);
+  // quiet thoughts rise around you while you hold a breath: things you notice, not things to do
+  if (R.holding) {
+    R.nextThought -= dt;
+    if (R.nextThought <= 0 && R.thoughts.length < lay().slots) {
+      const list = G.state === 'door' ? DOOR_THOUGHTS : R.S.thoughts, text = list[R.thoughtIx++ % list.length];
+      const slot = [0, 1, 2].find(i => !R.thoughts.some(th => th.slot === i));
+      R.thoughts.push({ text, age: 0, slot }); R.you = null;
+      if (R.thoughts.length === 1) say(text);
+      R.nextThought = CONFIG.THOUGHT_EVERY;
+    }
+  }
+  for (const th of R.thoughts) th.age += dt;
+  R.thoughts = R.thoughts.filter(th => th.age < CONFIG.THOUGHT_LIFE);
+  if (G.state === 'door') { doorTick(dt); tickUrges(dt); return; }
+  if (R.wait) {
+    R.wait.t += dt;
+    if (R.wait.t >= CONFIG.REPLY_WAIT) reply('silent');
+  } else {
+    // unbroken stillness: slower after checking the time (an awkward silence), faster after a breath (a compassionate one)
+    const rate = R.odd ? 0.6 : R.kind > 0 ? 1.35 : 1;
+    R.still += dt * rate; R.curRun += dt; R.longest = Math.max(R.longest, R.curRun);
+    R.open = Math.min(1, R.open + dt * 0.006);
+    const L = R.S.lines[R.line];
+    if (L && R.still >= L.need * R.need && R.care <= 0) nextLine();
+    // urges
+    R.nextUrge -= dt * (R.calm > 0 ? 0.55 : 1);
+    if (!R.wait && R.nextUrge <= 0 && R.urges.length < CONFIG.MAX_URGES) { spawnUrge(); R.nextUrge = rnd(CONFIG.URGE_EVERY[0], CONFIG.URGE_EVERY[1]); }
+  }
+  tickUrges(dt);
+  if (G.state === 'sit' && R.t >= R.S.cap) finish('cap');
+}
+
+/* ---------- drawing: two simple figures beside each other, seen from the side ---------- */
+const PAL = {
+  light: { wall: '#efe9df', floor: '#e2d8c8', you: '#6b7a99', them: '#9a7b8f', other: '#8c937a', skin: '#d9b99b', seat: '#b49a7a', line: 'rgba(43,42,51,.25)', ring: 'rgba(75,91,124,.35)', win: '#dfe7ee',
+    panel: '#fbf8f3', ink: '#2b2a33', muted: '#615d6b', youInk: '#55657f', themInk: '#8a5f7b', otherInk: '#6d7457', inside: '#d6cbb8' },
+  dark: { wall: '#1d1f27', floor: '#262833', you: '#8896b8', them: '#b493a8', other: '#a3ab8a', skin: '#c9a88b', seat: '#5d5147', line: 'rgba(236,235,242,.18)', ring: 'rgba(170,184,220,.35)', win: '#2c3242',
+    panel: '#262833', ink: '#ecebf2', muted: '#b6b3c4', youInk: '#9fb0d4', themInk: '#d3a4c2', otherInk: '#b8c09a', inside: '#34302c' }
+};
+function hair(head, dir, s, col, away) {
+  // hair over the back and top of the head, mirrored for the way the figure faces; turned away, the hair covers the face
+  g.save(); g.translate(head[0], head[1]); g.scale(away ? -dir : dir, 1);
+  g.fillStyle = col; g.beginPath(); g.arc(0, 0, 16 * s, -Math.PI * 0.28, Math.PI * 0.62, true); g.closePath(); g.fill(); g.restore();
+}
+function figure(x, ground, dir, s, col, pose) {
+  const P = dark ? PAL.dark : PAL.light, seatY = ground - 46 * s;
+  const lean = pose.lean || 0, down = pose.down || 0, nod = pose.nod || 0, rise = pose.rise || 0;
+  const hip = [x, seatY], sh = [x + dir * (6 + lean * 16) * s, seatY - 58 * s + Math.abs(lean) * 6 * s - rise * 2 * s];
+  const head = [sh[0] + dir * (8 + down * 6 + nod * 4) * s, sh[1] - (22 - down * 10 - nod * 7) * s];
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  // legs
+  g.strokeStyle = col; g.lineWidth = 16 * s;
+  g.beginPath(); g.moveTo(hip[0], hip[1]); g.lineTo(x + dir * 40 * s, seatY); g.lineTo(x + dir * 42 * s, ground - 4 * s); g.stroke();
+  // body
+  g.lineWidth = 28 * s; g.beginPath(); g.moveTo(hip[0], hip[1] - 4 * s); g.quadraticCurveTo(x - dir * 4 * s, (hip[1] + sh[1]) / 2, sh[0], sh[1]); g.stroke();
+  // arm: on the lap, or reaching out
+  const reach = pose.reach || 0;
+  g.strokeStyle = P.skin; g.lineWidth = 9 * s;
+  g.beginPath(); g.moveTo(sh[0], sh[1] + 6 * s);
+  g.lineTo(sh[0] + dir * (10 + reach * 18) * s, sh[1] + (30 - reach * 14) * s);
+  g.lineTo(x + dir * (30 + reach * 22) * s, seatY - (6 + reach * 18) * s); g.stroke();
+  // head
+  g.fillStyle = P.skin; g.beginPath(); g.arc(head[0], head[1], 15 * s, 0, Math.PI * 2); g.fill();
+  hair(head, dir, s, col, pose.away);
+  // tears: drops that run down the cheek and fall (one still drop with reduced motion)
+  if (pose.tears && !pose.away) {
+    const eye = [head[0] + dir * 8 * s, head[1] - 1 * s], now = performance.now() / 1000;
+    g.fillStyle = dark ? 'rgba(170,200,240,.9)' : 'rgba(70,120,190,.8)';
+    for (let i = 0; i < 2; i++) {
+      const k = reduce ? 0.35 + i * 0.3 : ((now * 0.55 + i * 0.5) % 1), yy = eye[1] + 3 * s + k * 20 * s;
+      g.globalAlpha *= reduce ? 1 : Math.min(1, (1 - k) * 2.5);
+      g.beginPath(); g.ellipse(eye[0] + dir * i * 2 * s, yy, 1.8 * s, 2.8 * s, 0, 0, Math.PI * 2); g.fill();
+      g.globalAlpha = pose.alpha || 1;
+    }
+  }
+  return { sh, head };
+}
+/* 0.3: a standing figure, for the practice at the door */
+function standing(x, ground, dir, s, col, pose) {
+  const P = dark ? PAL.dark : PAL.light, nod = pose.nod || 0, rise = pose.rise || 0, hipY = ground - 92 * s;
+  const sh = [x + dir * 4 * s, ground - 152 * s - rise * 2 * s], head = [sh[0] + dir * (6 + nod * 4) * s, sh[1] - (22 - nod * 7) * s];
+  g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = col; g.lineWidth = 15 * s;
+  g.beginPath(); g.moveTo(x - 5 * s, hipY); g.lineTo(x - 7 * s, ground - 4 * s); g.moveTo(x + 7 * s, hipY); g.lineTo(x + dir * 12 * s, ground - 4 * s); g.stroke();
+  g.lineWidth = 28 * s; g.beginPath(); g.moveTo(x, hipY); g.lineTo(sh[0], sh[1]); g.stroke();
+  g.strokeStyle = P.skin; g.lineWidth = 9 * s; g.beginPath(); g.moveTo(sh[0], sh[1] + 6 * s); g.lineTo(sh[0] + dir * 6 * s, sh[1] + 34 * s); g.lineTo(x + dir * 10 * s, hipY + 4 * s); g.stroke();
+  g.fillStyle = P.skin; g.beginPath(); g.arc(head[0], head[1], 15 * s, 0, Math.PI * 2); g.fill();
+  hair(head, dir, s, col, false);
+  return { sh, head };
+}
+function seat(x, ground, dir, s, kind) {
+  const P = dark ? PAL.dark : PAL.light, seatY = ground - 46 * s + 10 * s;
+  g.fillStyle = P.seat; g.strokeStyle = P.seat; g.lineWidth = 6 * s; g.lineCap = 'round';
+  if (kind === 'stool') { g.fillRect(x - 22 * s, seatY, 52 * s, 8 * s); g.beginPath(); g.moveTo(x - 16 * s, seatY + 8 * s); g.lineTo(x - 18 * s, ground); g.moveTo(x + 24 * s, seatY + 8 * s); g.lineTo(x + 26 * s, ground); g.stroke(); }
+  else { g.fillRect(x - 24 * s - (dir > 0 ? 0 : 8 * s), seatY, 56 * s, 8 * s); g.beginPath(); g.moveTo(x - dir * 22 * s, seatY); g.lineTo(x - dir * 24 * s, seatY - 56 * s); g.moveTo(x - dir * 20 * s, seatY + 8 * s); g.lineTo(x - dir * 20 * s, ground); g.moveTo(x + dir * 26 * s, seatY + 8 * s); g.lineTo(x + dir * 26 * s, ground); g.stroke(); }
+}
+
+/* ---------- 0.3: bubbles. Words inside “quotes” are said aloud and stand upright; the rest is what someone does, in italics ---------- */
+function wrapWords(text, maxW, size, mode) {
+  const toks = [];
+  for (const part of text.split(/(“[^”]*”)/)) {
+    if (!part) continue;
+    const it = mode === 'thought' || (mode === 'rich' && !part.startsWith('“'));
+    for (const w of part.split(/\s+/)) if (w) toks.push({ w, it });
+  }
+  const font = it => (it ? 'italic 400 ' : '400 ') + size + 'px ' + FONT;
+  const lines = []; let cur = [], x = 0, widest = 0;
+  for (const t of toks) {
+    g.font = font(t.it); const tw = g.measureText(t.w).width, sp = cur.length ? g.measureText(' ').width : 0;
+    if (cur.length && x + sp + tw > maxW) { lines.push(cur); widest = Math.max(widest, x); cur = []; x = 0; }
+    t.x = x + (cur.length ? sp : 0); x = t.x + tw; cur.push(t);
+  }
+  if (cur.length) { lines.push(cur); widest = Math.max(widest, x); }
+  return { lines, widest, font };
+}
+const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+function bubble(o) {
+  const P = dark ? PAL.dark : PAL.light, size = o.size, lh = Math.round(size * 1.3), pad = 11;
+  const maxW = Math.max(80, Math.min(o.region[1] - o.region[0], o.max) - pad * 2);
+  const { lines, widest, font } = wrapWords(o.text, maxW, size, o.mode);
+  let nameW = 0; if (o.who) { g.font = '700 13px ' + FONT; nameW = g.measureText(o.who).width; }
+  const bw = Math.min(maxW, Math.max(widest, nameW)) + pad * 2, bh = lines.length * lh + pad * 2 + (o.who ? 18 : 0) - 3;
+  const x = Math.max(o.region[0], Math.min(o.region[1] - bw, o.ax - bw / 2));
+  let bottom = o.bottom != null ? o.bottom : o.ay - 13, top = bottom - bh;
+  if (top < o.minTop) { top = o.minTop; bottom = top + bh; }
+  g.save(); g.globalAlpha = o.alpha == null ? 1 : o.alpha;
+  g.fillStyle = P.panel; g.strokeStyle = o.col; g.lineWidth = 2.5;
+  if (o.kind === 'speech') {
+    // a tail from the bubble to the speaker's head
+    const tx = Math.max(x + 16, Math.min(x + bw - 16, o.ax));
+    rr(x, top, bw, bh, 14); g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(tx - 8, bottom - 1.5); g.lineTo(o.ax, Math.max(bottom + 6, o.ay)); g.lineTo(tx + 8, bottom - 1.5); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(tx - 8, bottom); g.lineTo(o.ax, Math.max(bottom + 6, o.ay)); g.lineTo(tx + 8, bottom); g.stroke();
+  } else {
+    // a thought: a soft cloud with small circles that lead down to the thinker's head
+    if (o.trail) {
+      const tx = Math.max(x + 14, Math.min(x + bw - 14, o.ax)), steps = [[0.3, 5], [0.62, 3.5]];
+      for (const [k, r] of steps) { g.beginPath(); g.arc(tx + (o.ax - tx) * k, bottom + (o.ay - bottom) * k, r, 0, Math.PI * 2); g.fill(); g.stroke(); }
+    }
+    g.setLineDash([2, 4]); rr(x, top, bw, bh, 20); g.fill(); g.stroke(); g.setLineDash([]);
+  }
+  let y = top + pad;
+  if (o.who) { g.font = '700 13px ' + FONT; g.fillStyle = o.col; g.textBaseline = 'top'; g.fillText(o.who, x + pad, y + 1); y += 18; }
+  g.textBaseline = 'top';
+  for (const line of lines) {
+    for (const t of line) { g.font = font(t.it); g.fillStyle = t.it && o.mode !== 'thought' ? P.muted : P.ink; g.fillText(t.w, x + pad + t.x, y + (lh - size) / 2); }
+    y += lh;
+  }
+  g.textBaseline = 'alphabetic'; g.restore();
+  return { x, top, w: bw, h: bh };
+}
+/* dots that lead from an urge or the replies back to your head, the way a thought bubble does */
+function trail(x0, y0, x1, y1, alpha, col) {
+  const d = Math.hypot(x1 - x0, y1 - y0), n = Math.max(3, Math.min(10, Math.round(d / 26)));
+  g.save(); g.fillStyle = col; g.globalAlpha = alpha;
+  for (let i = 1; i < n; i++) { const k = i / n; g.beginPath(); g.arc(x0 + (x1 - x0) * k, y0 + (y1 - y0) * k, 4.2 - 2.6 * k, 0, Math.PI * 2); g.fill(); }
+  g.restore();
+}
+
+function draw() {
+  const P = dark ? PAL.dark : PAL.light;
+  g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  g.fillStyle = P.wall; g.fillRect(0, 0, W, H);
+  const S = (G.state === 'menu' ? SCENES[0] : R.S), s = figScale();
+  const ground = groundY(), ox = V.x, oy = V.y, door = G.state === 'door';
+  g.fillStyle = P.floor; g.fillRect(0, ground, W, H - ground);
+  g.strokeStyle = P.line; g.lineWidth = 1; g.beginPath(); g.moveTo(0, ground + 0.5); g.lineTo(W, ground + 0.5); g.stroke();
+  const cx = figCX(), sitting = G.state === 'sit', now = performance.now() / 1000;
+  const nodK = left => left > 0 ? Math.abs(Math.sin((1 - left / NOD) * Math.PI * 2)) : 0;
+  const idle = reduce ? 0 : Math.sin(now * Math.PI * 2 / 4.5) * 0.5 + 0.5;
+  let youH, herH = null;
+  if (door) {
+    // 0.3: the hallway outside the room: a closed door that opens when someone comes to it
+    const k = R.doorOpen, dx = cx + 62 * s, dw = 84 * s, dh = 196 * s, top = ground - dh;
+    g.fillStyle = P.inside; g.fillRect(dx, top, dw, dh);
+    let other = null;
+    if (k > 0.05) { g.globalAlpha = Math.min(1, k * 1.5); other = standing(dx + dw * 0.48, ground, -1, s * 0.96, P.other, { rise: idle }); g.globalAlpha = 1; }
+    g.fillStyle = P.seat; g.fillRect(dx + dw * 0.82 * k, top, dw * (1 - 0.82 * k), dh);
+    g.fillStyle = P.line; g.beginPath(); g.arc(dx + dw * 0.82 * k + 12 * s * (1 - k) + 6 * s, ground - 96 * s, 4 * s, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = P.line; g.lineWidth = 5 * s; g.strokeRect(dx - 2 * s, top - 2 * s, dw + 4 * s, dh + 4 * s);
+    youH = standing(cx - 50 * s, ground, 1, s, P.you, { nod: nodK(R.nodYou), rise: R.holding ? R.breath * 1.5 : Math.max(0, idle - 0.2) });
+    if (other && k > 0.9) herH = { head: other.head, col: P.otherInk };
+  } else {
+    // the room: a window with a candle for the shiva house, a clock and a table with the cup for the staff room
+    if (S.id === 'shiva') {
+      g.fillStyle = P.win; g.fillRect(cx - 150 * s, ground - 210 * s, 70 * s, 90 * s);
+      g.strokeStyle = P.line; g.lineWidth = 3 * s; g.strokeRect(cx - 150 * s, ground - 210 * s, 70 * s, 90 * s);
+      g.fillStyle = P.seat; g.fillRect(cx + 110 * s, ground - 60 * s, 40 * s, 60 * s);
+      g.fillStyle = dark ? '#e8e2d0' : '#f6f1e4'; g.fillRect(cx + 124 * s, ground - 84 * s, 12 * s, 24 * s);
+      const fl = reduce ? 0 : Math.sin(performance.now() / 300) * 1.5;
+      g.fillStyle = '#f0b45a'; g.beginPath(); g.ellipse(cx + 130 * s, ground - 92 * s + fl * 0.3, 4 * s, 7 * s + fl * 0.4, 0, 0, Math.PI * 2); g.fill();
+    } else {
+      g.strokeStyle = P.line; g.lineWidth = 3 * s; g.beginPath(); g.arc(cx, ground - 200 * s, 18 * s, 0, Math.PI * 2); g.stroke();
+      const tm = (G.state === 'sit' ? R.t : 0) / 60 * Math.PI * 2;
+      g.beginPath(); g.moveTo(cx, ground - 200 * s); g.lineTo(cx + Math.sin(tm) * 13 * s, ground - 200 * s - Math.cos(tm) * 13 * s); g.stroke();
+      g.fillStyle = P.seat; g.fillRect(cx - 16 * s, ground - 58 * s, 32 * s, 6 * s); g.fillRect(cx - 3 * s, ground - 52 * s, 6 * s, 52 * s);
+      g.fillStyle = dark ? '#e8e2d0' : '#ffffff'; g.fillRect(cx + 2 * s, ground - 70 * s, 10 * s, 12 * s);
+    }
+    const youX = cx - 70 * s, themX = cx + 70 * s;
+    seat(youX, ground, 1, s, 'chair'); seat(themX, ground, -1, s, S.seat);
+    const o = sitting ? R.open : 0.3;
+    // 0.2: small movements. Both figures breathe; a nod is two dips of the head; she fidgets now and then
+    const fid = sitting && R.fidgetT > 0 && R.care <= 0 ? Math.sin((1 - R.fidgetT / 2.4) * Math.PI) : 0;
+    const look = sitting && R.look > 0 ? Math.min(1, R.look) : 0;
+    const themPose = {
+      lean: sitting ? (R.care > 0 ? 0.6 : -R.flinch * 0.5 + (o - 0.5) * 0.3 + look * 0.15) : 0,
+      down: sitting ? Math.max(0, (R.care > 0 ? 0.1 : 1 - o) - look * 0.8) : 0.7,
+      reach: sitting && R.care > 0 ? 0.8 : fid * (S.id === 'staff' ? 0.45 : 0.18),
+      nod: sitting ? nodK(R.nodThem) : 0, rise: sitting && R.tears > 0 && !reduce ? Math.abs(Math.sin(now * 5)) * 0.8 : idle,
+      away: sitting && R.away > 0, tears: sitting && R.tears > 0
+    };
+    const youPose = { lean: sitting && R.holding ? -0.2 : 0, down: 0.35, reach: sitting && R.flinch > 0.5 ? 0.9 : 0,
+      nod: sitting ? nodK(R.nodYou) : 0, rise: sitting && R.holding ? R.breath * 1.5 : sitting ? Math.max(0, idle - 0.2) : 0 };
+    youH = figure(youX, ground, 1, s, P.you, youPose);
+    // she fades when you act on an urge, and comes back as the quiet returns
+    const alpha = sitting ? 0.3 + 0.7 * R.presence : 1;
+    g.globalAlpha = alpha; themPose.alpha = alpha;
+    const them = figure(themX, ground, -1, s, P.them, themPose);
+    g.globalAlpha = 1;
+    herH = { head: them.head, col: P.themInk };
+  }
+  if (!playing()) return;
+  const L = lay(), small = L.wide || V.w < 360, sz = small ? 15 : 17, tz = small ? 14 : 15;
+  const yh = [youH.head[0], youH.head[1] - 17 * s], minTop = oy + 8, mine = [ox + L.you[0], ox + L.you[1]], theirs = [ox + L.her[0], ox + L.her[1]];
+  // dots from each urge, and from the replies, back to you
+  for (const c of R.urges) trail(ox + c.px, oy + c.py + (c.h / 2) * c.k + 4, yh[0], yh[1] - 6, 0.5 * c.o, P.youInk);
+  if (!repliesEl.hidden && R.repBox) trail(ox + R.repBox.x + R.repBox.w / 2, oy + R.repBox.y + R.repBox.h + 4, yh[0], yh[1] - 6, 0.5, P.youInk);
+  // the quiet thoughts, in small clouds above your head; higher ones first, so the lower clouds sit over their dots
+  if (R.thoughts.length) {
+    for (const th of R.thoughts.slice().sort((a, b) => b.slot - a.slot)) {
+      const a = Math.min(1, th.age / 0.6, (CONFIG.THOUGHT_LIFE - th.age) / 1), rise = reduce ? 0 : (th.age / CONFIG.THOUGHT_LIFE) * 8;
+      bubble({ text: th.text, mode: 'thought', kind: 'cloud', size: tz, region: mine, max: 260, ax: yh[0], ay: yh[1],
+        bottom: yh[1] - 22 - th.slot * SLOT - rise, minTop, col: P.youInk, alpha: a * 0.95, trail: true });
+    }
+  } else if (R.you) {
+    bubble({ text: R.you.text, mode: 'rich', kind: 'speech', size: sz, region: mine, max: 280, ax: yh[0], ay: yh[1], minTop, col: P.youInk });
+  } else if (R.guide && !R.holding) {
+    bubble({ text: R.guide, mode: 'plain', kind: 'cloud', size: sz, region: mine, max: 300, ax: yh[0], ay: yh[1], bottom: yh[1] - 22, minTop, col: P.youInk, trail: true });
+  }
+  // her words, in a bubble that points to her, with her name
+  if (R.her && R.her.d <= 0 && herH) {
+    const hh = [herH.head[0], herH.head[1] - 17 * s];
+    bubble({ text: R.her.text, who: R.her.who, mode: 'rich', kind: 'speech', size: sz, region: theirs, max: 300, ax: hh[0], ay: hh[1], minTop, col: herH.col });
+  }
+  // the breath: a soft ring that grows while held and fades after
+  if (R.holding || R.calm > CONFIG.CALM - 3) {
+    const k = R.holding ? R.breath : (R.calm - (CONFIG.CALM - 3)) / 3;
+    g.strokeStyle = P.ring; g.lineWidth = 4 * s; g.beginPath(); g.arc(youH.sh[0], youH.sh[1] + 10 * s, (24 + 40 * k) * s, 0, Math.PI * 2); g.stroke();
+  }
+}
+
+/* ---------- placing the HTML parts in the play area ---------- */
+function place() {
+  st.style.left = V.x + 'px'; st.style.top = V.y + 'px'; st.style.width = V.w + 'px'; st.style.height = V.h + 'px';
+  const L = lay(), u = L.urge, rw = u.x1 - u.x0;
+  // Hold to Breathe sits on the floor right under you
+  const bw = L.wide ? 160 : 176, bx = Math.max(8, Math.min(V.w - 8 - bw, L.youHeadX - bw / 2));
+  breatheB.style.width = bw + 'px'; breatheB.style.left = bx + 'px'; breatheB.style.top = (L.ground + (L.wide ? 12 : 30)) + 'px';
+  // the replies and the practice's button go in the space for urges, as close to you as it allows
+  const w = Math.min(300, rw), x = L.wide ? u.x0 + (rw - w) / 2 : Math.max(u.x0, Math.min(u.x1 - w, L.youHeadX - w / 2));
+  const rh = 18 + 3 * 48 + 3 * 8, ry = Math.max(u.y0, u.y1 - rh);
+  repliesEl.style.left = x + 'px'; repliesEl.style.top = ry + 'px'; repliesEl.style.width = w + 'px';
+  R.repBox = { x, y: ry, w, h: rh };
+  tutEl.style.left = x + 'px'; tutEl.style.top = Math.max(u.y0, u.y1 - 60) + 'px'; tutEl.style.width = w + 'px';
+  placeUrges();
+}
+GAME.layout = v => { V = { ...v }; if (V.w > 720) { V.x += (V.w - 720) / 2; V.w = 720; } place(); };
+
+/* ---------- the menus and screens ---------- */
+const pct = t => Math.round(t);
+const mmss = t => { t = Math.round(t); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+GAME.how = () => '<ul><li><b>Sit:</b> pick a scene, read who you’re with, and sit down. There’s nothing you have to do.</li>'
+  + '<li><b>Practice at the door:</b> before you go in, you can stop at the door and try each part once: a slow breath, an urge, and a reply to someone who opens the door. Skip, at the top, goes straight in.</li>'
+  + '<li><b>Whose is what:</b> everything that’s yours is in your colour and comes from you. Your quiet thoughts are small clouds above your head, your urges and replies are buttons with dots that lead back to you, and your words are in a bubble that points to you. The other person’s words are in a bubble that points to them, with their name.</li>'
+  + '<li><b>Urges:</b> things you might say or do rise up as buttons and fade. Tap one to act on it, or let it pass. Acting is never wrong; watch what the other person does next.</li>'
+  + '<li><b>Hold to Breathe:</b> press and hold the button under you, or anywhere in the room, for one slow breath in, then let go. While you breathe, quiet thoughts may rise: things you notice, not things to do. For a while after, the urges come slower and smaller.</li>'
+  + '<li><b>When they speak:</b> after enough quiet, the other person may say something. You get one reply: a nod, a few of their words said back, or silence. If you wait, silence is your reply.</li>'
+  + '<li><b>The end:</b> the visit ends when they get up, when someone comes in, or when you choose Leave. There’s no score. You see a timeline of the visit, which you can save as a text file.</li></ul>'
+  + '<p>With a keyboard: hold Space to breathe, Tab to an urge and press Enter to act on it, 1, 2 or 3 to reply, and P to pause.</p>';
+GAME.menuNotes = () => '<p class="muted"><b>Draft for Sandra Katz to try. Please don’t pass it on yet.</b></p>';
+GAME.sections = [
+  { id: 'ideas', title: 'The Ideas Behind It', html: '<ul><li><b>Three kinds of silence.</b> Anthony Back and colleagues (2009) describe awkward silence, when the listener is uneasy; invitational silence, which leaves room for the other person to speak; and compassionate silence, which comes from the listener being present and calm. The game never names them, but they shape what happens: checking the time makes the next silence awkward, and a slow breath makes it a compassionate one.</li>'
+    + '<li><b>Connectional silence.</b> Researchers who listened to recorded conversations in serious illness found that pauses that let feeling land were linked to the other person saying more (Bartels and colleagues, 2016; a follow-up study in 2022).</li>'
+    + '<li><b>Learning at the door.</b> The practice turns a quiet moment before going in into the place to learn the controls, so learning is part of the visit, not a manual to read first.</li>'
+    + '<li><b>Whose words are whose.</b> Each person’s words are in a bubble that points to them, and everything that is yours shares your colour, so you never have to work out who is speaking or thinking.</li>'
+    + '<li><b>What her body says.</b> How the other person is doing shows only in her body and words, never as a number. When you act on an urge she may look away or fade a little, and she comes back as the quiet returns.</li>'
+    + '<li><b>Waiting at a shiva.</b> In Jewish custom, visitors to a house of mourning traditionally wait for the mourner to speak first.</li>'
+    + '<li><b>Chaplain competencies.</b> The game practices being present: listening, holding silence and caring for staff, part of the Common Qualifications and Competencies for Professional Chaplains (2017): PIC2, PIC3, PPS1, PPS2 and PPS5.</li></ul>' },
+  { id: 'sources', title: 'Sources', html: '<ul><li>Back A, Bauer-Wu S, Rushton C, Halifax J. Compassionate silence in the patient–clinician encounter. <i>Journal of Palliative Medicine</i> 12(12), 2009. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2939848" target="_blank" rel="noopener">Read it</a></li>'
+    + '<li>Bartels J and colleagues. Eloquent silences: a musical and lexical analysis of conversation between oncologists and their patients. <i>Patient Education and Counseling</i> 99(10), 2016. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6100772" target="_blank" rel="noopener">Read it</a></li>'
+    + '<li>Epidemiology of connectional silence in specialist serious illness conversations. <i>Patient Education and Counseling</i> 105(7), 2022. <a href="https://pubmed.ncbi.nlm.nih.gov/34799186/" target="_blank" rel="noopener">Read it</a></li>'
+    + '<li>Common Qualifications and Competencies for Professional Chaplains, 2017. <a href="https://www.apchaplains.org/wp-content/uploads/2022/05/2017-Common-Qualifications-and-Competencies-for-Professional-Chaplains.pdf" target="_blank" rel="noopener">Read it</a></li>'
+    + '<li>Comforting the Bereaved, Chabad.org. <a href="https://www.chabad.org/library/article_cdo/aid/281611/jewish/Comforting-the-Bereaved.htm" target="_blank" rel="noopener">Read it</a></li></ul>'
+    + '<p class="muted">These links open other websites in a new tab. The game itself sends nothing anywhere.</p>' }
+];
+GAME.panel = name => {
+  if (name === 'pick') return '<h2 id="pt">Choose Where to Sit</h2><p class="lead">Both scenes are about grief and death.</p><div class="scenes">'
+    + SCENES.map((S, i) => '<button class="b" data-a="scene" data-i="' + i + '">' + esc(S.title) + '<small>' + esc(S.blurb) + '</small></button>').join('')
+    + '</div><div class="row"><button class="b" data-a="menu">Back to Menu</button></div>';
+  if (name === 'intro') { const S = R.S;
+    return '<h2 id="pt">' + esc(S.title) + '</h2><p class="lead">' + esc(S.setup) + '</p><p class="muted">' + esc(S.custom) + '</p>'
+      + '<p>Stay as long as you like. Leave is in the top corner whenever you want it.</p>'
+      + '<p><b>Would you like to learn the buttons first?</b> You can stop at the door for a minute and try each one before you go in.</p>'
+      + (store.get('taught') ? '<div class="row"><button class="b go" data-a="sit">Sit Down</button><button class="b" data-a="door">Practice at the Door</button></div>'
+        : '<div class="row"><button class="b go" data-a="door">Yes, Practice at the Door</button><button class="b" data-a="sit">No, Go In</button></div>')
+      + '<div class="row"><button class="b" data-a="play">Another Scene</button></div>'; }
+  if (name === 'end') return endHtml();
+  return '';
+};
+GAME.hubOn = name => name !== 'intro';
+function endHtml() {
+  const S = R.S, total = Math.max(R.t, 1), lines = R.log.filter(e => e.k === 'line');
+  const why = R.ends === 'done' ? S.doneText : R.ends === 'cap' ? S.capText : S.leaveText;
+  const marks = R.log.filter(e => e.k === 'urge' || e.k === 'line' || e.k === 'breath')
+    .map(e => '<i class="' + (e.k === 'urge' ? 'u' : e.k === 'line' ? 'l' : 'b') + '" style="left:' + Math.min(99, Math.max(1, e.t / total * 100)).toFixed(1) + '%"></i>').join('');
+  const acted = R.log.filter(e => e.k === 'urge');
+  return '<h2 id="pt">The Visit Ends</h2><p class="lead">' + esc(why) + '</p>'
+    + '<p>You sat for <b>' + mmss(R.t) + '</b>. The longest quiet stretch was <b>' + mmss(R.longest) + '</b>. ' + esc(S.who) + ' spoke <b>' + lines.length + '</b> time' + (lines.length === 1 ? '' : 's') + '.</p>'
+    + '<div class="tl" role="img" aria-label="Timeline of the visit: ' + acted.length + ' urges acted on, ' + lines.length + ' times ' + esc(S.who) + ' spoke, ' + R.breaths + ' slow breaths.">' + marks + '</div>'
+    + '<p class="key"><span style="--c:var(--ink)">' + esc(S.who) + ' spoke</span><span style="--c:' + (dark ? '#fdba74' : '#c2410c') + '">You acted on an urge</span><span style="--c:var(--accent)">A slow breath</span></p>'
+    + '<p>Urges you acted on: <b>' + R.acted + '</b>. Urges you let pass: <b>' + R.passed + '</b>. Slow breaths: <b>' + R.breaths + '</b>.</p>'
+    + (acted.length ? '<h3>What Followed Each Urge</h3><ul class="facts">' + acted.map(e => '<li>' + esc(e.text) + '</li>').join('') + '</ul>' : '')
+    + (lines.length ? '<h3>What ' + esc(S.who) + ' Said</h3><ul class="said">' + lines.map(e => '<li>“' + esc(e.text) + '”</li>').join('') + '</ul>' : '')
+    + '<p class="muted">There’s no score. Acting on an urge isn’t wrong; it changes what happens next. Try another visit and notice what the quiet does.</p>'
+    + '<p id="saveMsg" class="muted" role="status"></p>'
+    + '<div class="row"><button class="b go" data-a="again">Sit Again</button><button class="b" data-a="save">Save as Text</button></div>'
+    + '<div class="row"><button class="b" data-a="play">Another Scene</button><button class="b" data-a="menu">Menu</button></div>';
+}
+function endText() {
+  const S = R.S, lines = [SPEC.name + ' ' + VERSION + ': ' + S.title, '', S.setup, '', 'You sat for ' + mmss(R.t) + '. Longest quiet stretch: ' + mmss(R.longest) + '.',
+    'Urges acted on: ' + R.acted + '. Urges let pass: ' + R.passed + '. Slow breaths: ' + R.breaths + '.', '', 'The visit, in order:'];
+  for (const e of R.log) lines.push(mmss(e.t) + '  ' + (e.k === 'line' ? S.who + ': “' + e.text + '”' : e.text));
+  lines.push('', 'There’s no score. Nothing from this visit was kept or sent anywhere; this file is the only copy.');
+  return lines.join('\n') + '\n';
+}
+async function saveFile(name, blob, msg) {
+  let dl = null;
+  try { if (window.claude && typeof window.claude.use === 'function') dl = await window.claude.use('downloads'); } catch (e) {}
+  if (dl) {
+    try { await dl.save({ filename: name, data: blob }); msg.textContent = 'Saved ' + name + '.'; return true; }
+    catch (e) { msg.textContent = e && e.code === 'declined' ? 'Save cancelled.' : 'Saving isn’t available here. Open the page in your browser instead.'; return false; }
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); msg.textContent = 'Downloaded ' + name + '.'; return true;
+}
+GAME.action = (a, b) => {
+  if (a === 'scene') begin(+b.dataset.i);
+  else if (a === 'sit') sitDown();
+  else if (a === 'door') goDoor();
+  else if (a === 'again') begin(G.scene);
+  else if (a === 'save') saveFile('sitting-still-' + R.S.id + '.txt', new Blob([endText()], { type: 'text/plain' }), $('saveMsg'));
+};
+
+/* ---------- the core's hooks ---------- */
+GAME.start = () => { hideStage(); G.state = 'pick'; showPanel('pick'); };
+GAME.toMenu = () => { hideStage(); G.state = 'menu'; };
+GAME.inPlay = () => playing();
+GAME.canLeave = () => !playing();
+GAME.onPause = () => { breatheUp(); wakeOff(); };
+GAME.onResume = () => { if (playing()) wakeOn(); };
+GAME.clearInput = () => breatheUp();
+GAME.key = (k, down, e) => {
+  if (!playing()) return false;
+  if (k === ' ') { if (down && !e.repeat) breatheDown(); else if (!down) breatheUp(); return true; }
+  if (down && R.wait && (k === '1' || k === '2' || k === '3')) { reply(['nod', 'reflect', 'silent'][+k - 1]); return true; }
+  return false;
+};
+GAME.update = update;
+GAME.draw = draw;
+document.addEventListener('visibilitychange', () => { if (!document.hidden && playing()) wakeOn(); });
+
+// for tests: the scenes and the state of a visit
+window.__still = { SCENES, DOORS, CONFIG, get R() { return R; }, get G() { return G; }, finish, step: dt => update(dt), draw: () => draw(), lay: () => lay() };
+/* ==== APP CODE END ==== */
+
+boot();
+})();
+</script>
+</body>
+</html>

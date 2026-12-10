@@ -1,0 +1,30 @@
+{
+ "code": "SIX",
+ "name": "Six at the Scene",
+ "tagline": "A matrix game for five or six players and a facilitator: an earthquake, four turns, and one of you is the chaplain. Draft for S. Katz to try.",
+ "version": "0.1",
+ "date": "9 Dec 2026",
+ "accent": "#2F5F8F",
+ "features": {"board": false, "picture": false, "edit": false, "progress": false, "project": false, "export": false},
+ "learn": [
+  {"topic": "Disaster spiritual care", "links": [
+   {"title": "Points of Consensus: Disaster Spiritual Care", "url": "https://www.nvoad.org/wp-content/uploads/poc_disasterspiritualcare.pdf", "source": "National VOAD, 2009"},
+   {"title": "Quick Reference to the Disaster Spiritual Care Guidelines", "url": "https://www.nvoad.org/wp-content/uploads/dscg_quick_reference.pdf", "source": "National VOAD, 2014"}]},
+  {"topic": "Matrix games", "links": [
+   {"title": "How to Play Matrix Games", "url": "https://sites.google.com/view/free-engle-matrix-games/how-to-play-matrix-games", "source": "Chris Engle"},
+   {"title": "Adjudication in Wargaming for Discovery", "url": "https://csiac.dtic.mil/articles/adjudication-in-wargaming-for-discovery/3", "source": "Turnitsa, CSIAC Journal, 2016"},
+   {"title": "MaGCK: The Matrix Game Construction Kit", "url": "https://www.thegamecrafter.com/games/magck-matrix-game-construction-kit", "source": "Brynen, Mouat and Fisher, 2017"},
+   {"title": "Composing Effective Environments for Concept Exploration in a Multi-Agency Context", "url": "https://www.professionalwargaming.co.uk/MatrixGameC2Journal.pdf", "source": "Mitchard and Ng, International C2 Journal, 2010"}]}
+ ],
+ "changes": [
+  "0.1 (9 Dec 2026): first draft for S. Katz to try. One earthquake scenario, six roles, four turns, twelve event cards, odds in words and two dice, a fact board with spiritual stress and fatigue markers, Marisol's journey through the four turns, the debrief, Save as Text and a facilitator guide."
+ ],
+ "credits": [
+  "Idea by S. Katz. Built by Dave Schwartz with Claude.",
+  "Claude drafted every role, event card and line of text for S. Katz to correct. No disaster spiritual care trainer has checked it yet.",
+  "Marisol's journey, the debrief that follows one survivor through the four turns, folds in the Disaster Chaplaincy Game idea, which used journey mapping.",
+  "Matrix games were invented by Chris Engle. Odds in words and a roll of two dice follow common practice in professional matrix games.",
+  "The three spiritual stress reactions come from the Gamifying Disaster Chaplaincy workshop by Dave Schwartz and S. Katz. Check-in, local first, partnership with mental health care, care for carers and no proselytizing come from National VOAD's Points of Consensus (2009) and Guidelines (2014).",
+  "The town, the people and the events are made up. The drawings are original, made for this game."
+ ]
+}

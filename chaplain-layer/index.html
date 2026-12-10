@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5B4B8A">
+<meta name="generator" content="Manifest 1.10.2">
+<title>CHAP: The Chaplain Layer</title>
+<script>document.documentElement.classList.remove('nojs')/* scripts run, so the app shows instead of the preview note */</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%235B4B8A%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2239%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%3ECHAP%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script type="application/json" id="app-spec">
+{
+ "code": "CHAP",
+ "name": "The Chaplain Layer",
+ "tagline": "A chaplain's layer for a matrix game: hidden moral weight, scarce presence, and what happens when the names go home.",
+ "version": "0.1",
+ "date": "2026-12-09",
+ "unit": {
+  "one": "cell",
+  "many": "cells"
+ },
+ "shape": "circle",
+ "pitch": 0,
+ "accent": "#5B4B8A",
+ "accentDark": "",
+ "features": {
+  "board": false,
+  "picture": false,
+  "edit": false,
+  "progress": false,
+  "project": false,
+  "export": false
+ },
+ "grid": {
+  "minW": 4,
+  "maxW": 160,
+  "defW": 48,
+  "defH": 48,
+  "maxCells": 40000
+ },
+ "boards": [],
+ "palette": [
+  {
+   "name": "White",
+   "hex": "#FFFFFF"
+  },
+  {
+   "name": "Light grey",
+   "hex": "#C8CCD2"
+  },
+  {
+   "name": "Dark grey",
+   "hex": "#5E636B"
+  },
+  {
+   "name": "Black",
+   "hex": "#15171B"
+  },
+  {
+   "name": "Red",
+   "hex": "#D7262E"
+  },
+  {
+   "name": "Orange",
+   "hex": "#F07D1A"
+  },
+  {
+   "name": "Yellow",
+   "hex": "#F6CF2A"
+  },
+  {
+   "name": "Lime",
+   "hex": "#9BCB3C"
+  },
+  {
+   "name": "Green",
+   "hex": "#2E9A4B"
+  },
+  {
+   "name": "Teal",
+   "hex": "#138C8C"
+  },
+  {
+   "name": "Light blue",
+   "hex": "#6CB8E6"
+  },
+  {
+   "name": "Blue",
+   "hex": "#2457B8"
+  },
+  {
+   "name": "Purple",
+   "hex": "#6E3FA3"
+  },
+  {
+   "name": "Pink",
+   "hex": "#EE8CB4"
+  },
+  {
+   "name": "Tan",
+   "hex": "#D9B98C"
+  },
+  {
+   "name": "Brown",
+   "hex": "#7A4A2A"
+  }
+ ],
+ "sets": [],
+ "learn": [
+  {
+   "topic": "Moral injury",
+   "links": [
+    {
+     "title": "Litz et al. (2009), Moral injury and moral repair in war veterans",
+     "url": "https://sites.bu.edu/litzlab/files/2023/04/Moral-injury-and-moral-repair-in-war-veterans-Litz-2009.pdf",
+     "source": "Clinical Psychology Review"
+    }
+   ]
+  },
+  {
+   "topic": "Will to fight",
+   "links": [
+    {
+     "title": "Connable et al. (2018), Will to Fight",
+     "url": "https://www.rand.org/pubs/research_reports/RR2341.html",
+     "source": "RAND"
+    }
+   ]
+  },
+  {
+   "topic": "What chaplains do",
+   "links": [
+    {
+     "title": "Army chaplains and FM 1-05, Religious Support",
+     "url": "https://fas.org/publication/army_chaplains",
+     "source": "Federation of American Scientists"
+    },
+    {
+     "title": "Schmitz (2024), Contested religious support",
+     "url": "https://www.army.mil/article/272925/contested_religious_support_in_lsco",
+     "source": "Army Sustainment"
+    },
+    {
+     "title": "Casualty notification emphasizes dignity, respect",
+     "url": "https://www.army.mil/article/121623/casualty_notification_process_emphasizes_dignity_respect",
+     "source": "U.S. Army"
+    }
+   ]
+  },
+  {
+   "topic": "Matrix games",
+   "links": [
+    {
+     "title": "Wargaming Handbook (2017)",
+     "url": "https://www.gov.uk/government/publications/defence-wargaming-handbook",
+     "source": "UK Ministry of Defence"
+    }
+   ]
+  },
+  {
+   "topic": "The whole person",
+   "links": [
+    {
+     "title": "Engel (1977), The need for a new medical model",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/847460/",
+     "source": "Science"
+    }
+   ]
+  }
+ ],
+ "changes": [
+  "First draft for S. Katz to try: matrix games only, with a chaplain player view and a white cell view, up to four units, three presence tokens, six actions, hidden moral weight with delayed effects, a four-turn demo and a debrief you can save."
+ ],
+ "credits": [
+  "Idea by Dave Schwartz and S. Katz. Built by Dave Schwartz with Claude.",
+  "Thanks to Ed McGrady for his advice.",
+  "This draft's words, events and effects were drafted with Claude for Sandra Katz to correct.",
+  "Matrix games as described in the UK Ministry of Defence Wargaming Handbook (2017). The demo's company, places and events are fictional."
+ ],
+ "homeUrl": "",
+ "oldCodes": [],
+ "key": "chap:",
+ "oldKeys": [],
+ "ext": ".chap.json",
+ "core": "1.7",
+ "generator": "1.10.2"
+}
+</script>
+<style>
+/* ==== CORE CSS: made by Manifest 1.10.2 (core 1.7). Upgrade it with the generator rather than editing it here. ==== */
+/* Core stylesheet of apps made with Manifest (formerly HTML App Generator). It grew from the stylesheet FIG and BIG share.
+   The app's accent colours come after it, then the app's own styles (APP CSS). */
+
+:root{
+  --bg:#EEF1F5;--panel:#FFFFFF;--ink:#1D2230;--muted:#5B6375;--line:#D5DAE3;--accent:#0E7C7B;--accent-ink:#FFFFFF;--chip:#E3E8EF;--edge:#6F7888;
+  --board:#DCE1E8;--peg:#B4BBC6;--vp:#F5F7FA;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#14171E;--panel:#1C2029;--ink:#E7EAF0;--muted:#9AA3B5;--line:#2E3442;--accent:#3FB8B6;--accent-ink:#0B1F1F;--chip:#262B36;--edge:#8B95A7;--board:#2B303B;--peg:#4C5361;--vp:#12151B;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#14171E;--panel:#1C2029;--ink:#E7EAF0;--muted:#9AA3B5;--line:#2E3442;--accent:#3FB8B6;--accent-ink:#0B1F1F;--chip:#262B36;--edge:#8B95A7;--board:#2B303B;--peg:#4C5361;--vp:#12151B;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5}
+header{max-width:1180px;margin:0 auto;padding:18px 16px 2px}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.1;margin:0 0 4px;letter-spacing:-0.01em;font-weight:800}
+header p{margin:0;color:var(--muted);max-width:62ch}
+.hub-top{margin:0 0 8px}   /* core 1.7: opened from the launcher, ‹ DIS starts the header (house rule 10) */
+.wrap{max-width:1180px;margin:0 auto;padding:12px 16px 40px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.wrap{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}.stage{position:sticky;top:calc(12px + env(safe-area-inset-top,0px))}}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px}
+.controls{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.group{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+h2{font-size:19px;margin:0 0 8px;line-height:1.25;font-weight:750}
+.pick{position:relative;overflow:hidden;display:inline-flex;align-items:center}
+.pick input[type=file]{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);opacity:0;cursor:pointer;font-size:100px}
+h3{font-size:16px;margin:14px 0 4px;font-weight:700}
+.sub{font-size:14px;color:var(--muted);margin:2px 0 0}
+.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.seg{display:flex;background:var(--chip);border-radius:999px;padding:3px;gap:3px;margin:6px 0}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;padding:7px 12px;border-radius:999px;cursor:pointer;min-height:44px;line-height:1.2}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.toolbar .seg{margin:0}
+.tapwrap{display:flex;align-items:center}
+.zoom{display:flex;align-items:center;gap:6px}
+#cmpRow{margin:10px 2px 0}
+#board .cmp{pointer-events:none}
+.btn,.ib{border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:15px;padding:7px 14px;border-radius:999px;cursor:pointer;min-height:44px}
+.ib{width:44px;padding:0;font-size:20px;line-height:1}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+#vp{position:relative;overflow:auto;max-height:70vh;border-radius:12px;background:var(--vp);outline:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#vp:focus-visible{box-shadow:0 0 0 3px var(--accent)}
+#board{display:block;margin:0 auto;touch-action:manipulation}
+#board .cell{pointer-events:all;cursor:pointer;transition:opacity .15s}
+#board .peg{fill:var(--peg);stroke:transparent;stroke-width:.6;pointer-events:all;cursor:pointer}
+#board .bd{fill:var(--board)}
+#board .cl{stroke:var(--muted);stroke-width:.07;opacity:.75}
+#board .ring{fill:none;stroke:var(--accent);stroke-width:.14;pointer-events:none}
+#board .lbl{fill:var(--ink);stroke:var(--board);stroke-width:.28;paint-order:stroke;font-weight:700;font-size:.9px;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#board .cell{transition:none}}
+#empty{padding:48px 20px;text-align:center;color:var(--muted)}
+#empty p{margin:0 auto 14px;max-width:34ch}
+#hud{display:flex;gap:10px;align-items:flex-start;margin:12px 2px 0;min-height:44px}
+#hudDot{width:26px;height:26px;border-radius:50%;flex:none;margin-top:2px;border:1px solid var(--line)}
+#hudDot.empty{background:transparent!important;border-style:dashed}
+#hudName{font-weight:700;font-size:17px;line-height:1.3}
+#hudWhere{font-size:14px;color:var(--muted)}
+.bar{height:10px;background:var(--chip);border-radius:99px;overflow:hidden;margin:4px 0 6px}
+.bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+#pct{font-size:15px;color:var(--ink);margin:0 0 10px;font-variant-numeric:tabular-nums}
+#legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:8px}
+.crow{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:8px 10px;font:inherit;font-size:15px;cursor:pointer;min-height:44px;text-align:left}
+.crow[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.crow .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crow .ct{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700;font-size:14px}
+.crow.done .ct{color:var(--accent)}
+.dot{width:18px;height:18px;border-radius:50%;border:1px solid var(--line);flex:none}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:15px}
+.checks label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--accent)}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.4em;align-items:center;gap:10px;margin:6px 0}
+.row label{color:var(--muted);font-size:15px}
+.row output{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;min-height:28px;accent-color:var(--accent)}
+#cropWrap{display:flex;justify-content:center;margin:8px 0 4px;background:var(--vp);border-radius:12px;padding:8px}
+#cropCv{display:block;touch-action:none;cursor:crosshair;border-radius:4px;max-width:100%}
+/* the ? help button: a 24 px circle inside a 44 px touch target (house rule 6); the transparent border is the extra target */
+.q{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-10px -10px -10px -4px;vertical-align:middle;border-radius:50%;border:10px solid transparent;background:var(--chip);background-clip:padding-box;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);font:700 13px/1 system-ui,-apple-system,sans-serif;cursor:pointer;padding:0}
+.q[aria-expanded="true"]{background:var(--accent);color:var(--accent-ink);box-shadow:inset 0 0 0 1px var(--accent)}
+.q:focus-visible{outline-offset:-8px}
+.tip{background:var(--chip);border-radius:10px;padding:8px 12px;margin:4px 0 8px}
+.tip p{margin:0 0 6px}.tip p:last-child{margin:0}
+input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;padding:0;background:none;cursor:pointer;overflow:hidden}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
+input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
+input[type=text],select{width:100%;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;padding:7px 10px;min-height:44px}
+details summary{cursor:pointer;font-size:19px;font-weight:750}
+details.mini{margin-top:12px}
+details.mini summary{font-size:16px;font-weight:700;min-height:44px;display:list-item;padding:10px 0;line-height:24px}
+details.mini summary span{font-weight:400;font-size:14px;color:var(--muted)}
+details.mini>summary h3{display:inline;font:inherit;margin:0}
+.group>details.mini{border-top:1px solid var(--line);margin-top:10px}
+textarea{width:100%;height:170px;margin-top:10px;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;padding:8px;resize:vertical}
+#imgMsg,#copyMsg{font-size:14px;color:var(--muted)}
+button:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible,select:focus-visible,label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.warn{margin:8px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:14px;max-width:62ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sub.gap{margin:6px 0 0}
+@media (prefers-reduced-motion:reduce){.bar span{transition:none}}
+.group ul{margin:6px 0 0;padding-left:20px}
+.group li{margin:4px 0}
+.seg.four{flex-wrap:wrap;border-radius:26px}
+.seg.four button{flex:1 1 40%}
+.row.wide{grid-template-columns:7.5em minmax(0,1fr) 3.4em}
+input.zero{--zero:linear-gradient(90deg,var(--line) calc(50% - 1px),var(--muted) calc(50% - 1px),var(--muted) calc(50% + 1px),var(--line) calc(50% + 1px))}
+input.zero::-webkit-slider-runnable-track{background:var(--zero)}
+input.zero::-moz-range-track{background:var(--zero)}
+#bgDot{width:26px;height:26px}
+#cropCv.picking{cursor:copy;outline:3px solid var(--accent);outline-offset:2px}
+#adjReset:disabled{opacity:.5;cursor:default}
+.tip{text-align:left}
+.tip ul{margin:0;padding-left:1.15em}
+.tip li{margin:0 0 6px}
+.tip li:last-child{margin-bottom:0}
+.tip h4{font-size:14px;font-weight:700;color:var(--ink);margin:10px 0 4px}
+.tip h4:first-child{margin-top:0}
+.tip p + ul,.tip ul + p{margin-top:6px}
+.tip a,#learn a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+h2 .q,h3 .q,details.mini .q{margin:-10px -10px -10px -6px}
+/* ---- editing ---- */
+.btn:disabled,.ib:disabled{opacity:.45;cursor:default}
+#editBar{margin:0 0 10px}
+.ebar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.ebar .seg{margin:0;flex:1 1 250px}
+.ebar .zoom{margin-left:auto}
+.pc{display:flex;align-items:center;gap:8px;margin:10px 2px 2px;font-size:15px;min-width:0}
+.pc .dot{width:22px;height:22px}
+.pc b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sws{display:flex;flex-wrap:wrap;gap:10px;padding:6px 6px 8px}
+.swb{position:relative;flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--edge);padding:0;cursor:pointer}
+.swb::after{content:"";position:absolute;inset:-6px;border-radius:50%}
+.swb[aria-pressed="true"]{box-shadow:0 0 0 2px var(--panel),0 0 0 5px var(--accent)}
+#editMsg{min-height:1.5em;margin:2px 2px 0}
+#board.editing .cell{cursor:crosshair}
+#board.lock{touch-action:none}
+.btn.sm{min-height:44px;padding:4px 12px;font-size:14px}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:8px 0}
+/* ---- from BIG, made general ---- */
+#board .ov{pointer-events:none}
+#board .stud{fill:rgba(255,255,255,.16);stroke:rgba(0,0,0,.3);stroke-width:.06}
+#board .hole{fill:var(--board)}
+#board .cell{cursor:pointer}
+#board .bnum{fill:var(--muted);font-size:.8px;font-weight:700;pointer-events:none}
+.seg.six{flex-wrap:wrap;border-radius:26px}
+.seg.six button{flex:1 1 30%}
+.lsw[aria-pressed="false"]{opacity:.22;border-style:dashed}
+.lsw[aria-pressed="true"]{box-shadow:none}
+#palSw,#paintSw{max-height:228px;overflow-y:auto}
+#editBar .sws{padding:6px 2px 8px}
+.pasteBox{margin:12px auto 0;max-width:36ch;min-height:48px;padding:10px 14px;border:2px dashed var(--edge);border-radius:12px;color:var(--muted);font-size:14px;text-align:center;caret-color:transparent;outline:none;overflow:hidden;cursor:text;-webkit-user-select:text;user-select:text}
+.pasteBox:empty::before{content:attr(data-ph)}
+.pasteBox:focus{border-color:var(--accent);color:var(--ink)}
+.pasteBox:focus:empty::before{content:"Now paste: long-press here and choose Paste, or press Ctrl+V / \2318 V."}
+.pasteBox img{max-width:100%;max-height:80px}
+#empty .sub{max-width:40ch;margin:8px auto 0}
+.stepper{display:grid;grid-template-columns:7.5em 44px minmax(3em,auto) 44px;gap:8px;align-items:center;margin:6px 0}
+.stepper label{color:var(--muted);font-size:15px}
+.stepper output{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.controls.solo{max-width:760px;margin:0 auto;width:100%}
+.wrap.solo{grid-template-columns:minmax(0,1fr)!important}
+.foot{max-width:1180px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+/* ---- when scripts can't run (a phone's file preview): only the header and a note show ---- */
+.nojs-note{display:none}
+.nojs .nojs-note{display:block;max-width:640px;margin:8px auto 24px;padding:16px 18px;border:2px solid var(--accent);border-radius:14px;background:var(--panel);font-size:17px;line-height:1.5}
+.nojs .nojs-note a{color:var(--accent);font-weight:700;word-break:break-all}
+.nojs main,.nojs .foot{display:none}
+#homeHow .hh-lead{margin-top:0}
+/* ---- fold-up sections (core 1.4, house rule 10). Every section with a heading is <details class="group" data-ui="…">
+   with its <h2> inside the <summary>: tap the heading to fold or unfold it, and the app remembers each one (st.ui).
+   Reference sections (Learn the Ideas, On Your Phone, About This Version, Credits) start closed; the rest start open. ---- */
+details.group>summary{min-height:44px;margin:-10px 0;padding:10px 0;line-height:24px;list-style-position:inside}
+details.group[open]>summary{margin-bottom:-2px}
+details.group>summary h2{display:inline;margin:0;line-height:inherit}
+details.group>summary .sub{font-weight:400}
+details.group>summary::marker{color:var(--muted)}
+details.group>summary::-webkit-details-marker{color:var(--muted)}
+/* ---- CHAP's accent colours (from the spec) ---- */
+:root{--accent:#5B4B8A;--accent-ink:#FFFFFF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#948AB3;--accent-ink:#18161D}}
+:root[data-theme="dark"]{--accent:#948AB3;--accent-ink:#18161D}
+/* ==== APP CSS START ==== */
+.draft{margin:0 0 8px;padding:10px 12px;border-radius:10px;border:2px solid var(--accent);font-weight:700}
+.note{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:var(--chip);font-size:15px}
+.phase{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px;padding:0;list-style:none}
+.phase li{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--muted)}
+.phase li.now{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.phead{font-size:18px;margin:6px 0 6px;font-weight:750;outline:none}
+.story{margin:6px 0 10px;padding:10px 12px;border-left:4px solid var(--accent);background:var(--chip);border-radius:0 10px 10px 0}
+.units{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);margin:10px 0}
+@media (min-width:640px){.units{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.unit{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel);min-width:0}
+.unit h4{margin:0 0 6px;font-size:16px;overflow-wrap:anywhere}
+.unit .meta{font-size:14px;color:var(--muted);margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:14px;line-height:1.25;padding:8px 12px;border-radius:12px;cursor:pointer;min-height:44px;text-align:left}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.chip:disabled{opacity:.45;cursor:default}
+.tokens{display:flex;gap:8px;align-items:center;margin:6px 0 10px;font-size:15px}
+.tok{width:22px;height:22px;border-radius:50%;border:2px solid var(--accent);display:inline-block}
+.tok.full{background:var(--accent)}
+.acts{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.act{border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.act h4{margin:0;font-size:15px}
+.act p{margin:2px 0 6px;font-size:14px;color:var(--muted)}
+.plan{margin:8px 0 0;padding-left:20px}
+.plan li{margin:4px 0}
+.card{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;font-size:15px}
+.card.against{border-left:5px solid var(--muted)}
+.card.for{border-left:5px solid var(--accent)}
+.card.strong{font-weight:700}
+.card .tag{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.arg{border:1px dashed var(--accent);border-radius:10px;padding:8px 10px;margin:6px 0;font-size:15px}
+.wc{margin:6px 0 0;padding:6px 10px;border-radius:10px;background:var(--chip);font-size:14px}
+.wc b{font-variant-numeric:tabular-nums}
+.net{font-size:14px;color:var(--muted);margin:6px 0 0}
+.roll{font-size:15px;margin:4px 0 0;min-height:1.5em}
+.field{display:grid;gap:4px;margin:8px 0}
+.field label{font-size:15px;color:var(--muted)}
+.timeline{margin:6px 0 0;padding-left:20px}
+.timeline li{margin:6px 0}
+.mute{color:var(--muted)}
+
+/* ==== APP CSS END ==== */
+</style>
+</head>
+<body>
+<div class="nojs-note" id="nojsNote"><p><b>This is only a preview, so CHAP can’t run here.</b></p><p>To use it, open this file in a web browser on a computer, such as Chrome, Edge, Safari or Firefox.</p></div>
+<header>
+  <div class="hub-top" data-hub="back-icon"></div>
+  <h1 id="appTitle">CHAP: The Chaplain Layer</h1>
+  <p id="appTag">A chaplain&#39;s layer for a matrix game: hidden moral weight, scarce presence, and what happens when the names go home.</p>
+</header>
+<main class="wrap solo">
+  <div class="controls solo">
+    <p class="warn" id="saveMsg" hidden>This browser isn’t keeping your work between visits.</p>
+    <!-- ==== APP PANELS START ==== -->
+    <details class="group" id="startBox" data-ui="startSec" open>
+      <summary><h2>Before You Play</h2></summary>
+      <p class="draft">Draft for S. Katz to try. Please don't pass it on yet.</p>
+      <p>The Chaplain Layer runs beside a matrix game your table already plays. Each turn the table reports what happened to each unit, the chaplain player spends a little time where it matters most, and the white cell reads out what the hidden moral weight does to each unit's next argument.</p>
+      <p class="note"><b>Content note:</b> this game deals with death, guilt, grief and moral injury in war. It uses words, not pictures, and no real war, unit or person.</p>
+    </details>
+    <details class="group" id="howBox" data-ui="howSec">
+      <summary><h2>How to Play</h2></summary>
+      <ol class="sub">
+        <li><b>Set up.</b> Play the four-turn demo, or name up to four units from your own matrix game.</li>
+        <li><b>Report.</b> After each turn of your matrix game, tap what happened to each unit.</li>
+        <li><b>Chaplain.</b> The chaplain player has three presence tokens a turn: be with a unit, advise the commander, care for the wounded, honor the dead, go with the notification, or rest. A tired chaplain has fewer.</li>
+        <li><b>White cell.</b> Weight from a turn surfaces a turn or two later. The white cell reads out each unit's reasons for and against, and weighs them in that unit's next argument, as matrix games already do.</li>
+        <li><b>Debrief.</b> End whenever you like. The debrief shows where each unit's weight came from and what the chaplain chose. There is no score.</li>
+      </ol>
+      <p class="sub">The chaplain is in two places. A player at the table spends the chaplain's time and makes the chaplain's arguments. The white cell keeps the weight hidden and reads out its effects. With one device, keep it on the table's view; the app plays the white cell's part. With a second device, the white cell can open its own view to see the numbers.</p>
+      <p class="sub">Nothing you type is kept in this browser. Reloading the page ends the game, so save the debrief if you want a record.</p>
+    </details>
+    <details class="group" id="playBox" data-ui="playSec" open>
+      <summary><h2>Play</h2></summary>
+      <div id="play"></div>
+      <p class="sub" id="playMsg" aria-live="polite"></p>
+    </details>
+
+<!-- ==== APP PANELS END ==== -->    <details class="group" id="aboutAll" data-ui="aboutAll">
+      <summary><h2>About</h2></summary>
+      <details class="mini" id="learn" data-ui="learnSec">
+        <summary><h3>Learn the Ideas</h3></summary>
+        <ul class="sub" id="learnList"></ul>
+      </details>
+      <details class="mini" id="homeBox" data-ui="homeSec">
+        <summary><h3>On Your Phone</h3></summary>
+        <div class="sub" id="homeHow"></div>
+      </details>
+      <details class="mini" id="aboutBox" data-ui="aboutSec">
+        <summary><h3>This Version <span class="sub" id="aboutWhen"></span></h3></summary>
+        <ul class="sub" id="aboutList"></ul>
+        <p data-hub="fresh"></p>
+      </details>
+      <details class="mini" id="creditBox" data-ui="creditSec">
+        <summary><h3>Credits</h3></summary>
+        <ul class="sub" id="creditList"></ul>
+      </details>
+    </details>
+  </div>
+</main>
+<p class="foot">CHAP 0.1, made with Manifest 1.10.2. One file, no server: everything stays in this browser.</p>
+<div id="sr" class="sr" aria-live="polite"></div>
+<script>
+/* CHAP: The Chaplain Layer 0.1. Made with Manifest 1.10.2 (core 1.7).
+   The core parts below are shared by every app the generator makes; the app's own code is between the APP CODE markers. */
+(()=>{
+'use strict';
+const HAS={"board":false,"picture":false,"edit":false,"progress":false,"project":false,"export":false};
+/* ---------- base: helpers, storage, settings, controls and files. Every app has this part. ---------- */
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const plural=(n,one,many)=>n.toLocaleString()+' '+(n===1?one:(many||one+'s'));
+const txt=(id,t)=>{const e=$(id);if(e&&e.textContent!==t)e.textContent=t};
+const signed=v=>v>0?'+'+v:v<0?'−'+(-v):'0';
+const hashStr=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)}return(h>>>0).toString(36)};
+
+/* The app spec: name, version, colours, sizes and words, written by the generator. The page reads it at start-up. */
+const SPEC=JSON.parse($('app-spec').textContent);
+const VERSION=SPEC.version,KEY=SPEC.key;
+
+/* ---------- storage: localStorage when it works, memory when it doesn't ---------- */
+const mem={},unsaved=new Set();
+const store={
+  get(k){if(unsaved.has(k))return mem[k];try{const v=localStorage.getItem(k);if(v!=null)return JSON.parse(v)}catch(e){}return k in mem?mem[k]:null},
+  set(k,v){mem[k]=v;let ok=true;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){ok=false}
+    ok?unsaved.delete(k):unsaved.add(k);const m=$('saveMsg');if(m){const was=m.hidden;m.hidden=!unsaved.size;if(was&&!m.hidden)reveal(m)}return ok},
+  del(k){delete mem[k];unsaved.delete(k);try{localStorage.removeItem(k)}catch(e){}}
+};
+/* An app that was renamed moves what this browser saved under its old names (SPEC.oldKeys). */
+try{for(const ok of SPEC.oldKeys||[]){const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(ok))old.push(k)}
+  for(const k of old){const n=KEY+k.slice(ok.length);if(localStorage.getItem(n)==null)localStorage.setItem(n,localStorage.getItem(k));localStorage.removeItem(k)}}}catch(e){}
+
+/* ---------- hooks: the app's own code (APP CODE) can set any of these ---------- */
+const APP={
+  unit:{one:SPEC.unit.one,many:SPEC.unit.many},
+  palette:SPEC.palette.map((c,i)=>({name:c.name,hex:c.hex.toUpperCase(),code:c.code||'',i})),
+  describe:null,     /* (x, y, colourIndex) => {name, where}: what the readout says about a tapped cell */
+  cellSvg:null,      /* (cell) => SVG markup for one cell; cell has i, x, y, cx, cy, c, hex */
+  cellPaint:null,    /* (g, cell, u) => draws one cell on a canvas for Save picture; u is pixels per cell */
+  lists:[],          /* more lists under Export: {id, label, ext, make: () => text} */
+  onPattern:null,    /* (pattern) => after every rebuild */
+  onSync:null,       /* () => keep the app's own controls in step with the settings */
+  onRefresh:null,    /* () => after every redraw of the cell states */
+  projectOut:null,   /* () => extra data to keep in project files */
+  projectIn:null,    /* (data) => read that data back (tidy it first: files can be old or hand-made) */
+  onStart:null       /* () => once, when the page has loaded */
+};
+const PAL_BY=new Map(APP.palette.map(c=>[c.name,c]));
+const units=n=>plural(n,APP.unit.one,APP.unit.many);   /* "3 beads", "1 bead" */
+const HOOK={load:[],start:[],sync:[],refresh:[],compose:[],after:[],resize:[]};
+
+/* ---------- settings: defaults, allowed choices and number limits, gathered from each part and from the app ---------- */
+const DEF={tap:'inspect',ui:{}},CHOICES={tap:['inspect']},LIMITS={},TIDY=[];
+function addSettings(def,choices,limits,tidyFn){
+  (function deep(d,s){for(const k in s){if(s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k])){if(!d[k]||typeof d[k]!=='object')d[k]={};deep(d[k],s[k])}else d[k]=s[k]}})(DEF,def||{});
+  for(const k in choices||{})CHOICES[k]=[...new Set([...(CHOICES[k]||[]),...choices[k]])];
+  Object.assign(LIMITS,limits||{});if(tidyFn)TIDY.push(tidyFn);
+}
+const getIn=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+const setIn=(o,p,v)=>{const ks=p.split('.'),l=ks.pop();ks.reduce((a,k)=>a[k],o)[l]=v};
+function merge(d,s){
+  if(d===null)return null;   /* null defaults are read back by that part's own tidy step */
+  if(Array.isArray(d))return Array.isArray(s)?s.slice(0,500):d.slice();
+  if(typeof d==='object'){const o={};for(const k in d)o[k]=merge(d[k],s&&typeof s==='object'&&!Array.isArray(s)?s[k]:undefined);return o}
+  return typeof s===typeof d&&(typeof s!=='number'||Number.isFinite(s))?s:d;
+}
+/* tidy: anything read from storage or a file becomes valid settings */
+function tidy(s){
+  if(!s||typeof s!=='object')s={};
+  const o=merge(DEF,s);
+  for(const p in CHOICES)if(!CHOICES[p].includes(getIn(o,p)))setIn(o,p,getIn(DEF,p));
+  for(const p in LIMITS){const[a,b,f]=LIMITS[p],v=Number(getIn(o,p)),d=getIn(DEF,p);setIn(o,p,clamp(Number.isFinite(v)?(f?v:Math.round(v)):d,a,b))}
+  const ui={};if(s.ui&&typeof s.ui==='object')for(const k in s.ui)if(/^\w{1,30}$/.test(k))ui[k]=!!s.ui[k];o.ui=ui;
+  for(const f of TIDY)f(o,s);
+  return o;
+}
+let st=null;
+const saveSettings=()=>store.set(KEY+'settings',st);
+
+/* open every folded section round an element, so something the app shows by itself (a message, a warning, a help tip)
+   can be seen. Returns the element. Sections fold up (house rule 10), so APP CODE should call this too. */
+function reveal(el){for(let d=el&&el.closest?el.closest('details'):null;d;d=d.parentElement?d.parentElement.closest('details'):null)if(!d.open)d.open=true;return el}
+
+/* one-off messages for screen readers */
+function say(t){const e=$('sr');if(!e)return;e.textContent='';setTimeout(()=>{e.textContent=t},60)}
+
+/* ---------- controls ----------
+   .seg buttons with data-k (a setting path) and data-v (its value), checkboxes with data-k, and sliders set up with slider().
+   watch(test, fn) says what happens after a setting changes; anything unclaimed rebuilds. */
+const WATCH=[];
+function watch(test,fn){WATCH.push([test,fn])}
+function changed(k){for(const[t,f]of WATCH)if(typeof t==='function'?t(k):t.test(k)){f(k);return}rebuild()}
+function asValue(k,v){const d=getIn(DEF,k);return typeof d==='number'?Number(v):typeof d==='boolean'?v==='true':v}
+document.querySelectorAll('.seg button[data-k]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;setIn(st,k,asValue(k,b.dataset.v));changed(k)}));
+document.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>c.addEventListener('change',()=>{setIn(st,c.dataset.k,c.checked);changed(c.dataset.k)}));
+const OUT={},FMT={};
+function readout(id,v){const t=(FMT[id]||String)(v),o=$(OUT[id]||id+'Out');if(o&&o.textContent!==t)o.textContent=t;const e=$(id);if(e)e.setAttribute('aria-valuetext',t)}
+function put(id,v){const e=$(id);if(!e)return;e.value=v;readout(id,v)}
+/* fmt: value to text; commit: once when the drag ends; live: on every step of the drag */
+function slider(id,fmt,commit,live){FMT[id]=fmt;const e=$(id);if(!e)return;e.addEventListener('input',()=>{if(live)live(+e.value);readout(id,+e.value)});e.addEventListener('change',()=>commit(+e.value))}
+/* a slider tied straight to a setting */
+function bindSlider(id,key,fmt){slider(id,fmt||String,v=>{setIn(st,key,v);changed(key)});HOOK.sync.push(()=>put(id,getIn(st,key)))}
+function fillBox(id,html){const b=$(id);if(b&&b.dataset.h!==html){b.innerHTML=html;b.dataset.h=html}}
+/* a button that needs a second tap within 3 seconds, for things that can't be undone */
+function twoTap(id,again,fn){const b=$(id);if(!b)return;const label=b.textContent;let armed=0;
+  b.addEventListener('click',()=>{if(!armed){b.textContent=again;armed=setTimeout(()=>{armed=0;b.textContent=label},3000);return}
+    clearTimeout(armed);armed=0;b.textContent=label;fn()})}
+
+/* the three steps every change goes through: rebuild (remake what's shown), sync (controls), refresh (cell states) */
+let rebuild=()=>{saveSettings();sync();refresh()};
+function sync(){
+  document.querySelectorAll('.seg button[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(String(getIn(st,b.dataset.k))===b.dataset.v)));
+  document.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>{c.checked=!!getIn(st,c.dataset.k)});
+  for(const f of HOOK.sync)f();
+  if(APP.onSync)APP.onSync();
+}
+function refresh(){for(const f of HOOK.refresh)f();if(APP.onRefresh)APP.onRefresh()}
+
+/* ---------- files ---------- */
+/* hand a file to the person: through the host's save box where there is one, otherwise as an ordinary download. True if it went. */
+async function saveFile(name,blob,msg){
+  let dl=null;
+  try{if(window.claude&&typeof window.claude.use==='function')dl=await window.claude.use('downloads')}catch(e){}
+  if(dl){
+    try{await dl.save({filename:name,data:blob});msg.textContent='Saved '+name+'.';return true}
+    catch(e){msg.textContent=e&&e.code==='declined'?'Save cancelled.':'Saving isn’t available here. Open the page in your browser instead.';return false}
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);msg.textContent='Downloaded '+name+'.';return true;
+}
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
+const fileBase=()=>{const n=$('projName');return slug(n&&n.value.trim()||'')||slug(SPEC.code+' '+SPEC.unit.one+'s')||'app'};
+/* a CSV cell: quoted when needed, and never read as a formula by a spreadsheet */
+const csv=v=>{let s=String(v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+
+/* ---------- the parts of the page written from the spec: header, Learn the ideas, About, Credits ---------- */
+function specText(){
+  document.title=SPEC.code+': '+SPEC.name;txt('appTitle',SPEC.code+': '+SPEC.name);txt('appTag',SPEC.tagline);
+  const L=$('learnList');if(L)L.innerHTML=(SPEC.learn||[]).map(t=>`<li><b>${esc(t.topic)}</b>: `+t.links.map(l=>
+    `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title)}</a>`+(l.source?` (${esc(l.source)})`:'')).join(', ')+'.</li>').join('');
+  const lg=$('learn');if(lg)lg.hidden=!(SPEC.learn||[]).length;
+  txt('aboutWhen',SPEC.version+' · '+SPEC.date);
+  const A=$('aboutList');if(A)A.innerHTML=(SPEC.changes||[]).map(c=>`<li>${esc(c)}</li>`).join('');
+  const C=$('creditList');if(C)C.innerHTML=(SPEC.credits||[]).concat(CREDITS).map(c=>`<li>${esc(c)}</li>`).join('');
+}
+const CREDITS=[];   /* each part adds the credits it needs */
+
+/* ---------- start-up ---------- */
+function start(){
+  st=tidy(store.get(KEY+'settings'));
+  for(const f of HOOK.load)f();
+  specText();
+  /* a help tip can have more than one ? button: they open and close it together. A ? in a section's heading sits inside
+     its <summary>, so its click stops there: it opens the help (and the section, if folded) without folding the section. */
+  document.querySelectorAll('.q').forEach(b=>b.addEventListener('click',ev=>{if(b.closest('summary')){ev.preventDefault();ev.stopPropagation()}
+    const id=b.getAttribute('aria-controls'),t=$(id);if(!t)return;const open=t.hidden||!!t.closest('details:not([open])');t.hidden=!open;if(open)reveal(t);
+    document.querySelectorAll('.q[aria-controls="'+id+'"]').forEach(x=>x.setAttribute('aria-expanded',String(open)))}));
+  document.querySelectorAll('details[data-ui]').forEach(d=>{const k=d.dataset.ui;d.open=k in st.ui?st.ui[k]:d.hasAttribute('open');
+    d.addEventListener('toggle',()=>{if(st.ui[k]!==d.open){st.ui[k]=d.open;saveSettings()}})});
+  for(const f of HOOK.start)f();
+  if(APP.onStart)APP.onStart();
+  rebuild();
+  homeHint({code:SPEC.code,name:SPEC.name,url:SPEC.homeUrl||'',key:KEY,mount:$('homeHow'),version:SPEC.version,slots:true});
+}
+
+/* ---------- home screen: helps people put the app on a phone's Home Screen ----------
+   Works out where the page is running (iPhone or iPad, Android, a computer, inside another app's browser, already on the
+   Home Screen, opened as a file, or inside another page) and shows the taps that apply, with pictures of the buttons.
+   On a phone it shows once as a card at the bottom until it's dismissed; the steps also go in `mount` if given.
+   Self-contained, so it can also be added to apps the generator didn't make (FIG, BIG): homeHint({code, name, url, key, mount, version, guard}).
+   A site with a launcher (DIS) sets window.HOME_HUB = {name, short, url, how, flag} in each app's web folder. Then, on an iPhone or
+   iPad, the card offers the launcher instead of this one app, and an app opened from inside the launcher gets a Back button and a
+   button that fetches the newest version (a Home Screen app has no address bar to reload from).
+   Core 1.7, the DIS slot: an app can say where those buttons go, in its own screens, with elements marked data-hub:
+     icons      ‹ DIS and ↻, small (a game's menu)          words  "‹ Back to DIS" and "↻ Get the Newest Version", full width (pause)
+     back       "‹ Back to DIS" (end screens, Turn Your Phone)   back-icon  "‹ DIS" (a picture app's header)
+     fresh      "↻ Get the Newest Version" (This Version)
+   data-hub-class="b" gives the buttons the app's own class. With slots (cfg.slots, or any data-hub on the page) there is no
+   floating bar. Opened anywhere but inside the launcher, every slot stays empty and hidden. homeHint.fill(root) fills the
+   slots in root, for a screen drawn after start-up; each is filled once (data-hub-done). Apps without slots keep the bar. */
+function homeHint(cfg){
+  const d=document,ua=navigator.userAgent||'',code=String(cfg.code||'this app'),name=String(cfg.name||code);
+  const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ipad=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),ios=ipad||/iPhone|iPod/.test(ua),android=/Android/.test(ua);
+  let standalone=navigator.standalone===true;try{standalone=standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches}catch(x){}
+  let framed=false;try{framed=window.self!==window.top}catch(x){framed=true}
+  const web=/^https?:$/.test(location.protocol);
+  const inApp=/GSA\/|FBAN|FBAV|FB_IAB|Instagram|Line\/|LinkedInApp|Twitter|Snapchat|Pinterest|; wv\)/.test(ua)||(ios&&!/Safari\//.test(ua));
+  const iosOther=/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+  /* From iOS 26 Safari stops raising the iOS number in its name, so go by its own Version/ number to guess the layout */
+  const sv=/Version\/(\d+)/.exec(ua),safari=sv?+sv[1]:0;
+  const where=standalone?'installed':!web?'file':framed?'framed':ios?(inApp?'ios-app':'ios'):android?(inApp?'android-app':'android'):'computer';
+  const url=cfg.url||(web&&!framed?location.href.split('#')[0]:'');
+  const pre=cfg.key||code.toLowerCase()+':',key=pre+'homeHint',freshKey=pre+'fresh';
+  /* the launcher, if the site has one (checked, since it comes from the page) */
+  let hub=cfg.hub||(typeof window!=='undefined'?window.HOME_HUB:null);
+  hub=hub&&typeof hub==='object'&&typeof hub.url==='string'&&hub.short?{name:String(hub.name||hub.short),short:String(hub.short),url:hub.url,how:String(hub.how||hub.url),flag:String(hub.flag||'')}:null;
+  let inHub=false;if(hub&&standalone&&hub.flag)try{inHub=sessionStorage.getItem(hub.flag)==='1'}catch(x){}
+  /* pictures of the buttons to tap (drawn here, not taken from any system) */
+  const svg=p=>`<span class="hh-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
+  const I={share:svg('<path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 11H6v9h12v-9h-1"/>'),dots:svg('<circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/>'),
+    plus:svg('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>'),kebab:svg('<circle cx="12" cy="5.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor"/>'),
+    compass:svg('<circle cx="12" cy="12" r="8.5"/><path d="M15 9l-2 4-4 2 2-4z" fill="currentColor"/>')};
+  let prompt=null;
+  /* where Share is, from Apple's iPhone and iPad User Guides (iOS 18, 26 and 27): in the bar, behind the three dots, or in the Page Menu */
+  function shareStep(){
+    if(iosOther)return`Tap ${I.share} <b>Share</b> (in the address bar or the ${I.dots} menu).`;
+    if(ipad)return`Tap ${I.share} <b>Share</b> (top right), then <b>View More</b> if you see it.`;
+    const bar=` A Share button ${I.share} in the bar at the bottom? Tap that instead.`;
+    if(safari>=27)return`Tap the small button at the <b>left end of the address bar</b>, then <b>Share</b>.`+bar;
+    if(safari===26)return`Tap ${I.dots} to the right of the address bar, then <b>Share</b>.`+bar;
+    if(safari)return`Tap ${I.share} <b>Share</b>.`;
+    return`Tap ${I.share} <b>Share</b>. No Share button? Tap ${I.dots} or the button at the left end of the address bar, then <b>Share</b>.`;
+  }
+  function steps(){
+    if(where==='ios')return{lead:'It opens like an app, with its own icon.',list:[shareStep(),
+      `Scroll down and tap ${I.plus} <b>Add to Home Screen</b>. Not there? Tap <b>Edit Actions</b> at the bottom of the list and add it.`,
+      'If you see <b>Open as Web App</b>, leave it on.','Tap <b>Add</b>.'],note:'Best done before you start: the Home Screen app keeps its own copy of your work.'};
+    if(where==='ios-app')return{lead:'This page is open inside another app, which can’t add it to your Home Screen.',list:[
+      `Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b>. (Or copy the link and paste it into Safari.)`,
+      `In Safari, find ${I.share} <b>Share</b>, then tap ${I.plus} <b>Add to Home Screen</b>.`],copy:true};
+    if(where==='android')return{lead:'It opens like an app, with its own icon.',list:prompt?[`Tap <b>Install ${e(code)}</b> below.`]:[
+      `Tap ${I.kebab} (top right).`,'Tap <b>Add to Home screen</b> or <b>Install app</b>.','Tap <b>Install</b> or <b>Add</b>.']};
+    if(where==='android-app')return{lead:'This page is open inside another app, which can’t add it to your Home screen.',list:[
+      `Tap ${I.kebab} and choose <b>Open in Chrome</b> (or your browser).`,`Then tap ${I.kebab} again and <b>Add to Home screen</b>.`],copy:true};
+    if(where==='installed')return{lead:inHub?`You opened ${e(code)} from ${e(hub.short)}. Use <b>‹ ${e(hub.short)}</b> at the top to go back.`:`${e(code)} is on your Home Screen. Open it from there any time.`,list:[]};
+    if(where==='file')return{lead:`You opened ${e(code)} as a file. It works here, but a phone can’t run a file like this.`+
+      (url?` On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a> instead and follow the steps it shows.`:' To use it on a phone, it needs a web address.'),list:[],copy:!!url};
+    return{lead:url?`On a phone or tablet, open <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a>, and it shows the taps that put ${e(code)} on the Home Screen. On a computer, bookmark it.`:
+      `To put ${e(code)} on a phone, open its web address there.`,list:[],copy:!!url};
+  }
+  /* on an iPhone or iPad with a launcher, the card offers the launcher: one install for every app */
+  const hubCard=!!hub&&(where==='ios'||where==='ios-app');
+  function cardHtml(){
+    return`<div class="hh-t"><span>Get All of ${e(hub.name)}</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`+
+      `<p class="hh-lead">Put ${e(hub.short)} on your Home Screen: every app and game behind one icon.</p>`+
+      (where==='ios-app'?`<p class="hh-note"><b>This page is open inside another app.</b> Tap ${I.dots} or ${I.compass} and choose <b>Open in Safari</b> first.</p>`:'<p class="hh-note">No Share button? Open this page in Safari first.</p>')+
+      `<div class="hh-btns"><a class="hh-b hh-go" href="${e(hub.how)}">Show Me How</a><button type="button" class="hh-b" data-hh="done">Already Did It</button><button type="button" class="hh-b" data-hh="later">Not Now</button><span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  function html(withTitle){
+    if(withTitle&&hubCard)return cardHtml();
+    const s=steps();
+    return(withTitle?`<div class="hh-t"><span>Put ${e(code)} on your Home Screen</span><button type="button" class="hh-x" aria-label="Close">×</button></div>`:'')+
+      `<p class="hh-lead">${s.lead}</p>`+(s.list.length?`<ol class="hh-steps">${s.list.map(l=>`<li>${l}</li>`).join('')}</ol>`:'')+(s.note?`<p class="hh-note">${s.note}</p>`:'')+
+      (!withTitle&&hub&&!inHub?`<p class="hh-note">Want every app behind one icon? Put <a href="${e(hub.url)}">${e(hub.name)}</a> on your Home Screen instead. <a href="${e(hub.how)}">Show me how</a>.</p>`:'')+
+      `<div class="hh-btns">${prompt?`<button type="button" class="hh-b hh-go" data-hh="install">Install ${e(code)}</button>`:''}${s.copy&&url?'<button type="button" class="hh-b" data-hh="copy">Copy link</button>':''}${withTitle?'<button type="button" class="hh-b" data-hh="later">Not now</button>':''}`+
+      (!withTitle&&web&&!framed?'<button type="button" class="hh-b" data-hh="fresh">Get the Newest Version</button>':'')+`<span class="hh-msg" aria-live="polite"></span></div>`;
+  }
+  if(!d.getElementById('hh-style')){const st=d.createElement('style');st.id='hh-style';st.textContent=
+`#hh{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:9999;max-width:520px;margin:0 auto;background:var(--panel,#fff);color:var(--ink,#1b1f24);border:1px solid var(--edge,#c3c9d2);border-radius:16px;box-shadow:0 10px 32px rgba(0,0,0,.28);padding:12px 14px 10px;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh .hh-t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:16px}
+.hh-lead{margin:4px 0}.hh-steps{margin:6px 0;padding-left:1.4em}.hh-steps li{margin:5px 0}
+.hh-i{display:inline-flex;vertical-align:-5px;width:24px;height:24px;align-items:center;justify-content:center;border-radius:7px;background:var(--chip,#e9edf2);color:var(--accent,#0E7C7B);margin:0 1px}.hh-i svg{width:18px;height:18px}
+.hh-note,.hh-msg{color:var(--muted,#5b6470);font-size:13px;margin:4px 0}.hh-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.hh-b{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--chip,#e9edf2);color:inherit;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.hh-go{background:var(--accent,#0E7C7B);color:var(--accent-ink,#fff);border-color:transparent}
+#hh .hh-x{min-width:44px;min-height:44px;border:0;background:transparent;color:inherit;font-size:24px;line-height:1;cursor:pointer}
+#hh-bar{position:absolute;left:calc(6px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));z-index:9998;display:flex;gap:6px;font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+#hh-bar a,#hh-bar button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,#c3c9d2);background:var(--panel,#fff);color:var(--ink,#1b1f24);font:inherit;text-decoration:none;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer}
+#hh-bar button{padding:0;font-size:20px}
+[data-hub][hidden]{display:none!important}
+.hh-s{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--edge,var(--line,#c3c9d2));background:var(--panel,#fff);color:var(--ink,#1b1f24);font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer}
+button.hh-s:not(.hh-w){padding:0;font-size:20px}
+.hh-w{display:flex;width:100%;box-sizing:border-box;justify-content:center;text-align:center;text-decoration:none}
+.hh-s:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+#hh-toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(58px + env(safe-area-inset-top));z-index:9999;background:var(--ink,#1b1f24);color:var(--panel,#fff);padding:10px 16px;border-radius:12px;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:90vw}
+#hh-bar a:focus-visible,#hh-bar button:focus-visible,.hh-b:focus-visible{outline:3px solid var(--accent,#0E7C7B);outline-offset:2px}
+@media (prefers-color-scheme:dark){#hh,#hh-bar a,#hh-bar button,.hh-s{background:var(--panel,#1d2229);color:var(--ink,#e8ebef);border-color:var(--edge,#3a424d)}.hh-i,.hh-b{background:var(--chip,#2a313a)}.hh-go{background:var(--accent,#3FB8B6);color:var(--accent-ink,#0B1F1F)}}`;
+    d.head.appendChild(st)}
+  const phone=where==='ios'||where==='ios-app'||where==='android'||where==='android-app';
+  let later=0,seen='';try{seen=localStorage.getItem(key)||'';later=+seen||0}catch(x){}
+  let card=null;
+  /* fetch the newest copy: ask the offline helper to check, then reload; after the reload, say which version this is */
+  async function fresh(m){
+    if(navigator.onLine===false){if(m)m.textContent='You’re offline. Connect to the internet, then try again.';return}
+    if(m)m.textContent='Getting the newest version…';
+    try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(x){}
+    try{sessionStorage.setItem(freshKey,'1')}catch(x){}
+    location.reload();
+  }
+  function wire(box){box.addEventListener('click',async ev=>{
+    const b=ev.target.closest('[data-hh],.hh-x');if(!b)return;const m=box.querySelector('.hh-msg'),act=b.dataset.hh||'later';
+    if(act==='install'&&prompt){prompt.prompt();try{const r=await prompt.userChoice;if(r&&r.outcome==='accepted')hide()}catch(x){}prompt=null;draw()}
+    else if(act==='copy'){try{await navigator.clipboard.writeText(url);if(m)m.textContent='Link copied.'}catch(x){if(m)m.textContent=url}}
+    else if(act==='fresh')fresh(m);
+    else if(act==='done'){try{localStorage.setItem(key,'done')}catch(x){}hide()}
+    else if(act==='later'){try{localStorage.setItem(key,String(Date.now()))}catch(x){}hide()}
+  })}
+  function hide(){if(card){card.remove();card=null}}
+  function draw(){
+    if(cfg.mount){cfg.mount.innerHTML=html(false);if(!cfg.mount.dataset.hh){cfg.mount.dataset.hh='1';wire(cfg.mount)}}
+    if(card)card.innerHTML=html(true);
+  }
+  if(phone&&seen!=='done'&&Date.now()-later>30*864e5){card=d.createElement('div');card.id='hh';card.setAttribute('role','dialog');card.setAttribute('aria-label',hubCard?'Get all of '+hub.name:'Put '+code+' on your Home Screen');d.body.appendChild(card);wire(card)}
+  /* opened from inside the launcher: a way back, and a way to fetch the newest version */
+  /* cfg.guard(kind, go), if given, is asked first ('back' or 'fresh'): a game in the middle of a run returns false, pauses,
+     asks the player, and calls go() if they say yes. Anything else goes ahead at once. */
+  const guard=typeof cfg.guard==='function'?cfg.guard:null,ask=(k,go)=>{try{return!guard||guard(k,go)!==false}catch(x){return true}};
+  const backTo=a=>a.addEventListener('click',ev=>{if(!ask('back',()=>{location.href=hub.url}))ev.preventDefault()});
+  const freshBy=(b,m)=>b.addEventListener('click',()=>{if(ask('fresh',()=>fresh(m)))fresh(m)});
+  function fillHub(root){
+    root=root||d;
+    root.querySelectorAll('[data-hub]:not([data-hub-done])').forEach(el=>{
+      el.setAttribute('data-hub-done','');
+      if(!inHub){el.hidden=true;el.innerHTML='';return}
+      const kind=el.getAttribute('data-hub'),c=e(el.getAttribute('data-hub-class')||'hh-s'),wide=kind==='words'||kind==='back'||kind==='fresh';
+      const back=w=>`<a href="${e(hub.url)}" class="${c}${wide?' hh-w':''}"${w?'':` aria-label="Back to ${e(hub.name)}"`}>‹ ${w?'Back to ':''}${e(hub.short)}</a>`;
+      const fr=w=>`<button type="button" class="${c}${wide?' hh-w':''}" ${w?'':`aria-label="Get the newest version of ${e(code)}"`}>↻${w?' Get the Newest Version':''}</button>`;
+      el.innerHTML=kind==='icons'?back(false)+fr(false):kind==='words'?back(true)+fr(true):kind==='back'?back(true):kind==='back-icon'?back(false)
+        :kind==='fresh'?fr(true)+'<span class="hh-msg" aria-live="polite"></span>':'';
+      el.hidden=!el.innerHTML;
+      el.querySelectorAll('a').forEach(backTo);el.querySelectorAll('button').forEach(b=>freshBy(b,el.querySelector('.hh-msg')));
+    });
+  }
+  homeHint.fill=fillHub;homeHint.inHub=inHub;
+  const slots=!!cfg.slots||!!d.querySelector('[data-hub]');
+  if(inHub&&!slots&&!d.getElementById('hh-bar')){
+    const bar=d.createElement('nav');bar.id='hh-bar';bar.setAttribute('aria-label',hub.short);
+    bar.innerHTML=`<a href="${e(hub.url)}" aria-label="Back to ${e(hub.name)}">‹ ${e(hub.short)}</a><button type="button" aria-label="Get the newest version of ${e(code)}">↻</button>`;
+    backTo(bar.querySelector('a'));freshBy(bar.querySelector('button'),null);d.body.appendChild(bar);
+    /* a page that scrolls makes room for the buttons above its heading; a full-screen game keeps its layout and they sit over its corner */
+    const room=()=>{if(d.documentElement.scrollHeight>innerHeight+8&&!d.body.style.paddingTop)d.body.style.paddingTop='calc(56px + env(safe-area-inset-top))'};
+    room();setTimeout(room,600);
+  }
+  fillHub(d);
+  let was=null;try{was=sessionStorage.getItem(freshKey);if(was)sessionStorage.removeItem(freshKey)}catch(x){}
+  if(was){const t=d.createElement('div');t.id='hh-toast';t.setAttribute('role','status');d.body.appendChild(t);
+    setTimeout(()=>{t.textContent=cfg.version?`${code} is up to date: version ${cfg.version}.`:`${code} is up to date.`},50);setTimeout(()=>t.remove(),5000)}
+  window.addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();prompt=ev;draw()});
+  window.addEventListener('appinstalled',()=>{hide()});
+  draw();
+  return where;
+}
+
+/* ==== APP CODE START ==== */
+/* The Chaplain Layer: CHAP's own code. Kept between the APP CODE markers when Manifest upgrades the core.
+   Nothing typed here (unit names) is written to browser storage: the game lives in memory until the page closes,
+   and the debrief can be saved to a file. */
+
+/* ---------- what can happen to a unit (report buttons) ----------
+   kind: did = perpetrating, failed = failing to prevent, saw = bearing witness (Litz et al., 2009),
+   plus loss, tired and home, which add stress without being moral injury. w = moral weight, surfacing later. */
+const EVENTS=[
+  {id:'loss',label:'Took losses',kind:'loss',stress:2,dead:1,wounded:1},
+  {id:'harm',label:'Caused civilian harm',kind:'did',w:3},
+  {id:'order',label:'Followed an order they thought was wrong',kind:'did',w:2},
+  {id:'fail',label:'Failed to stop something',kind:'failed',w:2},
+  {id:'saw',label:"Saw something they can't unsee",kind:'saw',w:2},
+  {id:'ff',label:'Friendly fire',kind:'did',w:3,stress:1},
+  {id:'rest',label:'No rest',kind:'tired',stress:1},
+  {id:'home',label:'Word from home',kind:'home',stress:1}
+];
+const EV=Object.fromEntries(EVENTS.map(e=>[e.id,e]));
+const LEVELS=['light','uneasy','heavy','breaking'];
+const CUT=[0,3,5,8];            /* weight at which each level starts */
+const levelOf=w=>w>=CUT[3]?3:w>=CUT[2]?2:w>=CUT[1]?1:0;
+
+/* ---------- the chaplain's six actions (FM 1-05: nurture the living, care for the wounded, honor the dead; plus advising
+   the command on morals and morale, casualty notification, and the chaplain's own rest) ---------- */
+const ACTS=[
+  {id:'with',label:'Be with a unit',help:'You learn how heavy that unit is, and half of what was about to surface this turn eases.',unit:true,cost:0},
+  {id:'advise',label:'Advise the commander',help:"You argue the moral cost of the unit's next order. The commander may ignore you. If they then give an order the unit thinks is wrong, it weighs less.",unit:true,cost:0},
+  {id:'care',label:'Care for the wounded',help:'Only for a unit with wounded. Eases its stress, and the unit sees its wounded cared for.',unit:true,need:'wounded',cost:1},
+  {id:'honor',label:'Honor the dead',help:'A memorial for a unit with dead. Dead left unhonored add weight later.',unit:true,need:'dead',cost:1},
+  {id:'notify',label:'Go with the notification',help:"The names go home with a notification officer and you beside them. If nobody goes, a family hears it badly, and the unit hears about that.",unit:true,need:'toNotify',cost:1},
+  {id:'rest',label:'Rest',help:'The chaplain carries weight too: caring for the wounded, honoring the dead, the notifications and time with a heavy unit all add to it. Resting eases it, so the chaplain keeps all three tokens.',unit:false,cost:-3}
+];
+const AC=Object.fromEntries(ACTS.map(a=>[a.id,a]));
+
+/* ---------- the reasons the white cell reads out ---------- */
+const CARD={
+  did:['{U} is quiet about what it did. Some soldiers have stopped eating together.',"{U} hesitates: its soldiers don't trust that the order is right.",'Someone in {U} refuses the order outright and asks to see the chaplain.'],
+  failed:['{U} keeps going over what it could have done.','{U} second-guesses itself: its leaders check every step twice.',"{U}'s leaders freeze at the decision point, and someone else has to make the call."],
+  saw:["{U} has gone quiet after what it saw.","One soldier in {U} asks to see the chaplain and won't go forward until they do.","{U} keeps seeing it: two soldiers can't sleep and miss things on watch."],
+  unhonored:['{U} feels its dead were passed over.','{U} is angry that its dead were forgotten, and some of that anger is at the command.','{U} will not move until its dead are honored.']
+};
+const STANDING=['','{U} is still uneasy.','{U} is still carrying it: every order is slower to start.','{U} is close to breaking.'];
+const FOR={
+  with:'The chaplain was with {U} this turn: its soldiers had somewhere to put what happened.',
+  care:'{U} saw its wounded cared for.',
+  honor:'{U} held a memorial and can carry its dead with it.',
+  notify:'{U} knows its families were told with care.'
+};
+
+/* ---------- the four-turn demo: a fictional company in a fictional conflict ---------- */
+const DEMO={
+  units:['Ash Platoon','Birch Platoon','Cedar Platoon'],
+  turns:[
+    {title:'First Contact',story:'Night, at the river crossing. Ash Platoon is first across and takes fire. One soldier is killed and two are wounded. Birch Platoon, holding the bank, watches it happen and can do nothing. Cedar Platoon has been moving for two days without sleep.',
+     ev:{0:['loss'],1:['saw'],2:['rest']},next:'The commander argues that Ash Platoon pushes on to the market town at first light.'},
+    {title:'A Hard Order',story:'The market town. Ash Platoon is ordered to clear a street of houses quickly, and a family is caught in it. Several soldiers thought the order was wrong and followed it. Birch Platoon, on the far side, could not stop a crowd from turning on a captured fighter.',
+     ev:{0:['order','harm'],1:['fail'],2:['rest']},next:'The commander argues that Birch Platoon takes the bridge road while Ash Platoon holds the town.'},
+    {title:'Friendly Fire',story:'Dusk on the bridge road. In the confusion, Cedar Platoon fires on Birch Platoon. Two of Birch Platoon are hit, and one dies. Everyone in Cedar Platoon knows whose rounds they were.',
+     ev:{1:['loss','saw'],2:['ff']},next:'The commander argues that Cedar Platoon leads the night patrol so Birch Platoon can recover.'},
+    {title:'The Names Go Home',story:"A quiet day. The names of the dead have reached home, and word from home is reaching the platoons: messages, calls, and in Ash Platoon a letter that wasn't meant to arrive yet.",
+     ev:{0:['home','rest'],1:['home'],2:['home']},next:'The commander argues that the company is ready to move on the next town.'}
+  ]
+};
+
+/* ---------- the game (in memory only) ---------- */
+let G=null;          /* the current game */
+let view='table';    /* 'table' (the chaplain and the table) or 'white' (the white cell's own screen) */
+function newGame(demo,names){
+  G={demo,turn:1,phase:'report',cw:0,tokens:3,plan:[],log:[],ended:false,
+    units:names.map(n=>({name:n,w:0,pend:[],stress:0,dead:0,deadTurn:0,toNotify:0,notifyTurn:0,wounded:0,lvl:0,
+      causes:{did:0,failed:0,saw:0,unhonored:0},seen:null,advised:false,picks:[],reasons:[],events:[]}))};
+  G.log.push({turn:1});startReport();
+}
+const T=()=>G.log[G.log.length-1];
+const U=(s,u)=>s.replace(/\{U\}/g,u.name);
+
+function startReport(){
+  G.phase='report';
+  const d=G.demo&&DEMO.turns[G.turn-1];
+  G.units.forEach((u,i)=>{u.picks=d?(d.ev[i]||[]).slice():[];u.reasons=[]});
+}
+
+/* the table reports; moral weight is queued to surface later (half next turn, the rest the turn after) */
+function commitReport(){
+  const t=G.turn,rec=T();rec.reports=[];
+  for(const u of G.units){
+    const got=[];
+    for(const id of u.picks){
+      const e=EV[id];if(!e)continue;
+      let w=e.w||0,note='';
+      if(id==='order'&&u.advised){w=1;note=' (the chaplain had spoken to the commander, so it weighs less)'}
+      if(w){const a=Math.ceil(w/2),b=w-a;u.pend.push({amt:a,turn:t+1,kind:e.kind});if(b)u.pend.push({amt:b,turn:t+2,kind:e.kind})}
+      u.stress+=e.stress||0;
+      if(e.dead){u.dead+=e.dead;u.deadTurn=t;u.toNotify+=e.dead;u.notifyTurn=t}
+      if(e.wounded)u.wounded+=e.wounded;
+      got.push(e.label+note);u.events.push({turn:t,label:e.label});
+    }
+    u.advised=false;
+    rec.reports.push({unit:u.name,events:got});
+  }
+  G.tokens=G.cw>=8?1:G.cw>=5?2:3;G.plan=[];G.phase='chaplain';
+}
+
+/* the chaplain's choices this turn */
+const spent=()=>G.plan.reduce((s,p)=>s+1,0);
+function canDo(act,ui){
+  const a=AC[act];if(!a)return false;
+  if(spent()>=G.tokens)return false;
+  if(G.plan.some(p=>p.act===act&&p.unit===ui))return false;
+  if(a.unit){const u=G.units[ui];if(!u)return false;if(a.need&&!(u[a.need]>0))return false}
+  return true;
+}
+function argumentFor(u){
+  const known=u.seen&&u.seen.turn>=G.turn-1?`When I was with them on turn ${u.seen.turn} they were ${LEVELS[u.seen.lvl]}.`:
+    `I haven't been with them lately, but they have had ${u.events.filter(e=>e.turn>=G.turn-1).map(e=>e.label.toLowerCase()).join(', ')||'a quiet stretch'}.`;
+  return `"Before you decide what ${u.name} does next, know what they are carrying. ${known} Ask whether this order is one they can live with afterwards. If it has to happen, tell them why, and let me be with them after."`;
+}
+
+/* the white cell's turn: weight surfaces, levels are crossed, reasons are written */
+function resolve(){
+  const t=G.turn,rec=T();rec.actions=G.plan.map(p=>({act:AC[p.act].label,unit:p.unit!=null&&G.units[p.unit]?G.units[p.unit].name:''}));
+  rec.units=[];
+  let cwAdd=0;
+  for(const p of G.plan){
+    const a=AC[p.act],u=G.units[p.unit];cwAdd+=a.cost;
+    if(p.act==='with'&&u){u.withTurn=t;if(u.lvl>=2)cwAdd+=1}
+    if(p.act==='advise'&&u)u.advised=true;
+    if(p.act==='care'&&u){u.wounded=0;u.stress=Math.max(0,u.stress-1);u.reasons.push({dir:'for',text:U(FOR.care,u)})}
+    if(p.act==='honor'&&u){u.dead=0;u.reasons.push({dir:'for',text:U(FOR.honor,u)})}
+    if(p.act==='notify'&&u){u.toNotify=0;u.reasons.push({dir:'for',text:U(FOR.notify,u)})}
+  }
+  for(const u of G.units){
+    const r={unit:u.name,surfaced:0,cards:[]};
+    /* weight due this turn surfaces; the chaplain's presence eases half of it */
+    let due=u.pend.filter(p=>p.turn<=t);u.pend=u.pend.filter(p=>p.turn>t);
+    const withNow=u.withTurn===t;
+    const total=due.reduce((s,p)=>s+p.amt,0);let keep=withNow?Math.ceil(total/2):total;r.eased=total-keep;
+    for(const p of due){const amt=Math.min(p.amt,keep);keep-=amt;u.w+=amt;u.causes[p.kind]=(u.causes[p.kind]||0)+amt;r.surfaced+=amt}
+    if(withNow)u.reasons.push({dir:'for',text:U(FOR.with,u)});
+    /* dead left unhonored past the turn they fell add weight */
+    if(u.dead>0&&t>u.deadTurn){u.w+=1;u.causes.unhonored+=1;r.surfaced+=1;r.unhonored=true}
+    /* names that went home with nobody beside the notification officer */
+    if(u.toNotify>0&&t>u.notifyTurn){u.w+=1;u.stress+=1;u.toNotify=0;r.surfaced+=1;
+      u.reasons.push({dir:'against',text:`A family heard the news about ${u.name}'s dead badly, and the unit has heard about it.`})}
+    const lvl=levelOf(u.w);
+    if(lvl>u.lvl){
+      const top=Object.keys(u.causes).sort((a,b)=>u.causes[b]-u.causes[a])[0]||'saw';
+      const set=CARD[top]||CARD.saw;
+      for(let l=u.lvl+1;l<=lvl;l++)if(l===lvl)u.reasons.push({dir:'against',text:U(set[l-1],u),strong:l===3});
+      u.lvl=lvl;
+    }else if(lvl>=2&&r.surfaced===0)u.reasons.push({dir:'against',text:U(STANDING[lvl],u),strong:lvl===3});
+    else if(lvl>=1&&r.surfaced>0&&lvl===u.lvl)u.reasons.push({dir:'against',text:U(STANDING[lvl],u),strong:lvl===3});
+    if(u.stress>=3)u.reasons.push({dir:'against',text:`${u.name} is worn out: mistakes are more likely.`});
+    if(withNow)u.seen={turn:t,lvl:u.lvl};
+    u.stress=Math.max(0,u.stress-1);
+    r.w=u.w;r.lvl=u.lvl;if(!r.eased)delete r.eased;r.reasons=u.reasons.slice();rec.units.push(r);
+  }
+  G.cw=Math.max(0,G.cw+cwAdd+1);rec.cw=G.cw;
+  G.phase='white';
+}
+
+function nextTurn(){
+  G.turn++;G.log.push({turn:G.turn});startReport();
+}
+function endGame(){G.ended=true;G.phase='debrief'}
+
+/* ---------- drawing ---------- */
+const PH=[['report','Report'],['chaplain','Chaplain'],['white','White Cell'],['debrief','Debrief']];
+function phaseBar(){return `<ol class="phase" aria-label="Steps">${PH.map(([k,n])=>`<li class="${G&&G.phase===k?'now':''}"${G&&G.phase===k?' aria-current="step"':''}>${n}</li>`).join('')}</ol>`}
+function viewSeg(){
+  if(!G||G.phase==='debrief')return '';
+  return `<div class="btns"><span class="sub">Showing: <b>${view==='white'?"the white cell's view (numbers shown)":"the table's view (weight hidden)"}</b></span>
+    ${view==='white'?'<button type="button" class="btn" data-a="tableView">Back to the Table\'s View</button>':'<button type="button" class="btn" id="whiteBtn" data-a="whiteView">White Cell View</button>'}</div>`;
+}
+function wcLine(u){
+  if(view!=='white')return '';
+  const pend=u.pend.reduce((s,p)=>s+p.amt,0);
+  return `<p class="wc">White cell only: weight <b>${u.w}</b> (${LEVELS[levelOf(u.w)]}), <b>${pend}</b> still to surface, stress <b>${u.stress}</b>${u.dead?`, ${plural(u.dead,'dead','dead')} not yet honored`:''}${u.toNotify?`, ${u.toNotify} not yet notified`:''}.</p>`;
+}
+function knownLine(u){
+  if(u.seen)return `When the chaplain was last with them (turn ${u.seen.turn}): <b>${LEVELS[u.seen.lvl]}</b>.`;
+  return 'The chaplain hasn\'t been with them yet, so their weight is unknown.';
+}
+function draw(){
+  const P=$('play');if(!P)return;
+  if(!G){P.innerHTML=setupHtml();return}
+  const d=G.demo&&DEMO.turns[G.turn-1];
+  let h=phaseBar()+viewSeg();
+  if(G.phase==='report'){
+    h+=`<h3 class="phead" id="ph" tabindex="-1">Turn ${G.turn}: Report${d?`: ${esc(d.title)}`:''}</h3>`;
+    if(d)h+=`<p class="story">${esc(d.story)}</p><p class="sub">The demo has ticked what happened. Change anything you like.</p>`;
+    else h+=`<p class="sub">After this turn of your matrix game, tap what happened to each unit. Leave a unit blank if nothing did.</p>`;
+    h+=`<div class="units">${G.units.map((u,i)=>`<div class="unit"><h4>${esc(u.name)}</h4>${wcLine(u)}
+      <div class="chips" role="group" aria-label="What happened to ${esc(u.name)}">${EVENTS.map(e=>`<button type="button" class="chip" data-a="ev" data-u="${i}" data-e="${e.id}" aria-pressed="${u.picks.includes(e.id)}">${esc(e.label)}</button>`).join('')}</div></div>`).join('')}</div>
+      <div class="btns"><button type="button" class="btn primary" data-a="report">Done: To the Chaplain</button></div>`;
+  }else if(G.phase==='chaplain'){
+    const left=G.tokens-spent();
+    h+=`<h3 class="phead" id="ph" tabindex="-1">Turn ${G.turn}: The Chaplain</h3>
+      <p class="sub">The chaplain player decides where the chaplain's time goes this turn. One chaplain can't be everywhere.</p>
+      <div class="tokens" aria-label="${plural(left,'presence token','presence tokens')} left of ${G.tokens}">${Array.from({length:G.tokens},(_,i)=>`<span class="tok${i<left?' full':''}"></span>`).join('')}<span>${plural(left,'token','tokens')} left${G.tokens<3?`: the chaplain is tired, so this turn has ${G.tokens}, not 3`:''}</span></div>
+      <div class="units">${G.units.map(u=>`<div class="unit"><h4>${esc(u.name)}</h4><p class="meta">${knownLine(u)}${u.wounded?` Wounded: ${u.wounded}.`:''}${u.dead?` Dead not yet honored: ${u.dead}.`:''}${u.toNotify?` Names going home: ${u.toNotify}.`:''}</p>${wcLine(u)}</div>`).join('')}</div>
+      <div class="acts">${ACTS.map(a=>`<div class="act"><h4>${esc(a.label)}</h4><p>${esc(a.help)}</p><div class="chips">${
+        a.unit?G.units.map((u,i)=>`<button type="button" class="chip" data-a="do" data-x="${a.id}" data-u="${i}"${canDo(a.id,i)?'':' disabled'}>${esc(u.name)}</button>`).join('')
+        :`<button type="button" class="chip" data-a="do" data-x="${a.id}" data-u="-1"${canDo(a.id,-1)?'':' disabled'}>Rest this turn</button>`}</div></div>`).join('')}</div>
+      <h4>This Turn's Choices</h4>${G.plan.length?`<ul class="plan">${G.plan.map((p,k)=>`<li>${esc(AC[p.act].label)}${p.unit>=0?': '+esc(G.units[p.unit].name):''} <button type="button" class="btn sm" data-a="undo" data-k="${k}" aria-label="Take back: ${esc(AC[p.act].label)}${p.unit>=0?' for '+esc(G.units[p.unit].name):''}">Take Back</button></li>`).join('')}</ul>`:'<p class="sub">None yet.</p>'}
+      ${G.plan.filter(p=>p.act==='advise').map(p=>`<div class="arg"><b>The chaplain's argument to the commander about ${esc(G.units[p.unit].name)}</b> (read it to the table; the commander may ignore it):<br>${esc(argumentFor(G.units[p.unit]))}</div>`).join('')}
+      <div class="btns"><button type="button" class="btn primary" data-a="chap">Done: To the White Cell</button></div>`;
+  }else if(G.phase==='white'){
+    h+=`<h3 class="phead" id="ph" tabindex="-1">Turn ${G.turn}: The White Cell</h3>
+      <p class="sub">Read these out. Each one is a reason for or against that unit's next argument in your matrix game. Weigh them with the other reasons when you judge the argument, as you already do.</p>
+      <div class="units">${G.units.map((u,i)=>{const f=u.reasons.filter(r=>r.dir==='for'),a=u.reasons.filter(r=>r.dir==='against');
+        const net=f.length-a.reduce((s,r)=>s+(r.strong?2:1),0);
+        return `<div class="unit"><h4>${esc(u.name)}</h4>${wcLine(u)}${u.reasons.length?u.reasons.map(r=>`<div class="card ${r.dir}${r.strong?' strong':''}"><span class="tag">${r.dir==='for'?'Reason for':r.strong?'Strong reason against':'Reason against'}</span>${esc(r.text)}</div>`).join(''):'<p class="sub">No new reasons this turn.</p>'}
+          <p class="net">On balance: ${net>0?`${net} for`:net<0?`${-net} against`:'even'}.</p>
+          <div class="btns"><button type="button" class="btn sm" data-a="roll" data-u="${i}">Roll Two Dice</button></div><p class="roll" id="roll${i}" aria-live="polite"></p></div>`}).join('')}</div>
+      <p class="sub">Roll Two Dice is only a helper for a quick game: it needs 7 or more, one less for each reason for and one more for each reason against (two for a strong one). Your own matrix game's way of judging comes first.</p>
+      ${d?`<p class="story"><b>The next argument:</b> ${esc(d.next)}</p>`:''}
+      <div class="btns">${G.demo&&G.turn>=DEMO.turns.length?'':'<button type="button" class="btn primary" data-a="next">Next Turn</button>'}<button type="button" class="btn${G.demo&&G.turn>=DEMO.turns.length?' primary':''}" data-a="end">End and Debrief</button></div>`;
+  }else if(G.phase==='debrief'){
+    h+=debriefHtml();
+  }
+  P.innerHTML=h;
+}
+
+function setupHtml(){
+  return `<h3 class="phead" id="ph" tabindex="-1">Start</h3>
+    <p class="sub">Try the four-turn demo first, on your own or with a few people. It's a fictional company in a fictional conflict.</p>
+    <div class="btns"><button type="button" class="btn primary" data-a="demo">Play the Four-Turn Demo</button></div>
+    <h4>Your Own Matrix Game</h4>
+    <p class="sub">Name up to four of your game's actors as units. Leave a box empty to use fewer. Names aren't kept after you close the page.</p>
+    ${[0,1,2,3].map(i=>`<div class="field"><label for="un${i}">Unit ${i+1}</label><input type="text" id="un${i}" maxlength="40" autocomplete="off" value="${i<2?['First Unit','Second Unit'][i]:''}"></div>`).join('')}
+    <div class="btns"><button type="button" class="btn" data-a="own">Start With These Units</button></div>`;
+}
+
+function debriefText(){
+  const L=[];
+  L.push('The Chaplain Layer: debrief');
+  L.push(G.demo?'The four-turn demo.':'Your own matrix game.');
+  L.push('');
+  for(const rec of G.log){
+    if(!rec.reports)continue;
+    L.push(`Turn ${rec.turn}${G.demo&&DEMO.turns[rec.turn-1]?': '+DEMO.turns[rec.turn-1].title:''}`);
+    for(const r of rec.reports)L.push(`  ${r.unit}: ${r.events.length?r.events.join('; '):'nothing reported'}`);
+    if(rec.actions)L.push(`  The chaplain: ${rec.actions.length?rec.actions.map(a=>a.act+(a.unit?' ('+a.unit+')':'')).join('; '):'did nothing this turn'}`);
+    if(rec.units)for(const u of rec.units){
+      L.push(`  ${u.unit}: ${u.surfaced?`${u.surfaced} weight surfaced`:'nothing surfaced'}${u.eased?`, ${u.eased} eased by the chaplain`:''}, now ${u.w} (${LEVELS[u.lvl]})`);
+      for(const r of u.reasons)L.push(`    ${r.dir==='for'?'For':r.strong?'Strong against':'Against'}: ${r.text}`);
+    }
+    L.push('');
+  }
+  L.push('Where it stands');
+  for(const u of G.units){
+    const pend=u.pend.reduce((s,p)=>s+p.amt,0);
+    const c=Object.entries(u.causes).filter(([,v])=>v>0).map(([k,v])=>`${{did:'what they did',failed:"what they couldn't stop",saw:'what they saw',unhonored:'dead left unhonored'}[k]} ${v}`).join(', ');
+    L.push(`  ${u.name}: weight ${u.w} (${LEVELS[levelOf(u.w)]}), ${pend} still to surface. From: ${c||'nothing yet'}.`);
+  }
+  L.push(`  The chaplain's own weight: ${G.cw}.`);
+  L.push('');
+  L.push('Questions for the after-action review');
+  for(const q of QUESTIONS)L.push('  - '+q);
+  return L.join('\n');
+}
+const QUESTIONS=[
+  "Where did each unit's weight come from, and when did it show up?",
+  "Where did the chaplain's time go, and what was left undone?",
+  "Which reasons changed how an argument turned out?",
+  "When did the commander hear the chaplain's advice, and what would earlier have changed?",
+  "What did the families at home hear, and how did that reach back into the units?",
+  "Who cared for the chaplain?"
+];
+function debriefHtml(){
+  const rows=[];
+  for(const rec of G.log){
+    if(!rec.reports)continue;
+    rows.push(`<li><b>Turn ${rec.turn}${G.demo&&DEMO.turns[rec.turn-1]?': '+esc(DEMO.turns[rec.turn-1].title):''}.</b> ${rec.reports.map(r=>`${esc(r.unit)}: ${r.events.length?esc(r.events.join('; ')):'nothing'}`).join('. ')}.
+      ${rec.actions?`<br><span class="mute">The chaplain: ${rec.actions.length?esc(rec.actions.map(a=>a.act+(a.unit?' ('+a.unit+')':'')).join('; ')):'nothing this turn'}.</span>`:''}
+      ${rec.units?`<br>${rec.units.filter(u=>u.surfaced||u.reasons.length).map(u=>`${esc(u.unit)}: ${u.surfaced?`${u.surfaced} weight surfaced, now ${LEVELS[u.lvl]}`:`now ${LEVELS[u.lvl]}`}`).join('. ')||'Nothing surfaced.'}`:''}</li>`);
+  }
+  return `<h3 class="phead" id="ph" tabindex="-1">Debrief</h3>
+    <p class="sub">No score. This is where each unit's weight came from, what the chaplain chose, and what changed.</p>
+    <ol class="timeline">${rows.join('')||'<li>No turns were finished.</li>'}</ol>
+    <h4>Where It Stands</h4>
+    <div class="units">${G.units.map(u=>{const pend=u.pend.reduce((s,p)=>s+p.amt,0);
+      return `<div class="unit"><h4>${esc(u.name)}</h4><p class="meta">Weight ${u.w}: <b>${LEVELS[levelOf(u.w)]}</b>. ${pend?`${pend} more would still surface.`:'Nothing more is waiting to surface.'}</p></div>`}).join('')}</div>
+    <p class="sub">The chaplain's own weight ended at ${G.cw}.</p>
+    <h4>Questions for the After-Action Review</h4>
+    <ul>${QUESTIONS.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>
+    <div class="btns"><button type="button" class="btn primary" data-a="save">Save the Debrief as Text</button><button type="button" class="btn" id="againBtn" data-a="again">Start Again</button></div>
+    <p class="sub" id="saveOut" aria-live="polite"></p>`;
+}
+
+function focusHead(){const h=$('ph');if(h)try{h.focus({preventScroll:false})}catch(e){}}
+function after(msg){draw();focusHead();if(msg)say(msg)}
+
+let whiteArmed=0;
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest&&ev.target.closest('#play [data-a]');if(!b)return;
+  const a=b.dataset.a,i=+b.dataset.u;
+  if(a==='demo'){newGame(true,DEMO.units);after('Turn 1. Report what happened.');return}
+  if(a==='own'){const names=[0,1,2,3].map(k=>($('un'+k)||{}).value||'').map(s=>s.trim().slice(0,40)).filter(Boolean);
+    if(!names.length){const m=$('playMsg');m.textContent='Name at least one unit first.';reveal(m);return}
+    newGame(false,names);after('Turn 1. Report what happened.');return}
+  if(!G)return;
+  if(a==='ev'){const u=G.units[i];if(!u)return;const e=b.dataset.e;u.picks=u.picks.includes(e)?u.picks.filter(x=>x!==e):[...u.picks,e];
+    b.setAttribute('aria-pressed',String(u.picks.includes(e)));return}
+  if(a==='report'){commitReport();after(`The chaplain has ${plural(G.tokens,'token','tokens')} this turn.`);return}
+  if(a==='do'){const x=b.dataset.x;if(!canDo(x,i))return;G.plan.push({act:x,unit:i});draw();
+    const nb=document.querySelector(`#play [data-a="do"][data-x="${x}"]:not([disabled])`)||document.querySelector('#play [data-a="chap"]');if(nb)nb.focus();
+    say(`${AC[x].label}${i>=0?': '+G.units[i].name:''}. ${plural(G.tokens-spent(),'token','tokens')} left.`);return}
+  if(a==='undo'){G.plan.splice(+b.dataset.k,1);draw();say(`Taken back. ${plural(G.tokens-spent(),'token','tokens')} left.`);const c=document.querySelector('#play [data-a="chap"]');if(c)c.focus();return}
+  if(a==='chap'){resolve();after('The white cell reads out the reasons.');return}
+  if(a==='roll'){const u=G.units[i];if(!u)return;const f=u.reasons.filter(r=>r.dir==='for').length,ag=u.reasons.filter(r=>r.dir==='against').reduce((s,r)=>s+(r.strong?2:1),0);
+    const need=clamp(7-f+ag,2,12),d1=1+Math.floor(Math.random()*6),d2=1+Math.floor(Math.random()*6),ok=d1+d2>=need;
+    const o=$('roll'+i);if(o)o.textContent=`Needs ${need} or more. Rolled ${d1} and ${d2}: ${d1+d2}. ${u.name}'s argument ${ok?'succeeds':'fails'}.`;return}
+  if(a==='next'){nextTurn();after(`Turn ${G.turn}. Report what happened.`);return}
+  if(a==='end'){endGame();after('Debrief.');return}
+  if(a==='save'){saveFile(`chaplain-layer-debrief-turn-${G.turn}.txt`,new Blob([debriefText()],{type:'text/plain'}),$('saveOut'));return}
+  if(a==='again'){G=null;view='table';after('Start.');return}
+  if(a==='whiteView'){
+    if(!whiteArmed){b.textContent='Tap Again: White Cell Only';whiteArmed=setTimeout(()=>{whiteArmed=0;const w=$('whiteBtn');if(w)w.textContent='White Cell View'},3000);say('This shows the hidden weight. Tap again only if you are the white cell.');return}
+    clearTimeout(whiteArmed);whiteArmed=0;view='white';after("The white cell's view. Numbers are shown.");return}
+  if(a==='tableView'){view='table';after("The table's view. The weight is hidden.");return}
+});
+APP.onStart=()=>draw();
+
+/* ==== APP CODE END ==== */
+
+start();
+})();
+</script>
+</body>
+</html>

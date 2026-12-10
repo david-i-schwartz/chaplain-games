@@ -1,0 +1,92 @@
+{
+ "code": "ROBIN",
+ "name": "Robin, Warrior Chaplain",
+ "tagline": "Gear up a warrior chaplain for battle. Then report for the first mission, where none of it is what the job needs.",
+ "version": "0.1",
+ "date": "9 Dec 2026",
+ "accent": "#8A3324",
+ "features": {
+  "board": false,
+  "picture": false,
+  "edit": false,
+  "progress": false,
+  "project": false,
+  "export": false
+ },
+ "learn": [
+  {
+   "topic": "Chaplains don’t carry weapons",
+   "links": [
+    {
+     "title": "AR 165-1, Army Chaplain Corps Activities (paras 3-1f, 4-1c)",
+     "url": "https://www.dinfos.dma.mil/Portals/66/Documents/Academics/Chaplain/r165_1.pdf",
+     "source": "Department of the Army, 2015"
+    },
+    {
+     "title": "Geneva Convention I (1949), Article 24",
+     "url": "https://cil.nus.edu.sg/wp-content/uploads/2022/07/1949-Geneva-Convention-I.pdf",
+     "source": "NUS Centre for International Law"
+    }
+   ]
+  },
+  {
+   "topic": "What Army chaplains do",
+   "links": [
+    {
+     "title": "You don’t know what you don’t know about the U.S. Army Chaplain Corps",
+     "url": "https://www.army.mil/article/173555/you_dont_know_what_you_dont_know_about_the_u_s_army_chaplain_corps",
+     "source": "Seppala, army.mil, 2016"
+    },
+    {
+     "title": "UMTs learn to handle trauma, care for selves during training at Fort Cavazos",
+     "url": "https://www.army.mil/article/283722/umts_learn_to_handle_trauma_care_for_selves_during_training_at_fort_cavazos",
+     "source": "army.mil, 2025"
+    },
+    {
+     "title": "The essential role of Army chaplains in spiritual readiness",
+     "url": "https://www.army.mil/article/287988/the_essential_role_of_army_chaplains_in_spiritual_readiness",
+     "source": "army.mil, 2025"
+    }
+   ]
+  },
+  {
+   "topic": "Keeping a confidence",
+   "links": [
+    {
+     "title": "Chaplain confidentiality: “Go tell it to the chaplain”",
+     "url": "https://www.army.mil/article/274584/chaplain_confidentiality_go_tell_it_to_the_chaplain",
+     "source": "Stamps, army.mil, 2024"
+    }
+   ]
+  },
+  {
+   "topic": "Red Cross messages",
+   "links": [
+    {
+     "title": "Emergency Service Messages there when you need them",
+     "url": "https://www.army.mil/article/218908/emergency_service_messages_there_when_you_need_them",
+     "source": "Ravenstein, army.mil, 2019"
+    }
+   ]
+  },
+  {
+   "topic": "The after-action review",
+   "links": [
+    {
+     "title": "Foundations of the After Action Review Process (ARI Special Report 42)",
+     "url": "https://apps.dtic.mil/sti/pdfs/ADA368651.pdf",
+     "source": "Morrison and Meliza, 1999"
+    }
+   ]
+  }
+ ],
+ "changes": [
+  "0.1, 9 Dec 2026: first draft for S. Katz and Robin Franklin to try. The Armory, one mission of three meetings, and the after-action review."
+ ],
+ "credits": [
+  "Idea by S. Katz, Dave Schwartz and Robin Franklin. Built by Dave Schwartz with Claude.",
+  "The game’s words, people and places were drafted with Claude for S. Katz and Robin Franklin to correct. Robin, the chaplain you play, is named for Robin Franklin; everyone else in the game is made up.",
+  "Design notes on real-time silence and pacing: Ben Kalb, 2023.",
+  "All art is drawn in code for this game. No sound, fonts or pictures from anywhere else."
+ ]
+}

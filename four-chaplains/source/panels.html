@@ -1,0 +1,102 @@
+    <details class="group" id="playSec" data-ui="playSec" open>
+      <summary><h2>Play <button type="button" class="q" aria-expanded="false" aria-controls="t-play" aria-label="Help: play">?</button></h2></summary>
+      <div class="tip" id="t-play" hidden>
+        <p>This is the game. You play the four chaplains in turn, on the night their ship sank.</p>
+        <ul>
+          <li><b>In each scene</b>, men come to you. Choose who to go to, then one thing to do: give something you carry, stay with him, pray, say nothing and hold on, or point the way.</li>
+          <li><b>What you carry</b> only goes down. Nothing comes back.</li>
+          <li><b>The deck tilts</b> a little more all the time, whatever you choose.</li>
+          <li><b>There is no score.</b> At the end you see your night written out, with the history and three questions.</li>
+        </ul>
+      </div>
+
+      <div id="fcStart">
+        <p class="fc-lead">North Atlantic, just after midnight, 3 February 1943. The army transport Dorchester is carrying about 900 men to Greenland. A torpedo has just hit it.</p>
+        <p>You are the four army chaplains on board, one scene at a time: a Methodist minister, a rabbi, a minister of the Reformed Church in America and a Catholic priest. Choose who you go to and what you do. Nothing you choose changes how the night ends.</p>
+        <p class="warn">This game depicts the deaths of real people. Of the men aboard the Dorchester, 230 survived. Play it when you have time to sit with it afterwards.</p>
+        <p class="sub fc-draft">Draft 0.1 for S. Katz to try. Please don’t pass it on yet.</p>
+        <div class="btns"><button type="button" class="btn primary" id="fcBegin">Begin</button></div>
+      </div>
+
+      <div id="fcGame" hidden>
+        <p class="fc-goal" id="fcGoalBox"><span>Goal</span><b id="fcGoal">Get to the boats.</b></p>
+        <svg id="fcScene" viewBox="0 0 360 200" role="img" aria-labelledby="fcSceneTitle"><title id="fcSceneTitle"></title></svg>
+        <h3 class="fc-where" id="fcWhere"></h3>
+        <p class="fc-who" id="fcWho"></p>
+        <p class="fc-intro" id="fcIntro"></p>
+        <div class="fc-carry" id="fcCarry"><h3>What You Carry</h3><ul id="fcCarryList"></ul></div>
+
+        <div id="fcBeat">
+          <p class="fc-say" id="fcSay"></p>
+          <div class="fc-men" id="fcMen"></div>
+          <div id="fcActs" hidden>
+            <h3>What Do You Do?</h3>
+            <div class="fc-acts" role="group" aria-label="What do you do?">
+              <button type="button" class="btn" data-act="give" aria-expanded="false" aria-controls="fcSub">Give</button>
+              <button type="button" class="btn" data-act="stay">Stay with him</button>
+              <button type="button" class="btn" data-act="pray" aria-expanded="false" aria-controls="fcSub">Pray</button>
+              <button type="button" class="btn" data-act="silent">Say nothing and hold on</button>
+              <button type="button" class="btn" data-act="point">Point the way</button>
+            </div>
+            <div class="fc-sub" id="fcSub" hidden></div>
+          </div>
+          <div class="fc-result" id="fcResult" hidden></div>
+          <div class="btns" id="fcNextBox" hidden><button type="button" class="btn primary" id="fcNext">Go On</button></div>
+        </div>
+
+        <div class="fc-quiet" id="fcQuiet" hidden></div>
+        <div class="btns" id="fcLinkBox" hidden><button type="button" class="btn primary" id="fcLink">Link Arms</button></div>
+        <div class="btns" id="fcAfterBox" hidden><button type="button" class="btn primary" id="fcAfter">Continue</button></div>
+        <div class="fc-leave" id="fcLeaveBox"><button type="button" class="btn sm" id="fcLeave">Leave the Game</button></div>
+      </div>
+
+      <div id="fcEnd" hidden>
+        <h3>What Happened</h3>
+        <div class="fc-hist" id="fcHist"></div>
+        <h3>Your Night</h3>
+        <p class="sub">Who you went to, what you did, and what he did next. There is no count.</p>
+        <div id="fcRecList"></div>
+        <h3>Questions to Take With You</h3>
+        <ol class="fc-qs">
+          <li>What did you want the game to let you do, and what did you feel when it wouldn’t?</li>
+          <li>When does giving yourself away serve the person in front of you, and when does it cost them a chaplain tomorrow?</li>
+          <li>Four traditions, one deck: what did it ask of you to pray in someone else’s words, or to stay silent in yours?</li>
+        </ol>
+        <label for="fcNotes"><b>Your notes</b> <span class="sub">(kept only until you close this page, unless you save them)</span></label>
+        <textarea id="fcNotes" rows="6"></textarea>
+        <div class="btns">
+          <button type="button" class="btn primary" id="fcSave">Save as Text</button>
+          <button type="button" class="btn" id="fcAgain">Play Again</button>
+        </div>
+        <p class="sub" id="fcSaveMsg" aria-live="polite"></p>
+      </div>
+    </details>
+
+    <details class="group" id="howSec" data-ui="howSec">
+      <summary><h2>How to Play</h2></summary>
+      <ul class="sub">
+        <li>There are five scenes, about eight minutes in all. You are one chaplain in each of the first four, and all four in the last.</li>
+        <li>In each scene, men come to you one or two at a time. Tap the man you go to. The other one goes on without you.</li>
+        <li>Then choose one thing to do. <b>Give</b> hands over something on your list. <b>Stay with him</b> means others pass you by. <b>Pray</b> lets you pray in your own words or in his. <b>Say nothing and hold on</b> is just that. <b>Point the way</b> sends him to a boat or a raft you won’t take.</li>
+        <li>The men answer in what they do next: they move, freeze, refuse, or go over the side.</li>
+        <li>The goal at the top starts as “Get to the boats.” Watch what happens to it.</li>
+        <li>There is no score and no Game Over. At the end you read the history, your night written out, and three questions. You can write notes and save everything as a text file.</li>
+      </ul>
+    </details>
+
+    <details class="group" id="groupSec" data-ui="groupSec">
+      <summary><h2>For Groups</h2></summary>
+      <ul class="sub">
+        <li>Play on one screen everyone can see. Decide each move together, or pass the phone so each person plays one chaplain.</li>
+        <li>Stop when the goal changes and ask: what did you want to happen? What did you feel when it didn’t?</li>
+        <li>Play twice, once praying in your own words and once in theirs, and compare the two nights.</li>
+        <li>For Four Chaplains Day (3 February), play it before or after the service, and read “What Happened” aloud.</li>
+        <li>Use Save as Text to bring your night and notes to supervision or a group.</li>
+        <li>Nothing is kept. When the page closes, your night and notes are gone unless you saved them.</li>
+      </ul>
+    </details>
+
+    <details class="group" id="histSec" data-ui="histSec">
+      <summary><h2>Learn the History</h2></summary>
+      <div class="sub fc-hist" id="fcHistRef"></div>
+    </details>

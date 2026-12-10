@@ -1,0 +1,35 @@
+/* Sitting Still's own parts: the Leave button, the urges, the replies, the practice button and Hold to Breathe */
+.ib.still-leave{width:auto;padding:0 14px;font-weight:800;font-size:16px;margin-left:auto}
+.ib.still-leave.hide{display:none}
+#st{position:fixed;z-index:2;pointer-events:none;color:var(--ink);--you:#55657f;--them:#8a5f7b;--other:#6d7457}
+#st[hidden]{display:none}
+/* 0.3: everything that is yours (urges, replies, the breath) is in your colour, and the words of the person you visit are
+   drawn in a bubble that points to them. The buttons are placed in pixels by place(), so nothing covers the two people */
+#chips{position:absolute;inset:0}
+.chip{position:absolute;pointer-events:auto;min-height:44px;min-width:44px;padding:8px 14px;border-radius:22px;border:2px solid var(--you);
+  background:var(--panel);color:var(--ink);font-size:16px;font-weight:700;line-height:1.25;transform-origin:center;box-sizing:border-box;
+  transform:translate(-50%,-50%) scale(var(--s,1));opacity:var(--o,1);box-shadow:0 2px 0 var(--you)}
+.chip:focus-visible,.rb:focus-visible,.tb:focus-visible,#breatheB:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#replies{position:absolute;pointer-events:auto;display:flex;flex-direction:column;gap:8px}
+#replies[hidden],#tut[hidden]{display:none}
+#replyLab{margin:0;font-size:14px;font-weight:800;color:var(--you)}
+.rb{min-height:48px;border-radius:22px;border:2px solid var(--you);background:var(--panel);color:var(--ink);font-weight:700;font-size:16px;padding:6px 12px;
+  box-shadow:0 2px 0 var(--you)}
+#tut{position:absolute;pointer-events:auto}
+.tb{width:100%;min-height:52px;border-radius:16px;border:2px solid var(--btn);background:var(--btn);color:var(--btnInk);font-weight:800;font-size:18px;padding:6px 14px}
+#breatheB{position:absolute;pointer-events:auto;min-height:52px;border-radius:26px;border:2px solid var(--you);background:var(--you);color:#fff;font-weight:800;font-size:18px;
+  padding:0 10px;box-sizing:border-box;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#breatheB.on{background:var(--panel);color:var(--ink)}
+@media (prefers-color-scheme:dark){#st{--you:#9fb0d4;--them:#d3a4c2;--other:#b8c09a}#breatheB{color:#1d1f27}}
+/* the ending */
+.tl{position:relative;height:34px;border-radius:10px;background:var(--line);margin:8px 0 4px}
+.tl i{position:absolute;top:5px;width:6px;height:24px;border-radius:3px;margin-left:-3px}
+.tl i.u{background:#c2410c}.tl i.l{background:var(--ink)}.tl i.b{background:var(--accent);opacity:.55;top:11px;height:12px;width:12px;border-radius:6px;margin-left:-6px}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--muted);margin:0 0 10px}
+.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.facts{margin:0 0 10px;padding-left:20px}.facts li{margin:0 0 6px}
+.said{margin:0 0 10px;padding-left:20px}.said li{margin:0 0 6px;font-style:italic}
+#saveMsg{min-height:1.2em;margin:0 0 8px}
+.scenes .b{text-align:left;display:block;width:100%;margin:0 0 10px}
+.scenes .b small{display:block;font-weight:500;font-size:15px;margin-top:3px}
+@media (prefers-color-scheme:dark){.tl i.u{background:#fdba74}}
