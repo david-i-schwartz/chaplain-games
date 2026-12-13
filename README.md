@@ -13,7 +13,7 @@ Small single-file games about chaplaincy, made by Sandra Katz and Dave Schwartz 
 | [Need to Know](need-to-know/) | 0.1 | 9 Dec 2026 | Private draft |
 | [Naming the Weight](naming-the-weight/) | 0.1 | 9 Dec 2026 | Private draft |
 | [The Four Chaplains](four-chaplains/) | 0.1 | 9 Dec 2026 | Private draft |
-| [Robin, Warrior Chaplain](robin-warrior-chaplain/) | 0.1 | 9 Dec 2026 | Private draft |
+| [Robin, Warrior Chaplain](robin-warrior-chaplain/) | 0.1.1 | 13 Dec 2026 | Public at github.com/david-i-schwartz/robin-warrior-chaplain |
 | [Six at the Scene](six-at-the-scene/) | 0.1 | 9 Dec 2026 | Private draft |
 | [The Chaplain Layer](chaplain-layer/) | 0.1 | 9 Dec 2026 | Private draft |
 
@@ -36,6 +36,6 @@ Small single-file games about chaplaincy, made by Sandra Katz and Dave Schwartz 
 
 ## Going public
 
-This repository is private. A game goes public only once Sandra approves it, and then it is copied to a public site. The one exception, Dave's decision on 10 Dec 2026, is Sitting Still. Its public copy is its own repository, david-i-schwartz/sitting-still, so none of the other games are in a public history.
+This repository is private. A game goes public only once Sandra approves it, and then it is copied to a public site. The one exception, Dave's decision on 10 Dec 2026, is Sitting Still. Its public copy is its own repository, david-i-schwartz/sitting-still. On 13 Dec 2026 Dave added Robin, Warrior Chaplain, with Sandra's okay; its public copy is david-i-schwartz/robin-warrior-chaplain. Each public game has its own repository, so none of the other games are in a public history.
 
 The house rules for these apps (one HTML file, no network calls, phone first, plain words, everything stays in the browser) are the same as for Dave's other single-file apps.
