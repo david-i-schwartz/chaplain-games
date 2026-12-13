@@ -13,7 +13,7 @@ Small single-file games about chaplaincy, made by Sandra Katz and Dave Schwartz 
 | [Need to Know](need-to-know/) | 0.1 | 9 Dec 2026 | Private draft |
 | [Naming the Weight](naming-the-weight/) | 0.1 | 9 Dec 2026 | Private draft |
 | [The Four Chaplains](four-chaplains/) | 0.1 | 9 Dec 2026 | Private draft |
-| [Robin, Warrior Chaplain](robin-warrior-chaplain/) | 0.1 | 9 Dec 2026 | Private draft |
+| [Robin Franklin, Action Chaplain](robin-franklin-action-chaplain/) | 0.2 | 13 Dec 2026 | Private draft |
 | [Six at the Scene](six-at-the-scene/) | 0.1 | 9 Dec 2026 | Private draft |
 | [The Chaplain Layer](chaplain-layer/) | 0.1 | 9 Dec 2026 | Private draft |
 
@@ -24,7 +24,7 @@ Small single-file games about chaplaincy, made by Sandra Katz and Dave Schwartz 
 - **Need to Know:** Idea by Sandra Katz and Dave Schwartz. Built by Dave Schwartz with Claude.
 - **Naming the Weight:** Idea by S. Katz. Built by Dave Schwartz with Claude.
 - **The Four Chaplains:** Idea by S. Katz and Dave Schwartz. Built by Dave Schwartz with Claude.
-- **Robin, Warrior Chaplain:** Idea by S. Katz, Dave Schwartz and Robin Franklin. Built by Dave Schwartz with Claude.
+- **Robin Franklin, Action Chaplain:** Idea by S. Katz, Dave Schwartz and Robin Franklin. Built by Dave Schwartz with Claude.
 - **Six at the Scene:** Idea by S. Katz. Built by Dave Schwartz with Claude.
 - **The Chaplain Layer:** Idea by Dave Schwartz and S. Katz. Built by Dave Schwartz with Claude. Thanks to Ed McGrady for his advice.
 
