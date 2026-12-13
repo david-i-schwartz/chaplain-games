@@ -175,7 +175,8 @@
  ],
  "changes": [
   "0.2, 13 Dec 2026: renamed Robin Franklin, Action Chaplain (was Robin, Warrior Chaplain), and moved onto Manifest 1.13. Play unchanged.",
-  "0.1, 9 Dec 2026: first draft for S. Katz and Robin Franklin to try. The Armory, one mission of three meetings, and the after-action review."
+  "0.1.1, 13 Dec 2026: the first public version. The same game as 0.1, without the note that asked testers not to pass it on.",
+  "0.1, 9 Dec 2026: the first version. The Armory, one mission of three meetings, and the after-action review."
  ],
  "credits": [
   "Idea by S. Katz, Dave Schwartz and Robin Franklin. Built by Dave Schwartz with Claude.",
@@ -837,7 +838,6 @@ button.hh-s:not(.hh-w){padding:0;font-size:20px}
    Nothing the player does or types is kept in the browser: the game lives in memory until the page closes,
    and the review leaves the device only if the player saves it as a text file. */
 const B=$('rbBody'),HEAD=$('gameHead'),GAME_EL=$('game');
-const DRAFT='Draft for S. Katz and Robin Franklin to try. Please don’t pass it on yet.';
 const fmt=n=>n.toLocaleString('en-US');
 const head=t=>{const q=HEAD.querySelector('.q');HEAD.textContent=t+' ';if(q)HEAD.appendChild(q)};
 
@@ -1187,8 +1187,7 @@ function aar(){
 }
 function startScreen(){
   newGame();GAME_EL.className='group';head('Before You Start');
-  B.innerHTML=`<p class="rb-draft">${esc(DRAFT)}</p>
-  <div class="rb-warn"><b>Content note:</b> this game touches on a death in a family, a vehicle accident with an injured soldier, and guilt. No one dies on screen.</div>
+  B.innerHTML=`<div class="rb-warn"><b>Content note:</b> this game touches on a death in a family, a vehicle accident with an injured soldier, and guilt. No one dies on screen.</div>
   <p class="rb-say">Robin is a new chaplain, about to join a battalion. First, the Armory: gear up for battle. Then the first mission.</p>
   <p class="sub">About twelve minutes. No sound. Nothing you do or type leaves this device.</p>
   <div class="btns"><button type="button" class="btn primary" data-a="armory">Enter the Armory</button></div>`;
