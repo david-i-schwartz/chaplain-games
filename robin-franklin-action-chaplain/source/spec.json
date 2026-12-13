@@ -1,8 +1,8 @@
 {
  "code": "ROBIN",
- "name": "Robin, Warrior Chaplain",
- "tagline": "Gear up a warrior chaplain for battle. Then report for the first mission, where none of it is what the job needs.",
- "version": "0.1.1",
+ "name": "Robin Franklin, Action Chaplain",
+ "tagline": "Gear up an action-hero chaplain for battle. Then report for the first mission, where none of it is what the job needs.",
+ "version": "0.2",
  "date": "13 Dec 2026",
  "accent": "#8A3324",
  "features": {
@@ -81,6 +81,7 @@
   }
  ],
  "changes": [
+  "0.2, 13 Dec 2026: renamed Robin Franklin, Action Chaplain (was Robin, Warrior Chaplain), and moved onto Manifest 1.13. Play unchanged.",
   "0.1.1, 13 Dec 2026: the first public version. The same game as 0.1, without the note that asked testers not to pass it on.",
   "0.1, 9 Dec 2026: the first version. The Armory, one mission of three meetings, and the after-action review."
  ],
