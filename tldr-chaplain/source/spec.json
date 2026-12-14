@@ -3,23 +3,58 @@
  "code": "TLDR",
  "name": "TLDR Chaplain",
  "tagline": "The Five Minute Chaplain. Walk into a hospital room, pick a bubble, and see how the person in the bed answers.",
- "version": "0.1",
+ "version": "0.2",
  "date": "14 December 2026",
  "accent": "#4F6D7A",
  "story": "The Five Minute Chaplain. You’re the chaplain, and you have five minutes. Walk into a hospital room, pick what to do from the bubbles over your head, and see how the person in the bed answers. Some bubbles are just wrong. Three steps, one visit.",
  "canvasLabel": "A hospital room: a chaplain beside a patient in bed, with a window, a door and a clock.",
  "playLabel": "Start a Visit",
- "hud": { "progress": { "label": "Step 1 of 3", "aria": "How far into the visit you are" } },
- "look": {
-  "light": { "bg": "#eef0ea", "panel": "#fbfbf8", "ink": "#24272e", "muted": "#5b606b", "accent": "#3f5d6a", "btn": "#36515d", "btnInk": "#fbfbf8",
-   "line": "rgba(36,39,46,.2)", "pad": "rgba(251,251,248,.94)", "padInk": "#24272e", "padLine": "rgba(36,39,46,.4)" },
-  "dark": { "bg": "#1c1f26", "panel": "#262a33", "ink": "#eceef2", "muted": "#b3b8c4", "accent": "#9cc3d2", "btn": "#bcd6e0", "btnInk": "#1c1f26",
-   "line": "rgba(236,238,242,.2)", "pad": "rgba(38,42,51,.94)", "padInk": "#eceef2", "padLine": "rgba(236,238,242,.4)" }
+ "hud": {
+  "progress": {
+   "label": "Step 1 of 3",
+   "aria": "How far into the visit you are"
+  }
  },
- "controls": { "stick": false, "buttons": [] },
+ "look": {
+  "light": {
+   "bg": "#eef0ea",
+   "panel": "#fbfbf8",
+   "ink": "#24272e",
+   "muted": "#5b606b",
+   "accent": "#3f5d6a",
+   "btn": "#36515d",
+   "btnInk": "#fbfbf8",
+   "line": "rgba(36,39,46,.2)",
+   "pad": "rgba(251,251,248,.94)",
+   "padInk": "#24272e",
+   "padLine": "rgba(36,39,46,.4)"
+  },
+  "dark": {
+   "bg": "#1c1f26",
+   "panel": "#262a33",
+   "ink": "#eceef2",
+   "muted": "#b3b8c4",
+   "accent": "#9cc3d2",
+   "btn": "#bcd6e0",
+   "btnInk": "#1c1f26",
+   "line": "rgba(236,238,242,.2)",
+   "pad": "rgba(38,42,51,.94)",
+   "padInk": "#eceef2",
+   "padLine": "rgba(236,238,242,.4)"
+  }
+ },
+ "controls": {
+  "stick": false,
+  "buttons": []
+ },
  "orientation": "both",
- "layout": { "deck": 0, "float": 0, "keys": 0 },
+ "layout": {
+  "deck": 0,
+  "float": 0,
+  "keys": 0
+ },
  "changes": [
+  "Version 0.2, 14 December 2026. The visit branches: asking about her hip or asking if now is a good time take you down different paths, which can meet again, and the visit ends one of two ways. Wrong bubbles still grey out. How far Joan opens up now sets how far the blinds open and how far she sits up.",
   "Version 0.1, 14 December 2026. The first draft: one visit to Joan in a hospital bed, in three steps of three bubbles. Wrong bubbles grey out and Joan answers, shaking her head; the right one moves the visit on, and the room changes with each answer."
  ],
  "credits": [

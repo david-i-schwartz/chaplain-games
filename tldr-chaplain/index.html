@@ -15,7 +15,7 @@
  "code": "TLDR",
  "name": "TLDR Chaplain",
  "tagline": "The Five Minute Chaplain. Walk into a hospital room, pick a bubble, and see how the person in the bed answers.",
- "version": "0.1",
+ "version": "0.2",
  "date": "14 December 2026",
  "accent": "#4F6D7A",
  "story": "The Five Minute Chaplain. You’re the chaplain, and you have five minutes. Walk into a hospital room, pick what to do from the bubbles over your head, and see how the person in the bed answers. Some bubbles are just wrong. Three steps, one visit.",
@@ -71,6 +71,7 @@
  },
  "make": null,
  "changes": [
+  "Version 0.2, 14 December 2026. The visit branches: asking about her hip or asking if now is a good time take you down different paths, which can meet again, and the visit ends one of two ways. Wrong bubbles still grey out. How far Joan opens up now sets how far the blinds open and how far she sits up.",
   "Version 0.1, 14 December 2026. The first draft: one visit to Joan in a hospital bed, in three steps of three bubbles. Wrong bubbles grey out and Joan answers, shaking her head; the right one moves the visit on, and the room changes with each answer."
  ],
  "credits": [
@@ -273,7 +274,7 @@ body.low .tl-bub{font-size:15px}
 <p id="live" class="sr" aria-live="polite"></p>
 <noscript><p style="position:fixed;inset:0;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;padding:24px;text-align:center">This game needs JavaScript. Open it in a web browser.</p></noscript>
 <script>
-/* TLDR: TLDR Chaplain 0.1. Made with Manifest 1.13.1 (game core 0.5).
+/* TLDR: TLDR Chaplain 0.2. Made with Manifest 1.13.1 (game core 0.5).
    The core parts below are shared by every game the generator makes; the game's own code is between the APP CODE markers. */
 (()=>{
 'use strict';
@@ -897,21 +898,31 @@ const CONFIG = {
 };
 
 /* ---------- the visit: every word is here, so it can be read and corrected in one place ----------
-   Each step has three bubbles. A bubble with "next" moves the visit to that step (null ends it); a bubble without one
-   greys out and she answers. "said" is what the chaplain says aloud when a right bubble is picked.
-   "mood" moves her face (-1 to 1); "after" is what the chaplain does next ('sit' or 'lean'). */
+   The visit is a small tree. Each step has three bubbles:
+   - a bubble with "next" moves the visit to that step;
+   - a bubble with "end" ends the visit with that ending (VISIT.endings);
+   - a bubble with neither is just wrong: it greys out, she answers, and the player picks again.
+   "said" is what the chaplain says aloud when a bubble moves the visit on. "mood" moves her face (-1 to 1); "warm" (0 to 0.35)
+   is how much the room opens up; "after" is what the chaplain does next ('sit' or 'lean').
+   Paths: hello -> listen -> stay -> warm ending, or hello -> body -> stay (the paths meet) or body -> polite -> warm or short ending. */
 const VISIT = {
   who: 'Joan', title: 'Room 412',
   setup: 'Joan is 78. She fell at home two days ago and broke her hip. The nurse says she hasn’t had a visitor. You have five minutes before your next page.',
   start: 'hello',
-  goodbye: 'I’d like that. I’ll come by tomorrow.',
+  endings: {
+    warm: { goodbye: 'I’d like that. I’ll come by tomorrow.', title: 'Five Minutes',
+      lead: 'You leave Joan sitting up, with the blinds open. She told you what was hard, and she asked you to come back.' },
+    short: { goodbye: 'You’re welcome, Joan. Take care.', title: 'Five Minutes',
+      lead: 'You leave Joan comfortable and polite. The visit was pleasant, but it stayed on the surface: she never said what was hard.' }
+  },
   steps: {
     hello: { title: 'Walking In', choices: [
       { id: 'A', text: 'Convert this person!', mood: -0.45,
         reply: 'No, I don’t need converting. I thought you were here to help.' },
-      { id: 'B', text: 'Tell her about your own mother’s fall.', mood: -0.3,
-        reply: 'I’m sorry about your mother. But I don’t have it in me for stories today.' },
-      { id: 'C', text: 'Say who you are, and ask if now is a good time.', mood: 0.3, next: 'listen', after: 'sit',
+      { id: 'B', text: 'Ask how her hip is feeling.', mood: 0.1, warm: 0.15, next: 'body', after: 'sit',
+        said: 'Hi, Joan. I’m one of the chaplains. How’s the hip feeling today?',
+        reply: 'Sore. They had me up with the walker this morning. I made it to the door and back. Sit, if you like.' },
+      { id: 'C', text: 'Say who you are, and ask if now is a good time.', mood: 0.3, warm: 0.3, next: 'listen', after: 'sit',
         said: 'Hi, Joan. I’m one of the chaplains here. Is now a good time for a short visit?',
         reply: 'Now’s fine. Nobody else is coming. Sit, if you like.' }
     ] },
@@ -920,22 +931,42 @@ const VISIT = {
         reply: 'A reason? For a broken hip? Please don’t.' },
       { id: 'E', text: 'Check your phone while she talks.', mood: -0.35,
         reply: 'You’re busy. It’s all right. You can go.' },
-      { id: 'F', text: 'Ask her what today has been like.', mood: 0.15, next: 'stay', after: 'lean',
+      { id: 'F', text: 'Ask her what today has been like.', mood: 0.15, warm: 0.3, next: 'stay', after: 'lean',
         said: 'What has today been like for you?',
         reply: 'Long. My son’s in Ohio. I keep watching that door, as if he’ll walk in.' }
+    ] },
+    body: { title: 'Listening', choices: [
+      { id: 'J', text: 'Tell her she’ll be dancing in no time.', mood: -0.35,
+        reply: 'I wasn’t much of a dancer before. Don’t make promises for my hip.' },
+      { id: 'K', text: 'Cheer her on: the door and back is great progress!', mood: 0.2, warm: 0.12, next: 'polite',
+        said: 'The door and back, two days after a fall? That’s real progress.',
+        reply: 'I suppose it is. The physical therapist says so too. Everyone’s been very kind.' },
+      { id: 'L', text: 'Ask what it was like to get to the door.', mood: 0.15, warm: 0.3, next: 'stay', after: 'lean',
+        said: 'What was it like, getting all the way to the door?',
+        reply: 'I kept looking out into the hall. My son’s in Ohio. I keep thinking he’ll walk in.' }
     ] },
     stay: { title: 'Staying', choices: [
       { id: 'G', text: 'Promise her everything will be fine.', mood: -0.4,
         reply: 'You don’t know that. Nobody knows that.' },
       { id: 'H', text: 'Fix it: offer to call her son right now.', mood: -0.25,
         reply: 'No, don’t bother him. That isn’t what I meant.' },
-      { id: 'I', text: 'Stay quiet with her a moment, then say back what you heard.', mood: 0.6, next: null,
+      { id: 'I', text: 'Stay quiet with her a moment, then say back what you heard.', mood: 0.6, warm: 0.35, end: 'warm',
         said: 'Watching that door all day. That sounds lonely.',
         reply: 'It is. … Thank you for sitting with me. Will you come back tomorrow?' }
+    ] },
+    polite: { title: 'Staying', choices: [
+      { id: 'M', text: 'Leave her a pamphlet and head out.', mood: -0.3,
+        reply: 'Oh. You’re going already? I thought you came to visit.' },
+      { id: 'N', text: 'Ask if there’s anything she needs.', mood: 0.2, warm: 0.05, end: 'short',
+        said: 'Is there anything you need, Joan?',
+        reply: 'Some decent coffee, maybe. No, I’m fine, really. Thank you for stopping by.' },
+      { id: 'O', text: 'Stay a moment, then ask how she’s really doing.', mood: 0.5, warm: 0.35, end: 'warm',
+        said: 'And how are you doing, Joan? Really?',
+        reply: 'Really? … Lonely. Nobody’s come. Thank you for asking. Will you come back tomorrow?' }
     ] }
   }
 };
-const STEP_COUNT = 3;   // for the progress bar: the longest path through VISIT
+const STEP_COUNT = 3;   // for the progress bar: every path through VISIT has three steps
 
 /* ---------- state ---------- */
 const g = cv.getContext('2d');
@@ -950,7 +981,7 @@ function newRun() {
     t: 0, step: VISIT.start, n: 0, lock: true, timers: [], log: [], wrong: 0,
     chap: { from: 'out', to: 'out', k: 1, dur: 1, pose: 'stand', lean: 0, leanT: 0, wave: 0, done: null, phase: 0 },
     pat: { up: 0, upT: 0, mood: -0.1, moodT: -0.1, shake: 0, nod: 0, away: 0, wave: 0, blink: 0 },
-    warm: 0.15, warmT: 0.15, lamp: 0, lampT: 0, clock: 0, clockT: 0, dip: 0,
+    warm: 0.15, warmT: 0.15, opened: 0, ending: null, lamp: 0, lampT: 0, clock: 0, clockT: 0, dip: 0,
     said: null, dirty: true
   };
 }
@@ -1039,7 +1070,7 @@ function pick(b) {
   if (!playing() || R.lock || b.classList.contains('no') || b.classList.contains('said')) return;
   A.init();
   const P = R.pat;
-  if (c.next === undefined) {   // a wrong bubble: it greys out and she says no
+  if (!c.next && !c.end) {   // a wrong bubble: it greys out and she says no
     b.classList.add('no'); b.setAttribute('aria-disabled', 'true');
     R.wrong++;
     R.log.push({ step: R.step, id: c.id, text: c.text, reply: c.reply, ok: false });
@@ -1061,20 +1092,22 @@ function pick(b) {
   R.n++; setProg(R.n / STEP_COUNT);
   later(CONFIG.REPLY_AFTER, () => {
     P.moodT = clamp(Math.max(P.moodT, 0) + c.mood, -1, 1); P.nod = CONFIG.NOD; P.shake = 0; P.away = 0;
-    P.upT = Math.min(1, R.n / STEP_COUNT + 0.1); R.warmT = Math.min(1, 0.15 + R.n * 0.3); R.clockT = R.n / STEP_COUNT;
-    if (R.n >= 2) R.lampT = 1;
+    R.opened += c.warm || 0;   // how far she has opened up, 0 to about 1: the blinds, the lamp and how far she sits up follow it
+    P.upT = Math.min(1, R.n / STEP_COUNT * 0.5 + R.opened * 0.6); R.warmT = Math.min(1, 0.15 + R.opened * 0.9); R.clockT = R.n / STEP_COUNT;
+    if (R.opened >= 0.55) R.lampT = 1;
     herSays(c.reply); say(VISIT.who + ' nods. “' + c.reply + '”');
     if (c.after === 'sit') later(0.9, () => walk('stand', 'chair', CONFIG.SIT, () => { R.chap.pose = 'sit'; }));
     if (c.after === 'lean') R.chap.leanT = 1;
     const read = Math.max(CONFIG.READ_MIN, c.reply.split(/\s+/).length * CONFIG.READ_PER_WORD);
     if (c.next) later(read, () => { b.remove(); showChoices(c.next); });
-    else later(read * 0.8, () => goodbye(b));
+    else later(read * 0.8, () => goodbye(b, c.end));
   });
 }
 function walk(from, to, dur, done) { const c = R.chap; c.from = from; c.to = to; c.k = 0; c.dur = reduce ? 0.01 : dur; c.done = done || null; if (from === 'chair') c.pose = 'stand'; }
-function goodbye(b) {
-  b.innerHTML = '“' + esc(VISIT.goodbye) + '”'; say('You say: “' + VISIT.goodbye + '”');
-  R.chap.leanT = 0; R.pat.wave = 2.6; R.chap.wave = 2.4; R.pat.moodT = 0.7;
+function goodbye(b, end) {
+  const E = VISIT.endings[end] || VISIT.endings.warm; R.ending = end;
+  b.innerHTML = '“' + esc(E.goodbye) + '”'; say('You say: “' + E.goodbye + '”');
+  R.chap.leanT = 0; R.pat.wave = 2.6; R.chap.wave = 2.4; R.pat.moodT = end === 'warm' ? 0.7 : 0.25;
   later(2.4, () => { b.remove(); walk('chair', 'door', CONFIG.SIT + 0.6, () => walk('door', 'out', 0.9, null)); });
   later(5.2, finish);
 }
@@ -1095,8 +1128,8 @@ function hideStage() { tlEl.hidden = true; choicesEl.textContent = ''; pBub.hidd
 GAME.how = () => '<p>You’re the chaplain. You walk into a hospital room and have about five minutes.</p>'
   + '<p>Each step, three bubbles rise over your head: things you could do. Tap one (or press 1, 2 or 3).</p>'
   + '<p>Some bubbles are just wrong. A wrong one greys out, and the person in the bed tells you why. Pick another.</p>'
-  + '<p>The right one moves the visit on. Watch the room: it changes with what you choose.</p>'
-  + '<p>There are three steps. There’s no score.</p>';
+  + '<p>The others move the visit on, but not always the same way: what you pick changes where the visit goes and how it ends. Watch the room: it changes with what you choose.</p>'
+  + '<p>There are three steps and two endings. There’s no score.</p>';
 GAME.panel = name => {
   if (name === 'intro') return '<h2 id="pt">' + esc(VISIT.title) + '</h2><p class="lead">' + esc(VISIT.setup) + '</p>'
     + '<div class="row"><button class="b go" data-a="go">Go In</button></div><div class="row"><button class="b" data-a="menu">Back to Menu</button></div>';
@@ -1107,10 +1140,12 @@ GAME.hubOn = name => name !== 'intro';
 function endHtml() {
   const tries = R.log.length, w = R.wrong;
   const items = R.log.map(e => '<li class="' + (e.ok ? 'ok' : '') + '"><b>' + esc(e.id) + '.</b> ' + esc(e.text)
-    + (e.ok ? ' <span class="muted">(moved the visit on)</span>' : '') + '<q>' + esc(VISIT.who) + ': “' + esc(e.reply) + '”</q></li>').join('');
-  return '<h2 id="pt">Five Minutes</h2><p class="lead">You leave ' + esc(VISIT.who) + ' sitting up, with the blinds open. She asked you to come back.</p>'
+    + (e.ok ? ' <span class="muted">(moved the visit on)</span>' : ' <span class="muted">(greyed out)</span>') + '<q>' + esc(VISIT.who) + ': “' + esc(e.reply) + '”</q></li>').join('');
+  const E = VISIT.endings[R.ending] || VISIT.endings.warm, n = Object.keys(VISIT.endings).length;
+  return '<h2 id="pt">' + esc(E.title) + '</h2><p class="lead">' + esc(E.lead) + '</p>'
     + '<p>You picked <b>' + tries + '</b> bubble' + (tries === 1 ? '' : 's') + ' in three steps. '
-    + (w ? '<b>' + w + '</b> of them didn’t help, and she told you so.' : 'Every one helped.') + '</p>'
+    + (w ? '<b>' + w + '</b> of them didn’t help, and she told you so.' : 'None of them was wrong.') + '</p>'
+    + '<p>This visit can go more than one way, and it can end in ' + n + ' ways. Visit again and try a different path.</p>'
     + '<h3>What You Tried</h3><ul class="rec">' + items + '</ul>'
     + '<p class="muted">There’s no score. This is a first draft: Joan and every line here were written with Claude, for chaplains to correct.</p>'
     + '<div class="row"><button class="b go" data-a="again">Visit Again</button><button class="b" data-a="menu">Menu</button></div>';
