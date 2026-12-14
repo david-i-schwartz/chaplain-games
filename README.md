@@ -8,6 +8,7 @@ Small single-file games about chaplaincy, made by Sandra Katz and Dave Schwartz 
 
 | Game | Version | Date | Status |
 |---|---|---|---|
+| [TLDR Chaplain](tldr-chaplain/) | 0.1 | 14 Dec 2026 | Private draft |
 | [Listener's Challenge](listeners-challenge/) | 0.2 | 9 Dec 2026 | Private draft |
 | [Sitting Still](sitting-still/) | 0.4.1 | 10 Dec 2026 | Public at github.com/david-i-schwartz/sitting-still |
 | [Need to Know](need-to-know/) | 0.1 | 9 Dec 2026 | Private draft |
@@ -19,6 +20,7 @@ Small single-file games about chaplaincy, made by Sandra Katz and Dave Schwartz 
 
 ## Credits
 
+- **TLDR Chaplain (The Five Minute Chaplain):** Idea by Dave Schwartz. Built by Dave Schwartz with Claude.
 - **Listener's Challenge:** Idea by S. Katz. Built by Dave Schwartz with Claude.
 - **Sitting Still:** Idea by Sandra Katz and Dave Schwartz. Built by Dave Schwartz with Claude.
 - **Need to Know:** Idea by Sandra Katz and Dave Schwartz. Built by Dave Schwartz with Claude.
