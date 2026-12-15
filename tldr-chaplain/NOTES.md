@@ -4,7 +4,7 @@ A chaplain walks into a hospital room. Each step, three bubbles rise over the ch
 
 Idea by Dave Schwartz. Built by Dave Schwartz with Claude.
 
-Status: private draft. Baxter ID: TLDR (new).
+Status: public since 15 Dec 2026 (Dave's ask), at https://david-i-schwartz.github.io/chaplain-games-site/tldr-chaplain/ (chaplain-games-site PR 3). Baxter ID: TLDR.
 
 ## Build
 Made with Manifest 1.13.1 (game core 0.5), from the parts in `source/` with `node tools/build-parts.js source index.html` (web-mobile-apps tools/). Storage prefix `tldr:`. Non-networked.
@@ -21,7 +21,6 @@ Dave's example line was "No, I don't need conversation"; 0.1 reads "No, I don't 
 - Every line is a Claude draft for chaplains (Sandra?) to correct.
 - Head shake for no and nod for yes are culture-bound (parked: localization).
 - Branching beyond the linear path.
-- To publish: chaplain-games-site needs `"tldr-chaplain": ["tldr:"]` under storage_prefixes in tools/tests/house-rules.json.
 
 ## Testing
 14 Dec 2026 (0.2): all four paths (CFI with wrong picks, BLI, BKO with wrong picks, BKN) played to the end in Chromium at 390 x 844 light; BKN at 1280 x 900 dark and BLI at 844 x 390 dark; no console errors; both endings reached.

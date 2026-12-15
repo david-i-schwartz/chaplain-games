@@ -8,7 +8,7 @@ Small single-file games about chaplaincy, made by Sandra Katz and Dave Schwartz 
 
 | Game | Version | Date | Status |
 |---|---|---|---|
-| [TLDR Chaplain](tldr-chaplain/) | 0.2 | 14 Dec 2026 | Private draft |
+| [TLDR Chaplain](tldr-chaplain/) | 0.2 | 14 Dec 2026 | Public on the Chaplain Games site since 15 Dec 2026 (david-i-schwartz/chaplain-games-site, folder tldr-chaplain) |
 | [Listener's Challenge](listeners-challenge/) | 0.2 | 9 Dec 2026 | Private draft |
 | [Sitting Still](sitting-still/) | 0.4.1 | 10 Dec 2026 | Public at github.com/david-i-schwartz/sitting-still |
 | [Need to Know](need-to-know/) | 0.1 | 9 Dec 2026 | Private draft |
@@ -38,6 +38,6 @@ Small single-file games about chaplaincy, made by Sandra Katz and Dave Schwartz 
 
 ## Going public
 
-This repository is private. A game goes public only once Sandra approves it, and then it is copied to a public site. The one exception, Dave's decision on 10 Dec 2026, is Sitting Still. Its public copy is its own repository, david-i-schwartz/sitting-still. On 13 Dec 2026 Dave added Robin, Warrior Chaplain (now Robin Franklin, Action Chaplain), with Sandra's okay; its public copy is david-i-schwartz/robin-warrior-chaplain. Each public game has its own repository, so none of the other games are in a public history.
+This repository is private. A game goes public only once Sandra approves it, and then it is copied to a public site. The one exception, Dave's decision on 10 Dec 2026, is Sitting Still. Its public copy is its own repository, david-i-schwartz/sitting-still. On 13 Dec 2026 Dave added Robin, Warrior Chaplain (now Robin Franklin, Action Chaplain), with Sandra's okay; its public copy is david-i-schwartz/robin-warrior-chaplain. On 15 Dec 2026 Dave made TLDR Chaplain, his own game, public on the Chaplain Games site (david-i-schwartz/chaplain-games-site). Each public game has its own repository or a site folder, so none of the other games are in a public history.
 
 The house rules for these apps (one HTML file, no network calls, phone first, plain words, everything stays in the browser) are the same as for Dave's other single-file apps.
